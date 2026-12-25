@@ -36,26 +36,13 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .nav-cta{background:#dce4ee;color:#08172d}
 .account-btn{background:#203b5c;color:white;border:1px solid #ffffff30}
 
-/* الواجهة الرئيسية */
 .hero{
- min-height:620px;
- position:relative;
- overflow:hidden;
- color:white;
- background:
- linear-gradient(90deg,#07172df0 0%,#07172db8 48%,#07172d55 100%),
- url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=90")
- center 42%/cover;
- display:flex;
- align-items:center;
+ min-height:620px;position:relative;overflow:hidden;color:white;
+ background:linear-gradient(90deg,#07172df0 0%,#07172db8 48%,#07172d55 100%),
+ url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=90") center 42%/cover;
+ display:flex;align-items:center;
 }
-.hero:after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%);
-}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%)}
 .hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 28px;position:relative;z-index:1}
 .eyebrow{color:#d1dce8;font-size:12px;letter-spacing:4px}
 .hero h1{font-size:clamp(42px,7vw,76px);line-height:1.3;margin:22px 0 15px;max-width:760px}
@@ -81,28 +68,35 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .trip-tab strong{display:block;font-size:15px;margin-bottom:6px}
 .trip-tab small{opacity:.75;font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:var(--muted)}
-.field select,.field input{width:100%;border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--field);color:var(--text);outline:none}
-.field select:focus,.field input:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
 .field{min-width:0}
-.route-line{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;align-items:end}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:var(--muted)}
+.field select,.field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--field);color:var(--text);outline:none}
+.field select:focus,.field input:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
+.route-line{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:10px;align-items:end}
 .swap{height:47px;border:1px solid var(--line);background:var(--soft);border-radius:12px;color:#17385d;font-size:20px}
 
-/* تعديل حجم خانة الميزانية */
+/* تحسين خانة الميزانية */
 .budget-line{
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-columns:minmax(0,1fr) 125px;
  gap:10px;
  width:100%;
+ min-width:0;
 }
 .budget-line input,
 .budget-line select{
+ display:block;
  width:100%;
  min-width:0;
- height:51px;
- box-sizing:border-box;
+ height:56px;
  padding:12px;
+ border:1px solid var(--line);
+ border-radius:13px;
+ background:var(--field);
+ color:var(--text);
 }
+.budget-line input{font-size:16px}
+.budget-line input::placeholder{color:#9aa5b3}
 
 .interests{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .interest{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--field);display:flex;gap:9px;align-items:center;font-size:12px}
@@ -110,6 +104,7 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .interest:has(input:checked){background:var(--soft);border-color:#7189a5}
 .planner-submit{width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);color:white;border-radius:13px;padding:18px;font-weight:bold;margin-top:24px;box-shadow:0 8px 20px #08172d20}
 .result{display:none;margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2}
+
 .section{padding:85px 0}
 .section-head{text-align:center;margin-bottom:35px}
 .section-head .eyebrow{color:#6b7f97}
@@ -149,14 +144,29 @@ footer small{color:#8190a3}
 .auth-links{display:flex;justify-content:space-between;margin-top:15px}
 .auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:23px 0}
 .auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
-.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.social-btn{height:53px;border-radius:13px;border:1px solid var(--line);background:var(--field);color:var(--text);font-weight:bold;display:flex;align-items:center;justify-content:center;gap:9px;transition:.18s}
+
+/* شعارات دخول أصلية مستقلة */
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social-btn{
+ height:58px;border-radius:13px;border:1px solid var(--line);
+ background:var(--field);color:var(--text);font-weight:bold;
+ display:flex;align-items:center;justify-content:center;gap:11px;
+ transition:.18s;font-size:15px;
+}
 .social-btn:hover{transform:translateY(-2px);box-shadow:0 7px 17px #08172d12}
-.social-btn.google{color:#26384c}
-.social-btn.apple{background:#171a20;color:white;border-color:#171a20}
-.social-btn.facebook{background:#2875df;color:white;border-color:#2875df}
-.social-btn.microsoft{background:#087bd1;color:white;border-color:#087bd1}
-.social-icon{font-size:19px}
+.social-btn.google{background:#fff;color:#30343b;border-color:#dfe3e8}
+.social-btn.apple{background:#171a20;color:#fff;border-color:#171a20}
+.social-btn.facebook{background:#1877f2;color:#fff;border-color:#1877f2}
+.social-btn.microsoft{background:#fff;color:#30343b;border-color:#dfe3e8}
+.social-logo{width:23px;height:23px;display:block;flex:0 0 23px}
+.social-btn.apple .social-logo{width:22px;height:25px}
+.social-btn.facebook .social-logo{width:21px;height:21px}
+.microsoft-logo{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;flex:0 0 22px}
+.microsoft-logo i:nth-child(1){background:#f35325}
+.microsoft-logo i:nth-child(2){background:#81bc06}
+.microsoft-logo i:nth-child(3){background:#05a6f0}
+.microsoft-logo i:nth-child(4){background:#ffba08}
+
 .auth-note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:17px;color:var(--muted);font-size:11px;line-height:1.8;text-align:center}
 .auth-message{display:none;margin-top:14px;padding:12px;border-radius:11px;background:var(--soft);color:var(--text);font-size:12px;line-height:1.8}
 .auth-message.show{display:block}
@@ -177,28 +187,29 @@ footer small{color:#8190a3}
  nav{gap:12px}nav a{font-size:11px}.nav-cta{display:none}
  .account-btn{padding:10px 12px;font-size:12px}
  .hero{min-height:600px;background-position:55% center}
- .hero-inner{padding:65px 22px}
- .hero h1{font-size:43px}
- .hero p{font-size:16px}
+ .hero-inner{padding:65px 22px}.hero h1{font-size:43px}.hero p{font-size:16px}
  .planner{padding:20px 16px}.planner-top h2{font-size:21px}
- .route-line{grid-template-columns:1fr 35px 1fr;gap:6px}
+ .route-line{grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);gap:6px}
  .field select,.field input{padding:12px 9px;font-size:13px}
- .budget-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .budget-line input,.budget-line select{height:51px;font-size:13px;padding:10px 8px}
- .interests{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}
+ .budget-line{grid-template-columns:minmax(0,1fr) 115px;gap:8px}
+ .budget-line input,.budget-line select{height:55px;font-size:13px}
+ .interests{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr 1fr}
  .section{padding:60px 0}.section-head h2{font-size:26px}
  .promo{padding:28px 22px}.promo-mark{font-size:42px}
 }
 @media(max-width:420px){
- nav a:nth-child(2){display:none}.features{grid-template-columns:1fr}
+ nav a:nth-child(2){display:none}
+ .features{grid-template-columns:1fr}
  .route-line{grid-template-columns:1fr}.swap{width:100%;height:35px}
- .auth-card{padding:21px 17px}.social-btn{font-size:13px}
+ .auth-card{padding:21px 17px}
+ .social-btn{font-size:13px}
+ .budget-line{grid-template-columns:minmax(0,1fr) 105px;gap:7px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="nav">
   <div class="brand">
@@ -272,14 +283,10 @@ footer small{color:#8190a3}
     <div class="budget-line">
      <input id="budget" type="number" min="1" step="any" placeholder="اكتب المبلغ">
      <select id="currency">
-      <option value="AED">درهم AED</option>
-      <option value="SAR">ريال SAR</option>
-      <option value="QAR">ريال QAR</option>
-      <option value="KWD">دينار KWD</option>
-      <option value="BHD">دينار BHD</option>
-      <option value="OMR">ريال OMR</option>
-      <option value="USD">دولار USD</option>
-      <option value="EUR">يورو EUR</option>
+      <option value="AED">درهم AED</option><option value="SAR">ريال SAR</option>
+      <option value="QAR">ريال QAR</option><option value="KWD">دينار KWD</option>
+      <option value="BHD">دينار BHD</option><option value="OMR">ريال OMR</option>
+      <option value="USD">دولار USD</option><option value="EUR">يورو EUR</option>
       <option value="GBP">جنيه GBP</option>
      </select>
     </div>
@@ -312,13 +319,11 @@ footer small{color:#8190a3}
   </div>
 
   <div class="step"><b>7</b> كيف تبا نخطط لك؟</div>
-  <div class="field">
-   <select id="planning">
-    <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
-    <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option>
-    <option value="mix">✨ اعرض اقتراحات وأنا أختار</option>
-   </select>
-  </div>
+  <div class="field"><select id="planning">
+   <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
+   <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option>
+   <option value="mix">✨ اعرض اقتراحات وأنا أختار</option>
+  </select></div>
 
   <button class="planner-submit" onclick="createPlan()">✦ جهّز لي تفاصيل خطتي</button>
   <div class="result" id="result"></div>
@@ -327,11 +332,7 @@ footer small{color:#8190a3}
 
 <section class="section" id="discover">
  <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">DISCOVER MORE</div>
-   <h2>عالم من التجارب بانتظارك</h2>
-   <p>مو بس سفر. كل طلعة وكل تجربة وكل مكان يديد يبدأ من هني.</p>
-  </div>
+  <div class="section-head"><div class="eyebrow">DISCOVER MORE</div><h2>عالم من التجارب بانتظارك</h2><p>مو بس سفر. كل طلعة وكل تجربة وكل مكان يديد يبدأ من هني.</p></div>
   <div class="features">
    <div class="feature"><div class="feature-icon">🍽️</div><h3>مطاعم ومقاهي</h3><p>اكتشف المطاعم والمقاهي والتجارب المحلية حولك.</p></div>
    <div class="feature"><div class="feature-icon">🎟️</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات وتجارب تناسب مختلف الاهتمامات.</p></div>
@@ -344,13 +345,7 @@ footer small{color:#8190a3}
 </section>
 
 <section class="container" id="about" style="padding-bottom:75px">
- <div class="promo">
-  <div>
-   <h2>مشوارك الياي يبدأ بفكرة.</h2>
-   <p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p>
-  </div>
-  <div class="promo-mark">✈</div>
- </div>
+ <div class="promo"><div><h2>مشوارك الياي يبدأ بفكرة.</h2><p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p></div><div class="promo-mark">✈</div></div>
 </section>
 </main>
 
@@ -401,10 +396,42 @@ footer small{color:#8190a3}
    <div class="auth-divider">أو الدخول عبر</div>
 
    <div class="social-grid">
-    <button class="social-btn google" onclick="providerLogin('Google')"><span class="social-icon">🌐</span> Google</button>
-    <button class="social-btn apple" onclick="providerLogin('Apple')"><span class="social-icon">●</span> Apple</button>
-    <button class="social-btn facebook" onclick="providerLogin('Facebook')"><span class="social-icon">f</span> Facebook</button>
-    <button class="social-btn microsoft" onclick="providerLogin('Microsoft')"><span class="social-icon">▦</span> Microsoft</button>
+
+    <!-- Google -->
+    <button class="social-btn google" onclick="providerLogin('Google')">
+     <svg class="social-logo" viewBox="0 0 48 48" aria-label="Google">
+      <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/>
+      <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/>
+      <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/>
+      <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/>
+     </svg>
+     Google
+    </button>
+
+    <!-- Apple -->
+    <button class="social-btn apple" onclick="providerLogin('Apple')">
+     <svg class="social-logo" viewBox="0 0 24 28" aria-label="Apple">
+      <path fill="currentColor" d="M19.7 14.8c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.3-1.1c-2.2 0-4.2 1.3-5.3 3.3-2.3 4-.6 9.8 1.6 13 .9 1.6 2 3.3 3.6 3.2 1.5-.1 2.1-1 4-1s2.4 1 4 1 2.6-1.6 3.5-3.1c1.1-1.8 1.6-3.5 1.6-3.6-.1 0-3-1.2-3-5.4zM16.5 5.3c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.3-1.3 3.7 1.4.1 2.8-.7 3.7-1.7z"/>
+     </svg>
+     Apple
+    </button>
+
+    <!-- Microsoft -->
+    <button class="social-btn microsoft" onclick="providerLogin('Microsoft')">
+     <span class="microsoft-logo" aria-label="Microsoft">
+      <i></i><i></i><i></i><i></i>
+     </span>
+     Microsoft
+    </button>
+
+    <!-- Facebook -->
+    <button class="social-btn facebook" onclick="providerLogin('Facebook')">
+     <svg class="social-logo" viewBox="0 0 24 24" aria-label="Facebook">
+      <path fill="white" d="M13.7 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.4v2.2H7.5v3.2h2.8V21z"/>
+     </svg>
+     Facebook
+    </button>
+
    </div>
 
    <div class="auth-note">🔒 تسجيل الدخول الفعلي يحتاج ربط خدمة مصادقة آمنة وتفعيل مزودي الدخول.</div>
@@ -416,14 +443,10 @@ footer small{color:#8190a3}
    <label class="auth-label">رقم الهاتف</label>
    <div class="phone-row">
     <select id="phoneCode">
-     <option value="+971">🇦🇪 +971</option>
-     <option value="+966">🇸🇦 +966</option>
-     <option value="+974">🇶🇦 +974</option>
-     <option value="+968">🇴🇲 +968</option>
-     <option value="+965">🇰🇼 +965</option>
-     <option value="+973">🇧🇭 +973</option>
-     <option value="+20">🇪🇬 +20</option>
-     <option value="+44">🇬🇧 +44</option>
+     <option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option>
+     <option value="+974">🇶🇦 +974</option><option value="+968">🇴🇲 +968</option>
+     <option value="+965">🇰🇼 +965</option><option value="+973">🇧🇭 +973</option>
+     <option value="+20">🇪🇬 +20</option><option value="+44">🇬🇧 +44</option>
      <option value="+1">🇺🇸 +1</option>
     </select>
     <input class="auth-input" id="phoneNumber" type="tel" placeholder="رقم الهاتف">
@@ -436,7 +459,7 @@ footer small{color:#8190a3}
    </div>
    <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="phoneMessage"></div>
-   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل. لن يتم إرسال رمز حقيقي قبل الربط.</div>
+   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل.</div>
   </div>
 
   <div id="forgotView" class="hidden">
@@ -479,34 +502,21 @@ const countries={
 "الإمارات العربية المتحدة":["أبوظبي","العين","دبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين"],
 "السعودية":["الرياض","جدة","مكة","المدينة المنورة","الدمام","العلا","أبها","الخبر"],
 "عُمان":["مسقط","صلالة","نزوى","صحار","الجبل الأخضر"],
-"قطر":["الدوحة","لوسيل"],
-"البحرين":["المنامة"],
-"الكويت":["مدينة الكويت"],
+"قطر":["الدوحة","لوسيل"],"البحرين":["المنامة"],"الكويت":["مدينة الكويت"],
 "روسيا":["موسكو","سانت بطرسبرغ","سوتشي","قازان"],
 "تركيا":["إسطنبول","أنطاليا","طرابزون","أنقرة","إزمير","بورصة","بودروم"],
 "المملكة المتحدة":["لندن","مانشستر","إدنبرة","ليفربول"],
-"فرنسا":["باريس","نيس","ليون","مرسيليا"],
-"إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
-"سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],
-"ألمانيا":["برلين","ميونخ","فرانكفورت"],
-"إسبانيا":["مدريد","برشلونة","إشبيلية"],
-"اليونان":["أثينا","سانتوريني","ميكونوس"],
-"اليابان":["طوكيو","أوساكا","كيوتو"],
-"الصين":["بكين","شنغهاي","قوانغتشو"],
-"تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],
-"ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],
-"سنغافورة":["سنغافورة"],
-"الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس","سان فرانسيسكو"],
-"كندا":["تورونتو","فانكوفر","مونتريال"],
-"مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],
-"المغرب":["مراكش","الدار البيضاء","طنجة","فاس"],
-"جورجيا":["تبليسي","باتومي"],
-"أذربيجان":["باكو"],
-"أستراليا":["سيدني","ملبورن","بيرث"],
-"الهند":["مومباي","نيودلهي","كيرلا","غوا"],
-"إندونيسيا":["بالي","جاكرتا","لومبوك"],
-"النمسا":["فيينا","سالزبورغ","إنسبروك"],
-"هولندا":["أمستردام","روتردام"],
+"فرنسا":["باريس","نيس","ليون","مرسيليا"],"إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
+"سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],"ألمانيا":["برلين","ميونخ","فرانكفورت"],
+"إسبانيا":["مدريد","برشلونة","إشبيلية"],"اليونان":["أثينا","سانتوريني","ميكونوس"],
+"اليابان":["طوكيو","أوساكا","كيوتو"],"الصين":["بكين","شنغهاي","قوانغتشو"],
+"تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],"ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],
+"سنغافورة":["سنغافورة"],"الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس","سان فرانسيسكو"],
+"كندا":["تورونتو","فانكوفر","مونتريال"],"مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],
+"المغرب":["مراكش","الدار البيضاء","طنجة","فاس"],"جورجيا":["تبليسي","باتومي"],
+"أذربيجان":["باكو"],"أستراليا":["سيدني","ملبورن","بيرث"],
+"الهند":["مومباي","نيودلهي","كيرلا","غوا"],"إندونيسيا":["بالي","جاكرتا","لومبوك"],
+"النمسا":["فيينا","سالزبورغ","إنسبروك"],"هولندا":["أمستردام","روتردام"],
 "البرتغال":["لشبونة","بورتو"]
 };
 
@@ -523,13 +533,11 @@ function fillCountryList(){
  fillCities("originCity","originCountry");
  fillCities("destCity","destCountry");
 }
-
 function fillCities(cityId,countryId){
  const city=$(cityId);
  city.innerHTML="";
  (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
 }
-
 function originChanged(){
  fillCities("originCity","originCountry");
  if(mode==="domestic"){
@@ -537,78 +545,61 @@ function originChanged(){
   fillCities("destCity","destCountry");
  }
 }
-
-function destChanged(){
- fillCities("destCity","destCountry");
-}
-
+function destChanged(){fillCities("destCity","destCountry")}
 function setMode(m){
  mode=m;
  $("domestic").classList.toggle("active",m==="domestic");
  $("international").classList.toggle("active",m==="international");
-
  if(m==="domestic"){
   $("destCountry").value=$("originCountry").value;
  }else if($("destCountry").value===$("originCountry").value){
   $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
  }
-
  fillCities("destCity","destCountry");
 }
-
 function swapRoute(){
  let c=$("originCountry").value,city=$("originCity").value;
-
  $("originCountry").value=$("destCountry").value;
  $("destCountry").value=c;
-
  fillCities("originCity","originCountry");
  fillCities("destCity","destCountry");
-
  $("originCity").value=$("destCity").value;
  $("destCity").value=city;
-
  mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
  $("domestic").classList.toggle("active",mode==="domestic");
  $("international").classList.toggle("active",mode==="international");
 }
 
 function createPlan(){
- const originCountry=$("originCountry").value;
- const destinationCountry=$("destCountry").value;
- const from=$("originCity").value+"، "+originCountry;
- const to=$("destCity").value+"، "+destinationCountry;
+ const budgetInput=$("budget");
+ const budgetValue=Number(budgetInput.value);
 
- if(mode==="domestic"&&originCountry!==destinationCountry){
+ if(!budgetInput.value.trim()||!Number.isFinite(budgetValue)||budgetValue<=0){
+  alert("لازم تدخل ميزانيتك الإجمالية أولاً.");
+  budgetInput.focus();
+  return;
+ }
+
+ const from=$("originCity").value+"، "+$("originCountry").value;
+ const to=$("destCity").value+"، "+$("destCountry").value;
+
+ if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
   alert("للطلعة داخل الدولة اختَر نفس الدولة للانطلاق والوجهة.");
   return;
  }
 
- const start=$("startDate").value;
- const end=$("endDate").value;
-
+ const start=$("startDate").value,end=$("endDate").value;
  if(start&&end&&end<start){
   alert("تاريخ العودة لازم يكون عقب تاريخ الذهاب.");
-  return;
- }
-
- const budgetInput=$("budget");
- const budgetValue=Number(budgetInput.value);
-
- if(!budgetInput.value||!Number.isFinite(budgetValue)||budgetValue<=0){
-  alert("الميزانية مطلوبة. اكتب المبلغ اللي حاطه للطلعة.");
-  budgetInput.focus();
-  budgetInput.scrollIntoView({behavior:"smooth",block:"center"});
   return;
  }
 
  const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
  const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
  const budget=budgetValue.toLocaleString()+" "+$("currency").value;
-
  const result=$("result");
- result.style.display="block";
 
+ result.style.display="block";
  result.innerHTML="<strong>تم تسجيل اختيارات طلعتك بنجاح ✦</strong><br>"+
  "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة")+"<br>"+
  "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
@@ -628,126 +619,92 @@ function openAccount(){
  $("accountModal").classList.add("show");
  showAuthTab("login");
 }
-
-function closeAccount(){
- $("accountModal").classList.remove("show");
-}
-
-function backdropClose(e){
- if(e.target===$("accountModal"))closeAccount();
-}
-
+function closeAccount(){$("accountModal").classList.remove("show")}
+function backdropClose(e){if(e.target===$("accountModal"))closeAccount()}
 function hideAuthViews(){
  ["loginView","phoneView","forgotView","accountView"].forEach(id=>$(id).classList.add("hidden"));
 }
-
 function showAuthTab(mode){
  authMode=mode;
  hideAuthViews();
  $("loginView").classList.remove("hidden");
-
  $("loginTab").classList.toggle("active",mode==="login");
  $("signupTab").classList.toggle("active",mode==="signup");
-
  $("authTitle").textContent=mode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
  $("nameWrap").classList.toggle("hidden",mode!=="signup");
  $("confirmWrap").classList.toggle("hidden",mode!=="signup");
  $("loginLinks").classList.toggle("hidden",mode!=="login");
  $("passwordWrap").classList.remove("hidden");
-
  $("authSubmit").textContent=mode==="login"?"متابعة":"إنشاء حساب";
  showMessage("authMessage","");
 }
-
 function showPhone(){
  hideAuthViews();
  $("phoneView").classList.remove("hidden");
  $("authTitle").textContent="📱 الدخول برقم الهاتف";
 }
-
 function showForgot(){
  hideAuthViews();
  $("forgotView").classList.remove("hidden");
  $("authTitle").textContent="استعادة كلمة المرور";
  $("forgotEmail").value=$("authEmail").value;
 }
-
-function backToLogin(){
- showAuthTab("login");
-}
-
+function backToLogin(){showAuthTab("login")}
 function showMessage(id,msg){
  const el=$(id);
  el.textContent=msg;
  el.classList.toggle("show",!!msg);
 }
-
 function submitEmailAuth(){
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
-
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!email.includes("@")){
   showMessage("authMessage","اكتب بريد إلكتروني صحيح.");
   return;
  }
-
  if(password.length<6){
   showMessage("authMessage","كلمة المرور لازم تكون 6 أحرف على الأقل.");
   return;
  }
-
  if(authMode==="signup"){
   if(!$("authName").value.trim()){
    showMessage("authMessage","اكتب اسمك الكامل.");
    return;
   }
-
   if(password!==$("authConfirm").value){
    showMessage("authMessage","كلمتا المرور مب متطابقتين.");
    return;
   }
  }
-
  showMessage("authMessage","واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل إنشاء الحساب أو تسجيل الدخول فعلياً.");
 }
-
 function providerLogin(provider){
  showMessage("authMessage","تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بإعدادات الموقع أولاً.");
 }
-
 function requestPhoneCode(){
  const number=$("phoneNumber").value.trim();
-
  if(number.length<7){
   showMessage("phoneMessage","تأكد من كتابة رقم هاتف صحيح.");
   return;
  }
-
  showMessage("phoneMessage","لإرسال رمز SMS حقيقي، لازم نربط Firebase Phone Authentication ونفعّل إعداداته. ما تم إرسال رسالة حالياً.");
 }
-
 function verifyPhoneCode(){
  showMessage("phoneMessage","تأكيد الرمز يحتاج ربط خدمة التحقق الفعلية أولاً.");
 }
-
 function resetPassword(){
  const email=$("forgotEmail").value.trim();
-
  if(!email||!email.includes("@")){
   showMessage("forgotMessage","اكتب بريد إلكتروني صحيح.");
   return;
  }
-
  showMessage("forgotMessage","واجهة استعادة كلمة المرور جاهزة. إرسال رابط الاستعادة فعلياً يحتاج ربط خدمة المصادقة.");
 }
-
 function signOutDemo(){
  showAuthTab("login");
  $("authEmail").value="";
  $("authPassword").value="";
  showMessage("authMessage","تم الرجوع إلى شاشة تسجيل الدخول التجريبية.");
 }
-
 function setTheme(theme){
  document.body.classList.toggle("dark",theme==="dark");
  $("lightTheme").classList.toggle("active",theme==="light");
@@ -757,6 +714,5 @@ function setTheme(theme){
 
 fillCountryList();
 </script>
-
 </body>
 </html>
