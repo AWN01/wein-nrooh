@@ -19,316 +19,180 @@ body.dark{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--light);color:var(--text);
- font-family:Arial,Tahoma,sans-serif;transition:.25s
-}
+body{margin:0;background:var(--light);color:var(--text);font-family:Arial,Tahoma,sans-serif;transition:.25s}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{
- position:sticky;top:0;z-index:10;background:#08172df2;
- backdrop-filter:blur(16px);color:white;border-bottom:1px solid #ffffff18
-}
-.nav{
- max-width:1200px;margin:auto;padding:10px 24px;
- display:flex;align-items:center;justify-content:space-between;gap:20px
-}
+
+header{position:sticky;top:0;z-index:10;background:#08172df2;backdrop-filter:blur(16px);color:white;border-bottom:1px solid #ffffff18}
+.nav{max-width:1200px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{
- width:65px;height:65px;object-fit:contain;
- border-radius:12px;background:white
-}
+.brand img{width:65px;height:65px;object-fit:contain;border-radius:12px;background:white}
 .brand strong{font-size:19px;letter-spacing:2px}
-.brand small{
- display:block;color:#b8c5d4;font-size:10px;
- letter-spacing:3px;margin-top:5px
-}
+.brand small{display:block;color:#b8c5d4;font-size:10px;letter-spacing:3px;margin-top:5px}
 nav{display:flex;gap:25px;align-items:center}
 nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .nav-actions{display:flex;align-items:center;gap:9px}
-.nav-cta,.account-btn{
- border:0;border-radius:30px;padding:12px 17px;
- font-size:13px;font-weight:bold;text-decoration:none
-}
+.nav-cta,.account-btn{border:0;border-radius:30px;padding:12px 17px;font-size:13px;font-weight:bold;text-decoration:none}
 .nav-cta{background:#dce4ee;color:#08172d}
-.account-btn{
- background:#203b5c;color:white;border:1px solid #ffffff30
-}
+.account-btn{background:#203b5c;color:white;border:1px solid #ffffff30}
 
 /* الواجهة الرئيسية */
 .hero{
- min-height:620px;position:relative;overflow:hidden;color:white;
+ min-height:620px;
+ position:relative;
+ overflow:hidden;
+ color:white;
  background:
  linear-gradient(90deg,#07172df0 0%,#07172db8 48%,#07172d55 100%),
  url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=90")
  center 42%/cover;
- display:flex;align-items:center;
- transition:background-image .4s ease
+ display:flex;
+ align-items:center;
 }
 .hero:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%)
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%);
 }
-.hero-inner{
- max-width:1200px;width:100%;margin:auto;
- padding:75px 28px;position:relative;z-index:1
-}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 28px;position:relative;z-index:1}
 .eyebrow{color:#d1dce8;font-size:12px;letter-spacing:4px}
-.hero h1{
- font-size:clamp(42px,7vw,76px);
- line-height:1.3;margin:22px 0 15px;max-width:760px
-}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.3;margin:22px 0 15px;max-width:760px}
 .hero h1 span{color:#c7d3e0}
-.hero p{
- color:#e0e7ef;line-height:2;font-size:18px;max-width:650px
-}
+.hero p{color:#e0e7ef;line-height:2;font-size:18px;max-width:650px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{border:0;border-radius:30px;padding:15px 25px;font-weight:bold}
 .btn-light{background:#e2e8f0;color:#0a1b32}
 .btn-outline{background:transparent;border:1px solid #ffffff80;color:white}
+.hero-note{margin-top:38px;color:#d4deea;font-size:12px;letter-spacing:1px}
 
 .container{max-width:1200px;margin:auto;padding:0 22px}
 .planner-wrap{margin-top:-55px;position:relative;z-index:2}
-.planner{
- background:var(--panel);border-radius:23px;padding:30px;
- box-shadow:0 20px 65px #07172d1c;border:1px solid var(--line)
-}
-.planner-top{
- display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap
-}
+.planner{background:var(--panel);border-radius:23px;padding:30px;box-shadow:0 20px 65px #07172d1c;border:1px solid var(--line)}
+.planner-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .planner-top h2{margin:0;font-size:25px}
 .planner-top p{color:var(--muted);font-size:13px;line-height:1.8}
-.step{
- display:flex;align-items:center;gap:10px;
- margin:28px 0 15px;font-weight:bold;font-size:15px
-}
-.step b{
- background:var(--navy);color:white;width:29px;height:29px;
- border-radius:50%;display:grid;place-items:center;font-size:12px
-}
+.step{display:flex;align-items:center;gap:10px;margin:28px 0 15px;font-weight:bold;font-size:15px}
+.step b{background:var(--navy);color:white;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:12px}
 .trip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.trip-tab{
- padding:17px;border:1px solid var(--line);border-radius:14px;
- background:var(--field);color:var(--text);text-align:right
-}
+.trip-tab{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--text);text-align:right}
 .trip-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
 .trip-tab strong{display:block;font-size:15px;margin-bottom:6px}
 .trip-tab small{opacity:.75;font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field label{
- display:block;font-size:12px;font-weight:bold;
- margin-bottom:8px;color:var(--muted)
-}
-.field select,.field input{
- width:100%;border:1px solid var(--line);border-radius:11px;
- padding:14px;background:var(--field);color:var(--text);outline:none
-}
-.field select:focus,.field input:focus{
- border-color:#59799c;box-shadow:0 0 0 3px #59799c18
-}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:var(--muted)}
+.field select,.field input{width:100%;border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--field);color:var(--text);outline:none}
+.field select:focus,.field input:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
 .field{min-width:0}
-.route-line{
- display:grid;grid-template-columns:1fr 42px 1fr;
- gap:10px;align-items:end
+.route-line{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;align-items:end}
+.swap{height:47px;border:1px solid var(--line);background:var(--soft);border-radius:12px;color:#17385d;font-size:20px}
+
+/* تعديل حجم خانة الميزانية */
+.budget-line{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ width:100%;
 }
-.swap{
- height:47px;border:1px solid var(--line);
- background:var(--soft);border-radius:12px;color:#17385d;font-size:20px
+.budget-line input,
+.budget-line select{
+ width:100%;
+ min-width:0;
+ height:51px;
+ box-sizing:border-box;
+ padding:12px;
 }
-.budget-line{display:grid;grid-template-columns:1fr 125px;gap:10px}
-.budget-error{
- display:none;color:#b83240;font-size:12px;margin-top:8px
-}
-.budget-error.show{display:block}
-.field input.invalid{
- border-color:#c43c4b;
- box-shadow:0 0 0 3px #c43c4b18
-}
+
 .interests{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.interest{
- border:1px solid var(--line);border-radius:12px;padding:13px;
- background:var(--field);display:flex;gap:9px;
- align-items:center;font-size:12px
-}
+.interest{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--field);display:flex;gap:9px;align-items:center;font-size:12px}
 .interest input{accent-color:#102746}
 .interest:has(input:checked){background:var(--soft);border-color:#7189a5}
-.planner-submit{
- width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);
- color:white;border-radius:13px;padding:18px;font-weight:bold;
- margin-top:24px;box-shadow:0 8px 20px #08172d20
-}
-.result{
- display:none;margin-top:18px;background:var(--soft);
- border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2
-}
+.planner-submit{width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);color:white;border-radius:13px;padding:18px;font-weight:bold;margin-top:24px;box-shadow:0 8px 20px #08172d20}
+.result{display:none;margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2}
 .section{padding:85px 0}
 .section-head{text-align:center;margin-bottom:35px}
 .section-head .eyebrow{color:#6b7f97}
 .section-head h2{font-size:32px;color:var(--text);margin:12px 0}
 .section-head p{color:var(--muted);line-height:1.9;font-size:14px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.feature{
- background:var(--panel);border:1px solid var(--line);
- border-radius:18px;padding:25px;transition:.2s
-}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px;transition:.2s}
 .feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #10274612}
-.feature-icon{
- width:53px;height:53px;background:var(--soft);
- border-radius:15px;display:grid;place-items:center;font-size:25px
-}
+.feature-icon{width:53px;height:53px;background:var(--soft);border-radius:15px;display:grid;place-items:center;font-size:25px}
 .feature h3{font-size:17px;margin:18px 0 9px}
 .feature p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
-.promo{
- background:linear-gradient(120deg,#08172d,#17395f);
- border-radius:22px;padding:45px;color:white;
- display:flex;align-items:center;justify-content:space-between;gap:25px
-}
+.promo{background:linear-gradient(120deg,#08172d,#17395f);border-radius:22px;padding:45px;color:white;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .promo h2{font-size:27px;margin:0 0 12px}
 .promo p{color:#d1dbe6;font-size:13px;line-height:1.9;max-width:560px}
 .promo-mark{font-size:65px;color:#cbd5e1}
 footer{background:#071529;color:#dce4ee;padding:45px 20px;text-align:center}
-footer img{
- width:85px;height:85px;object-fit:contain;
- background:white;border-radius:14px
-}
+footer img{width:85px;height:85px;object-fit:contain;background:white;border-radius:14px}
 footer p{font-size:11px;color:#9eacbd;letter-spacing:2px}
 footer small{color:#8190a3}
 
 /* نافذة الحساب */
-.modal-backdrop{
- position:fixed;inset:0;background:#061326b8;
- backdrop-filter:blur(7px);z-index:100;display:none;
- align-items:center;justify-content:center;padding:18px;overflow-y:auto
-}
+.modal-backdrop{position:fixed;inset:0;background:#061326b8;backdrop-filter:blur(7px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .modal-backdrop.show{display:flex}
-.auth-card{
- width:100%;max-width:490px;background:var(--panel);
- border:1px solid var(--line);border-radius:25px;padding:27px;
- box-shadow:0 25px 90px #0004;position:relative;animation:pop .2s ease
-}
-@keyframes pop{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-.auth-top{
- display:flex;align-items:center;justify-content:space-between;margin-bottom:22px
-}
+.auth-card{width:100%;max-width:490px;background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:0 25px 90px #0004;position:relative;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .auth-top h2{font-size:25px;margin:0;color:var(--text)}
-.close-btn{
- border:0;width:40px;height:40px;border-radius:50%;
- background:var(--soft);color:var(--text);font-size:23px
-}
+.close-btn{border:0;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--text);font-size:23px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:23px}
-.auth-tab{
- padding:13px;border-radius:13px;border:1px solid var(--line);
- background:var(--field);color:var(--text);font-weight:bold
-}
+.auth-tab{padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--field);color:var(--text);font-weight:bold}
 .auth-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.auth-label{
- display:block;font-size:13px;font-weight:bold;
- color:var(--text);margin:15px 0 8px
-}
-.auth-input{
- width:100%;height:51px;border:1px solid var(--line);
- border-radius:13px;background:var(--field);
- color:var(--text);padding:0 15px;outline:none
-}
+.auth-label{display:block;font-size:13px;font-weight:bold;color:var(--text);margin:15px 0 8px}
+.auth-input{width:100%;height:51px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--text);padding:0 15px;outline:none}
 .auth-input:focus{border-color:#54789f;box-shadow:0 0 0 3px #54789f18}
-.auth-primary{
- width:100%;border:0;border-radius:14px;padding:15px;
- background:linear-gradient(110deg,#08172d,#254c76);
- color:white;font-weight:bold;font-size:16px;margin-top:19px
-}
-.auth-link{
- border:0;background:none;color:#42678d;
- text-decoration:underline;padding:0;font-size:13px
-}
+.auth-primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(110deg,#08172d,#254c76);color:white;font-weight:bold;font-size:16px;margin-top:19px}
+.auth-link{border:0;background:none;color:#42678d;text-decoration:underline;padding:0;font-size:13px}
 .auth-links{display:flex;justify-content:space-between;margin-top:15px}
-.auth-divider{
- display:flex;align-items:center;gap:12px;color:var(--muted);
- font-size:12px;margin:23px 0
-}
-.auth-divider:before,.auth-divider:after{
- content:"";height:1px;background:var(--line);flex:1
-}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:23px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
 .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.social-btn{
- height:53px;border-radius:13px;border:1px solid var(--line);
- background:var(--field);color:var(--text);font-weight:bold;
- display:flex;align-items:center;justify-content:center;gap:10px;
- transition:.18s
-}
+.social-btn{height:53px;border-radius:13px;border:1px solid var(--line);background:var(--field);color:var(--text);font-weight:bold;display:flex;align-items:center;justify-content:center;gap:9px;transition:.18s}
 .social-btn:hover{transform:translateY(-2px);box-shadow:0 7px 17px #08172d12}
 .social-btn.google{color:#26384c}
 .social-btn.apple{background:#171a20;color:white;border-color:#171a20}
-.social-btn.facebook{background:#1877f2;color:white;border-color:#1877f2}
-.social-btn.microsoft{background:#fff;color:#26384c}
-.social-logo{width:22px;height:22px;display:block;flex-shrink:0}
-.social-btn.apple .social-logo{width:24px;height:24px}
-.auth-note{
- background:var(--soft);border:1px solid var(--line);
- border-radius:12px;padding:12px;margin-top:17px;
- color:var(--muted);font-size:11px;line-height:1.8;text-align:center
-}
-.auth-message{
- display:none;margin-top:14px;padding:12px;border-radius:11px;
- background:var(--soft);color:var(--text);font-size:12px;line-height:1.8
-}
+.social-btn.facebook{background:#2875df;color:white;border-color:#2875df}
+.social-btn.microsoft{background:#087bd1;color:white;border-color:#087bd1}
+.social-icon{font-size:19px}
+.auth-note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:17px;color:var(--muted);font-size:11px;line-height:1.8;text-align:center}
+.auth-message{display:none;margin-top:14px;padding:12px;border-radius:11px;background:var(--soft);color:var(--text);font-size:12px;line-height:1.8}
 .auth-message.show{display:block}
 .phone-row{display:grid;grid-template-columns:105px 1fr;gap:8px}
-.phone-row select{
- height:51px;border:1px solid var(--line);border-radius:13px;
- background:var(--field);color:var(--text);padding:8px
-}
+.phone-row select{height:51px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--text);padding:8px}
 .account-panel{display:none}
 .account-panel.show{display:block}
-.settings-row{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:15px 0;border-bottom:1px solid var(--line)
-}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
 .settings-row strong{display:block;font-size:14px}
-.settings-row small{
- display:block;color:var(--muted);font-size:11px;margin-top:5px
-}
+.settings-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .theme-switch{display:flex;gap:7px}
-.theme-choice{
- border:1px solid var(--line);border-radius:10px;
- background:var(--field);color:var(--text);padding:9px 12px;font-size:12px
-}
+.theme-choice{border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);padding:9px 12px;font-size:12px}
 .theme-choice.active{background:var(--navy);color:white}
 .hidden{display:none!important}
 
 @media(max-width:760px){
- .nav{padding:9px 15px}
- .brand img{width:49px;height:49px}
- .brand strong{font-size:15px}
- nav{gap:12px}
- nav a{font-size:11px}
- .nav-cta{display:none}
+ .nav{padding:9px 15px}.brand img{width:49px;height:49px}.brand strong{font-size:15px}
+ nav{gap:12px}nav a{font-size:11px}.nav-cta{display:none}
  .account-btn{padding:10px 12px;font-size:12px}
  .hero{min-height:600px;background-position:55% center}
  .hero-inner{padding:65px 22px}
  .hero h1{font-size:43px}
  .hero p{font-size:16px}
- .planner{padding:20px 16px}
- .planner-top h2{font-size:21px}
+ .planner{padding:20px 16px}.planner-top h2{font-size:21px}
  .route-line{grid-template-columns:1fr 35px 1fr;gap:6px}
  .field select,.field input{padding:12px 9px;font-size:13px}
- .interests{grid-template-columns:repeat(2,1fr)}
- .features{grid-template-columns:1fr 1fr}
- .section{padding:60px 0}
- .section-head h2{font-size:26px}
- .promo{padding:28px 22px}
- .promo-mark{font-size:42px}
+ .budget-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .budget-line input,.budget-line select{height:51px;font-size:13px;padding:10px 8px}
+ .interests{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}
+ .section{padding:60px 0}.section-head h2{font-size:26px}
+ .promo{padding:28px 22px}.promo-mark{font-size:42px}
 }
 @media(max-width:420px){
- nav a:nth-child(2){display:none}
- .features{grid-template-columns:1fr}
- .route-line{grid-template-columns:1fr}
- .swap{width:100%;height:35px}
- .auth-card{padding:21px 17px}
- .social-btn{font-size:13px}
+ nav a:nth-child(2){display:none}.features{grid-template-columns:1fr}
+ .route-line{grid-template-columns:1fr}.swap{width:100%;height:35px}
+ .auth-card{padding:21px 17px}.social-btn{font-size:13px}
 }
 </style>
 </head>
@@ -339,18 +203,13 @@ footer small{color:#8190a3}
  <div class="nav">
   <div class="brand">
    <img src="logo.webp" alt="WEIN NROOH Logo">
-   <div>
-    <strong>WEIN NROOH</strong>
-    <small>PLAN • EXPLORE • DISCOVER</small>
-   </div>
+   <div><strong>WEIN NROOH</strong><small>PLAN • EXPLORE • DISCOVER</small></div>
   </div>
-
   <nav>
    <a href="#planner">خطط رحلتك</a>
    <a href="#discover">اكتشف التجارب</a>
    <a href="#about">عن المنصة</a>
   </nav>
-
   <div class="nav-actions">
    <button class="account-btn" onclick="openAccount()">👤 حسابي</button>
    <a class="nav-cta" href="#planner">ابدأ التخطيط ←</a>
@@ -358,143 +217,60 @@ footer small{color:#8190a3}
  </div>
 </header>
 
-<section class="hero" id="hero">
+<section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">YOUR WORLD. YOUR NEXT EXPERIENCE.</div>
-
-  <h1>
-   مرحبا الساع،
-   <br>
-   <span>وين حاب تسير اليوم؟</span>
-  </h1>
-
-  <p>
-   حياك الله! من طلعة قريبة لين سفرة حول العالم،
-   خلنا نرتب لك طلعتك. اختار وين حاب تسير وميزانيتك،
-   والباقي خلّه علينا.
-  </p>
-
+  <h1>مرحبا الساع،<br><span>وين حاب تسير اليوم؟</span></h1>
+  <p>حياك الله! من طلعة قريبة لين سفرة حول العالم، خلنا نرتب لك طلعتك. اختار وين حاب تسير وميزانيتك، والباقي خلّه علينا.</p>
   <div class="hero-actions">
-   <a href="#planner">
-    <button class="btn btn-light">↙ يلا نخطط لطلعتنا</button>
-   </a>
-   <a href="#discover">
-    <button class="btn btn-outline">خلنا نكتشف</button>
-   </a>
+   <a href="#planner"><button class="btn btn-light">↙ يلا نخطط لطلعتنا</button></a>
+   <a href="#discover"><button class="btn btn-outline">خلنا نكتشف</button></a>
   </div>
+  <div class="hero-note">من دبي للعالم — وين ما تبا، نرتب لك المشوار.</div>
  </div>
 </section>
 
 <main>
-
 <div class="container planner-wrap" id="planner">
  <div class="planner">
-
   <div class="planner-top">
-   <div>
-    <h2>يلا نخطط لطلعتنا</h2>
-    <p>حدد وين حاب تسير واهتماماتك، وخلنا نرتب لك التفاصيل.</p>
-   </div>
+   <div><h2>يلا نخطط لطلعتنا</h2><p>حدد وين حاب تسير واهتماماتك، وخلنا نرتب لك التفاصيل.</p></div>
    <div style="font-size:27px">✦</div>
   </div>
 
   <div class="step"><b>1</b> اختر نوع طلعتك</div>
-
   <div class="trip-tabs">
-   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')">
-    <strong>📍 داخل الدولة</strong>
-    <small>من مدينة لمدينة داخل نفس الدولة</small>
-   </button>
-
-   <button class="trip-tab" id="international" onclick="setMode('international')">
-    <strong>✈️ برع الدولة</strong>
-    <small>من دولتك لأي وجهة حول العالم</small>
-   </button>
+   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')"><strong>📍 داخل الدولة</strong><small>من العين لدبي، أو أي مكان داخل الإمارات</small></button>
+   <button class="trip-tab" id="international" onclick="setMode('international')"><strong>✈️ برع الدولة</strong><small>من الإمارات لأي وجهة حول العالم</small></button>
   </div>
 
   <div class="step"><b>2</b> من وين وإلى وين؟</div>
-
   <div class="route-line">
    <div class="field">
-    <label>دولة الانطلاق</label>
-    <select id="originCountry" onchange="originChanged()"></select>
-
-    <div style="height:8px"></div>
-
-    <label>مدينة الانطلاق</label>
-    <select id="originCity"></select>
+    <label>دولة الانطلاق</label><select id="originCountry" onchange="originChanged()"></select>
+    <div style="height:8px"></div><label>مدينة الانطلاق</label><select id="originCity"></select>
    </div>
-
    <button class="swap" onclick="swapRoute()" title="تبديل الاتجاه">⇄</button>
-
    <div class="field">
-    <label>دولة الوجهة</label>
-    <select id="destCountry" onchange="destChanged()"></select>
-
-    <div style="height:8px"></div>
-
-    <label>المدينة أو المنطقة</label>
-    <select id="destCity"></select>
+    <label>دولة الوجهة</label><select id="destCountry" onchange="destChanged()"></select>
+    <div style="height:8px"></div><label>المدينة أو المنطقة</label><select id="destCity"></select>
    </div>
   </div>
 
   <div class="step"><b>3</b> تفاصيل الموعد والمسافرين</div>
-
   <div class="grid">
-   <div class="field">
-    <label>تاريخ الذهاب</label>
-    <input type="date" id="startDate">
-   </div>
-
-   <div class="field">
-    <label>تاريخ العودة</label>
-    <input type="date" id="endDate">
-   </div>
-
-   <div class="field">
-    <label>عدد البالغين</label>
-    <select id="adults">
-     <option>1</option>
-     <option selected>2</option>
-     <option>3</option>
-     <option>4</option>
-     <option>5</option>
-     <option>6</option>
-     <option>7</option>
-     <option>8</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>عدد الأطفال</label>
-    <select id="children">
-     <option selected>0</option>
-     <option>1</option>
-     <option>2</option>
-     <option>3</option>
-     <option>4</option>
-     <option>5</option>
-    </select>
-   </div>
+   <div class="field"><label>تاريخ الذهاب</label><input type="date" id="startDate"></div>
+   <div class="field"><label>تاريخ العودة</label><input type="date" id="endDate"></div>
+   <div class="field"><label>عدد البالغين</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+   <div class="field"><label>عدد الأطفال</label><select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
   </div>
 
   <div class="step"><b>4</b> حدد ميزانيتك</div>
-
   <div class="grid">
    <div class="field">
     <label>الميزانية الإجمالية (مطلوبة)</label>
-
     <div class="budget-line">
-     <input
-      id="budget"
-      type="number"
-      min="1"
-      step="any"
-      placeholder="أدخل المبلغ"
-      required
-      oninput="clearBudgetError()"
-     >
-
+     <input id="budget" type="number" min="1" step="any" placeholder="اكتب المبلغ">
      <select id="currency">
       <option value="AED">درهم AED</option>
       <option value="SAR">ريال SAR</option>
@@ -505,29 +281,13 @@ footer small{color:#8190a3}
       <option value="USD">دولار USD</option>
       <option value="EUR">يورو EUR</option>
       <option value="GBP">جنيه GBP</option>
-      <option value="JPY">ين JPY</option>
-      <option value="EGP">جنيه EGP</option>
      </select>
     </div>
-
-    <div class="budget-error" id="budgetError">
-     ⚠️ لازم تدخل ميزانيتك بالأرقام قبل تجهيز الخطة.
-    </div>
    </div>
-
-   <div class="field">
-    <label>طبيعة التجربة</label>
-    <select id="level">
-     <option>هادية ومريحة</option>
-     <option selected>متوازنة ومتنوعة</option>
-     <option>فخمة</option>
-     <option>مليانة مغامرات</option>
-    </select>
-   </div>
+   <div class="field"><label>طبيعة التجربة</label><select id="level"><option>هادية ومريحة</option><option selected>متوازنة ومتنوعة</option><option>فخمة</option><option>مليانة مغامرات</option></select></div>
   </div>
 
   <div class="step"><b>5</b> شو تحب تكتشف؟</div>
-
   <div class="interests" id="activities">
    <label class="interest"><input type="checkbox" value="مطاعم"> 🍽️ مطاعم</label>
    <label class="interest"><input type="checkbox" value="كافيهات"> ☕ كافيهات</label>
@@ -544,7 +304,6 @@ footer small{color:#8190a3}
   </div>
 
   <div class="step"><b>6</b> اختر الخدمات اللي تحتاجها</div>
-
   <div class="interests" id="services">
    <label class="interest"><input type="checkbox" value="تذاكر طيران"> ✈️ طيران</label>
    <label class="interest"><input type="checkbox" value="فنادق"> 🏨 فنادق</label>
@@ -553,7 +312,6 @@ footer small{color:#8190a3}
   </div>
 
   <div class="step"><b>7</b> كيف تبا نخطط لك؟</div>
-
   <div class="field">
    <select id="planning">
     <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
@@ -562,59 +320,25 @@ footer small{color:#8190a3}
    </select>
   </div>
 
-  <button class="planner-submit" onclick="createPlan()">
-   ✦ جهّز لي تفاصيل خطتي
-  </button>
-
+  <button class="planner-submit" onclick="createPlan()">✦ جهّز لي تفاصيل خطتي</button>
   <div class="result" id="result"></div>
  </div>
 </div>
 
 <section class="section" id="discover">
  <div class="container">
-
   <div class="section-head">
    <div class="eyebrow">DISCOVER MORE</div>
    <h2>عالم من التجارب بانتظارك</h2>
    <p>مو بس سفر. كل طلعة وكل تجربة وكل مكان يديد يبدأ من هني.</p>
   </div>
-
   <div class="features">
-   <div class="feature">
-    <div class="feature-icon">🍽️</div>
-    <h3>مطاعم ومقاهي</h3>
-    <p>اكتشف المطاعم والمقاهي والتجارب المحلية حولك.</p>
-   </div>
-
-   <div class="feature">
-    <div class="feature-icon">🎟️</div>
-    <h3>فعاليات وترفيه</h3>
-    <p>أنشطة وفعاليات وتجارب تناسب مختلف الاهتمامات.</p>
-   </div>
-
-   <div class="feature">
-    <div class="feature-icon">🌍</div>
-    <h3>وجهات عالمية</h3>
-    <p>خطط رحلاتك الدولية واكتشف مدن وثقافات يديدة.</p>
-   </div>
-
-   <div class="feature">
-    <div class="feature-icon">🏕️</div>
-    <h3>طبيعة ومغامرات</h3>
-    <p>جبال وشواطئ ومخيمات وأنشطة خارجية.</p>
-   </div>
-
-   <div class="feature">
-    <div class="feature-icon">🏨</div>
-    <h3>فنادق وإقامة</h3>
-    <p>قارن خيارات الإقامة حسب ميزانيتك واحتياجاتك.</p>
-   </div>
-
-   <div class="feature">
-    <div class="feature-icon">👨‍👩‍👧</div>
-    <h3>تجارب عائلية</h3>
-    <p>اكتشف أماكن تناسب الأطفال والعائلات.</p>
-   </div>
+   <div class="feature"><div class="feature-icon">🍽️</div><h3>مطاعم ومقاهي</h3><p>اكتشف المطاعم والمقاهي والتجارب المحلية حولك.</p></div>
+   <div class="feature"><div class="feature-icon">🎟️</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات وتجارب تناسب مختلف الاهتمامات.</p></div>
+   <div class="feature"><div class="feature-icon">🌍</div><h3>وجهات عالمية</h3><p>خطط رحلاتك الدولية واكتشف مدن وثقافات يديدة.</p></div>
+   <div class="feature"><div class="feature-icon">🏕️</div><h3>طبيعة ومغامرات</h3><p>جبال وشواطئ ومخيمات وأنشطة خارجية.</p></div>
+   <div class="feature"><div class="feature-icon">🏨</div><h3>فنادق وإقامة</h3><p>قارن خيارات الإقامة حسب ميزانيتك واحتياجاتك.</p></div>
+   <div class="feature"><div class="feature-icon">👨‍👩‍👧</div><h3>تجارب عائلية</h3><p>اكتشف أماكن تناسب الأطفال والعائلات.</p></div>
   </div>
  </div>
 </section>
@@ -623,15 +347,11 @@ footer small{color:#8190a3}
  <div class="promo">
   <div>
    <h2>مشوارك الياي يبدأ بفكرة.</h2>
-   <p>
-    WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب
-    في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.
-   </p>
+   <p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p>
   </div>
   <div class="promo-mark">✈</div>
  </div>
 </section>
-
 </main>
 
 <footer>
@@ -640,24 +360,17 @@ footer small{color:#8190a3}
  <small>© WEIN NROOH — جميع الحقوق محفوظة</small>
 </footer>
 
-<!-- نافذة الحساب -->
 <div class="modal-backdrop" id="accountModal" onclick="backdropClose(event)">
  <div class="auth-card">
-
   <div class="auth-top">
    <h2 id="authTitle">👤 حسابي</h2>
    <button class="close-btn" onclick="closeAccount()">×</button>
   </div>
 
   <div id="loginView">
-
    <div class="auth-tabs">
-    <button class="auth-tab active" id="loginTab" onclick="showAuthTab('login')">
-     تسجيل الدخول
-    </button>
-    <button class="auth-tab" id="signupTab" onclick="showAuthTab('signup')">
-     إنشاء حساب
-    </button>
+    <button class="auth-tab active" id="loginTab" onclick="showAuthTab('login')">تسجيل الدخول</button>
+    <button class="auth-tab" id="signupTab" onclick="showAuthTab('signup')">إنشاء حساب</button>
    </div>
 
    <div id="nameWrap" class="hidden">
@@ -666,33 +379,16 @@ footer small{color:#8190a3}
    </div>
 
    <label class="auth-label">البريد الإلكتروني</label>
-   <input
-    class="auth-input"
-    id="authEmail"
-    type="email"
-    placeholder="name@example.com"
-    autocomplete="email"
-   >
+   <input class="auth-input" id="authEmail" type="email" placeholder="name@example.com" autocomplete="email">
 
    <div id="passwordWrap">
     <label class="auth-label">كلمة المرور</label>
-    <input
-     class="auth-input"
-     id="authPassword"
-     type="password"
-     placeholder="أدخل كلمة المرور"
-     autocomplete="current-password"
-    >
+    <input class="auth-input" id="authPassword" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
    </div>
 
    <div id="confirmWrap" class="hidden">
     <label class="auth-label">تأكيد كلمة المرور</label>
-    <input
-     class="auth-input"
-     id="authConfirm"
-     type="password"
-     placeholder="أعد كتابة كلمة المرور"
-    >
+    <input class="auth-input" id="authConfirm" type="password" placeholder="أعد كتابة كلمة المرور">
    </div>
 
    <div class="auth-links" id="loginLinks">
@@ -700,68 +396,24 @@ footer small{color:#8190a3}
     <button class="auth-link" onclick="showPhone()">الدخول برقم الهاتف</button>
    </div>
 
-   <button class="auth-primary" id="authSubmit" onclick="submitEmailAuth()">
-    متابعة
-   </button>
+   <button class="auth-primary" id="authSubmit" onclick="submitEmailAuth()">متابعة</button>
 
    <div class="auth-divider">أو الدخول عبر</div>
 
    <div class="social-grid">
-
-    <!-- Google -->
-    <button class="social-btn google" onclick="providerLogin('Google')">
-     <svg class="social-logo" viewBox="0 0 48 48" aria-label="Google">
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" transform="translate(0 5)"/>
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.73 7.18l7.65 5.94c4.47-4.13 7.16-10.2 7.16-17.59z"/>
-      <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56z"/>
-      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.65-5.94c-2.13 1.43-4.86 2.28-8.25 2.28-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-     </svg>
-     Google
-    </button>
-
-    <!-- Apple -->
-    <button class="social-btn apple" onclick="providerLogin('Apple')">
-     <svg class="social-logo" viewBox="0 0 24 24" aria-label="Apple" fill="white">
-      <path d="M16.37 12.2c.02 2.14 1.88 2.85 1.9 2.86-.02.05-.3 1.03-.98 2.04-.59.87-1.2 1.73-2.17 1.75-.95.02-1.26-.57-2.35-.57-1.1 0-1.44.55-2.34.59-.94.03-1.66-.94-2.25-1.8-1.22-1.77-2.15-5.01-.9-7.2.62-1.08 1.73-1.76 2.93-1.78.91-.02 1.77.62 2.34.62.56 0 1.62-.77 2.73-.66.46.02 1.75.19 2.58 1.42-.07.04-1.54.9-1.52 2.73zM14.6 5.98c.49-.59.82-1.4.73-2.21-.71.03-1.57.47-2.08 1.06-.46.53-.87 1.36-.76 2.15.79.06 1.62-.4 2.11-1z"/>
-     </svg>
-     Apple
-    </button>
-
-    <!-- Microsoft -->
-    <button class="social-btn microsoft" onclick="providerLogin('Microsoft')">
-     <svg class="social-logo" viewBox="0 0 24 24" aria-label="Microsoft">
-      <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
-      <rect x="13" y="1" width="10" height="10" fill="#7fba00"/>
-      <rect x="1" y="13" width="10" height="10" fill="#00a4ef"/>
-      <rect x="13" y="13" width="10" height="10" fill="#ffb900"/>
-     </svg>
-     Microsoft
-    </button>
-
-    <!-- Facebook -->
-    <button class="social-btn facebook" onclick="providerLogin('Facebook')">
-     <svg class="social-logo" viewBox="0 0 24 24" aria-label="Facebook" fill="white">
-      <path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.7V3.14C16.5 3.05 15.5 3 14.32 3c-2.48 0-4.18 1.52-4.18 4.3v2.3H7.33v3.2h2.81V21z"/>
-     </svg>
-     Facebook
-    </button>
-
+    <button class="social-btn google" onclick="providerLogin('Google')"><span class="social-icon">🌐</span> Google</button>
+    <button class="social-btn apple" onclick="providerLogin('Apple')"><span class="social-icon">●</span> Apple</button>
+    <button class="social-btn facebook" onclick="providerLogin('Facebook')"><span class="social-icon">f</span> Facebook</button>
+    <button class="social-btn microsoft" onclick="providerLogin('Microsoft')"><span class="social-icon">▦</span> Microsoft</button>
    </div>
 
-   <div class="auth-note">
-    🔒 تسجيل الدخول الفعلي يحتاج ربط خدمة مصادقة آمنة وتفعيل مزودي الدخول.
-   </div>
-
+   <div class="auth-note">🔒 تسجيل الدخول الفعلي يحتاج ربط خدمة مصادقة آمنة وتفعيل مزودي الدخول.</div>
    <div class="auth-message" id="authMessage"></div>
   </div>
 
   <div id="phoneView" class="hidden">
-   <p style="color:var(--muted);font-size:13px;line-height:1.8">
-    أدخل رقم هاتفك مع مفتاح الدولة لإرسال رمز تحقق برسالة نصية.
-   </p>
-
+   <p style="color:var(--muted);font-size:13px;line-height:1.8">أدخل رقم هاتفك مع مفتاح الدولة لإرسال رمز تحقق برسالة نصية.</p>
    <label class="auth-label">رقم الهاتف</label>
-
    <div class="phone-row">
     <select id="phoneCode">
      <option value="+971">🇦🇪 +971</option>
@@ -774,91 +426,51 @@ footer small{color:#8190a3}
      <option value="+44">🇬🇧 +44</option>
      <option value="+1">🇺🇸 +1</option>
     </select>
-
     <input class="auth-input" id="phoneNumber" type="tel" placeholder="رقم الهاتف">
    </div>
-
    <button class="auth-primary" onclick="requestPhoneCode()">إرسال رمز التحقق</button>
-
    <div id="otpWrap" class="hidden">
     <label class="auth-label">رمز التحقق</label>
     <input class="auth-input" id="otpCode" inputmode="numeric" maxlength="6" placeholder="أدخل الرمز المكوّن من 6 أرقام">
     <button class="auth-primary" onclick="verifyPhoneCode()">تأكيد الرمز</button>
    </div>
-
-   <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">
-    العودة لتسجيل الدخول
-   </button>
-
+   <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="phoneMessage"></div>
-
-   <div class="auth-note">
-    إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل.
-   </div>
+   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل. لن يتم إرسال رمز حقيقي قبل الربط.</div>
   </div>
 
   <div id="forgotView" class="hidden">
-   <p style="color:var(--muted);font-size:13px;line-height:1.8">
-    اكتب بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور.
-   </p>
-
+   <p style="color:var(--muted);font-size:13px;line-height:1.8">اكتب بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور.</p>
    <label class="auth-label">البريد الإلكتروني</label>
    <input class="auth-input" id="forgotEmail" type="email" placeholder="name@example.com">
-
    <button class="auth-primary" onclick="resetPassword()">إرسال رابط الاستعادة</button>
-
-   <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">
-    العودة لتسجيل الدخول
-   </button>
-
+   <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="forgotMessage"></div>
   </div>
 
   <div id="accountView" class="account-panel">
    <div style="background:var(--soft);padding:17px;border-radius:15px;margin-bottom:15px">
     <strong id="accountName">أهلاً بك في وين نروح 👋</strong>
-    <p id="accountEmail" style="color:var(--muted);font-size:12px;margin-bottom:0">
-     حسابك وإعداداتك
-    </p>
+    <p id="accountEmail" style="color:var(--muted);font-size:12px;margin-bottom:0">حسابك وإعداداتك</p>
    </div>
-
    <div class="settings-row">
-    <div>
-     <strong>🎨 مظهر التطبيق</strong>
-     <small>اختر المظهر اللي يريحك</small>
-    </div>
-
+    <div><strong>🎨 مظهر التطبيق</strong><small>اختر المظهر اللي يريحك</small></div>
     <div class="theme-switch">
      <button class="theme-choice active" id="lightTheme" onclick="setTheme('light')">☀️ فاتح</button>
      <button class="theme-choice" id="darkTheme" onclick="setTheme('dark')">🌙 داكن</button>
     </div>
    </div>
-
    <div class="settings-row">
-    <div>
-     <strong>🌐 لغة التطبيق</strong>
-     <small>العربية حالياً</small>
-    </div>
+    <div><strong>🌐 لغة التطبيق</strong><small>العربية حالياً</small></div>
     <span style="font-size:12px;color:var(--muted)">العربية</span>
    </div>
-
    <div class="settings-row">
-    <div>
-     <strong>💱 العملة الافتراضية</strong>
-     <small>تقدر تغيرها عند التخطيط</small>
-    </div>
+    <div><strong>💱 العملة الافتراضية</strong><small>تقدر تغيرها عند التخطيط</small></div>
     <span style="font-size:12px;color:var(--muted)">حسب اختيارك</span>
    </div>
-
-   <button class="auth-primary" style="background:#8b3540" onclick="signOutDemo()">
-    تسجيل الخروج
-   </button>
-
-   <div class="auth-note">
-    الحساب في هذه النسخة تجريبي. حفظ الحسابات والرحلات بشكل آمن يحتاج ربط قاعدة بيانات وخدمة تسجيل دخول.
-   </div>
+   <button class="auth-primary" style="background:#8b3540" onclick="signOutDemo()">تسجيل الخروج</button>
+   <div class="auth-note">الحساب في هذه النسخة تجريبي. حفظ الحسابات والرحلات بشكل آمن يحتاج ربط قاعدة بيانات وخدمة تسجيل دخول.</div>
   </div>
-
  </div>
 </div>
 
@@ -899,72 +511,15 @@ const countries={
 };
 
 const $=id=>document.getElementById(id);
-let mode="domestic";
-let authMode="login";
+let mode="domestic",authMode="login";
 
-/* صورة برج خليفة */
-async function loadBurjKhalifaImage(){
- const hero=$("hero");
-
- const fallback=
- "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=90";
-
- hero.style.backgroundImage=
- `linear-gradient(90deg,#07172df0 0%,#07172db8 48%,#07172d55 100%),url("${fallback}")`;
-
- try{
-  const api=
-   "https://commons.wikimedia.org/w/api.php"+
-   "?action=query"+
-   "&generator=search"+
-   "&gsrsearch="+encodeURIComponent('filetype:bitmap "Burj Khalifa" Dubai')+
-   "&gsrnamespace=6"+
-   "&gsrlimit=15"+
-   "&prop=imageinfo"+
-   "&iiprop=url"+
-   "&iiurlwidth=2000"+
-   "&format=json"+
-   "&origin=*";
-
-  const response=await fetch(api);
-  if(!response.ok)throw new Error("Image search failed");
-
-  const data=await response.json();
-  const pages=Object.values(data.query?.pages||{});
-
-  const suitable=pages.find(page=>{
-   const title=(page.title||"").toLowerCase();
-   return title.includes("burj khalifa") &&
-          page.imageinfo &&
-          page.imageinfo[0]?.thumburl;
-  });
-
-  if(!suitable)return;
-
-  const imageUrl=suitable.imageinfo[0].thumburl;
-
-  const image=new Image();
-  image.onload=()=>{
-   hero.style.backgroundImage=
-    `linear-gradient(90deg,#07172de0 0%,#07172d9c 48%,#07172d35 100%),url("${imageUrl}")`;
-  };
-  image.src=imageUrl;
-
- }catch(error){
-  console.log("Using Dubai background fallback.");
- }
-}
-
-/* قوائم الدول والمدن */
 function fillCountryList(){
  Object.keys(countries).forEach(c=>{
   $("originCountry").add(new Option(c,c));
   $("destCountry").add(new Option(c,c));
  });
-
  $("originCountry").value="الإمارات العربية المتحدة";
  $("destCountry").value="الإمارات العربية المتحدة";
-
  fillCities("originCity","originCountry");
  fillCities("destCity","destCountry");
 }
@@ -972,15 +527,11 @@ function fillCountryList(){
 function fillCities(cityId,countryId){
  const city=$(cityId);
  city.innerHTML="";
-
- (countries[$(countryId).value]||[]).forEach(c=>{
-  city.add(new Option(c,c));
- });
+ (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
 }
 
 function originChanged(){
  fillCities("originCity","originCountry");
-
  if(mode==="domestic"){
   $("destCountry").value=$("originCountry").value;
   fillCities("destCity","destCountry");
@@ -993,23 +544,20 @@ function destChanged(){
 
 function setMode(m){
  mode=m;
-
  $("domestic").classList.toggle("active",m==="domestic");
  $("international").classList.toggle("active",m==="international");
 
  if(m==="domestic"){
   $("destCountry").value=$("originCountry").value;
  }else if($("destCountry").value===$("originCountry").value){
-  $("destCountry").value=
-   Object.keys(countries).find(c=>c!==$("originCountry").value);
+  $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
  }
 
  fillCities("destCity","destCountry");
 }
 
 function swapRoute(){
- let c=$("originCountry").value;
- let city=$("originCity").value;
+ let c=$("originCountry").value,city=$("originCity").value;
 
  $("originCountry").value=$("destCountry").value;
  $("destCountry").value=c;
@@ -1020,47 +568,18 @@ function swapRoute(){
  $("originCity").value=$("destCity").value;
  $("destCity").value=city;
 
- mode=$("originCountry").value===$("destCountry").value
-  ?"domestic":"international";
-
+ mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
  $("domestic").classList.toggle("active",mode==="domestic");
  $("international").classList.toggle("active",mode==="international");
 }
 
-/* الميزانية المطلوبة */
-function clearBudgetError(){
- const budget=$("budget");
- budget.classList.remove("invalid");
- $("budgetError").classList.remove("show");
-}
-
-function validateBudget(){
- const budget=$("budget");
- const value=Number(budget.value);
-
- if(!budget.value.trim() || !Number.isFinite(value) || value<=0){
-  budget.classList.add("invalid");
-  $("budgetError").classList.add("show");
-  budget.focus();
-  return false;
- }
-
- clearBudgetError();
- return true;
-}
-
-/* تجهيز ملخص الخطة */
 function createPlan(){
+ const originCountry=$("originCountry").value;
+ const destinationCountry=$("destCountry").value;
+ const from=$("originCity").value+"، "+originCountry;
+ const to=$("destCity").value+"، "+destinationCountry;
 
- if(!validateBudget()){
-  $("budgetError").scrollIntoView({behavior:"smooth",block:"center"});
-  return;
- }
-
- const from=$("originCity").value+"، "+$("originCountry").value;
- const to=$("destCity").value+"، "+$("destCountry").value;
-
- if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
+ if(mode==="domestic"&&originCountry!==destinationCountry){
   alert("للطلعة داخل الدولة اختَر نفس الدولة للانطلاق والوجهة.");
   return;
  }
@@ -1073,52 +592,33 @@ function createPlan(){
   return;
  }
 
- const activities=[
-  ...$("activities").querySelectorAll("input:checked")
- ].map(x=>x.value);
+ const budgetInput=$("budget");
+ const budgetValue=Number(budgetInput.value);
 
- const services=[
-  ...$("services").querySelectorAll("input:checked")
- ].map(x=>x.value);
+ if(!budgetInput.value||!Number.isFinite(budgetValue)||budgetValue<=0){
+  alert("الميزانية مطلوبة. اكتب المبلغ اللي حاطه للطلعة.");
+  budgetInput.focus();
+  budgetInput.scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
 
- const budget=Number($("budget").value).toLocaleString("en-US")
-  +" "+$("currency").value;
+ const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
+ const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
+ const budget=budgetValue.toLocaleString()+" "+$("currency").value;
 
  const result=$("result");
  result.style.display="block";
- result.replaceChildren();
 
- const heading=document.createElement("strong");
- heading.textContent="تم تسجيل اختيارات طلعتك بنجاح ✦";
- result.appendChild(heading);
-
- const lines=[
-  "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة"),
-  "الانطلاق: "+from,
-  "الوجهة: "+to,
-  "الذهاب: "+(start||"ما حددت"),
-  "العودة: "+(end||"ما حددت"),
-  "المسافرون: "+$("adults").value+" بالغ، "+$("children").value+" طفل",
-  "الميزانية: "+budget,
-  "طبيعة التجربة: "+$("level").value,
-  "الاهتمامات: "+(activities.join("، ")||"كل التجارب"),
-  "الخدمات: "+(services.join("، ")||"ما حددت"),
-  "طريقة التخطيط: "+$("planning").selectedOptions[0].text
- ];
-
- lines.forEach(line=>{
-  const div=document.createElement("div");
-  div.textContent=line;
-  result.appendChild(div);
- });
-
- const hr=document.createElement("hr");
- result.appendChild(hr);
-
- const note=document.createElement("small");
- note.textContent=
-  "هذي نسخة واجهة تجريبية. ربط الذكاء الاصطناعي والخرائط والأسعار والحجوزات مطلوب عشان يتولد برنامج رحلة فعلي.";
- result.appendChild(note);
+ result.innerHTML="<strong>تم تسجيل اختيارات طلعتك بنجاح ✦</strong><br>"+
+ "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة")+"<br>"+
+ "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
+ "الذهاب: "+(start||"ما حددت")+"<br>العودة: "+(end||"ما حددت")+"<br>"+
+ "المسافرين: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
+ "الميزانية: "+budget+"<br>طبيعة التجربة: "+$("level").value+"<br>"+
+ "الاهتمامات: "+(activities.join("، ")||"كل التجارب")+"<br>"+
+ "الخدمات: "+(services.join("، ")||"ما حددت")+"<br>"+
+ "طريقة التخطيط: "+$("planning").selectedOptions[0].text+
+ "<hr><small>هذي نسخة واجهة تجريبية. ربط الذكاء الاصطناعي والخرائط والأسعار والحجوزات مطلوب عشان يتولد برنامج رحلة فعلي.</small>";
 
  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -1138,32 +638,24 @@ function backdropClose(e){
 }
 
 function hideAuthViews(){
- ["loginView","phoneView","forgotView","accountView"].forEach(id=>{
-  $(id).classList.add("hidden");
- });
+ ["loginView","phoneView","forgotView","accountView"].forEach(id=>$(id).classList.add("hidden"));
 }
 
-function showAuthTab(selectedMode){
- authMode=selectedMode;
-
+function showAuthTab(mode){
+ authMode=mode;
  hideAuthViews();
  $("loginView").classList.remove("hidden");
 
- $("loginTab").classList.toggle("active",selectedMode==="login");
- $("signupTab").classList.toggle("active",selectedMode==="signup");
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
 
- $("authTitle").textContent=
-  selectedMode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
-
- $("nameWrap").classList.toggle("hidden",selectedMode!=="signup");
- $("confirmWrap").classList.toggle("hidden",selectedMode!=="signup");
- $("loginLinks").classList.toggle("hidden",selectedMode!=="login");
-
+ $("authTitle").textContent=mode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
+ $("nameWrap").classList.toggle("hidden",mode!=="signup");
+ $("confirmWrap").classList.toggle("hidden",mode!=="signup");
+ $("loginLinks").classList.toggle("hidden",mode!=="login");
  $("passwordWrap").classList.remove("hidden");
 
- $("authSubmit").textContent=
-  selectedMode==="login"?"متابعة":"إنشاء حساب";
-
+ $("authSubmit").textContent=mode==="login"?"متابعة":"إنشاء حساب";
  showMessage("authMessage","");
 }
 
@@ -1216,17 +708,11 @@ function submitEmailAuth(){
   }
  }
 
- showMessage(
-  "authMessage",
-  "واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل إنشاء الحساب أو تسجيل الدخول فعلياً."
- );
+ showMessage("authMessage","واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل إنشاء الحساب أو تسجيل الدخول فعلياً.");
 }
 
 function providerLogin(provider){
- showMessage(
-  "authMessage",
-  "تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بإعدادات الموقع أولاً."
- );
+ showMessage("authMessage","تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بإعدادات الموقع أولاً.");
 }
 
 function requestPhoneCode(){
@@ -1237,17 +723,11 @@ function requestPhoneCode(){
   return;
  }
 
- showMessage(
-  "phoneMessage",
-  "لإرسال رمز SMS حقيقي، لازم نربط Firebase Phone Authentication ونفعّل إعداداته. ما تم إرسال رسالة حالياً."
- );
+ showMessage("phoneMessage","لإرسال رمز SMS حقيقي، لازم نربط Firebase Phone Authentication ونفعّل إعداداته. ما تم إرسال رسالة حالياً.");
 }
 
 function verifyPhoneCode(){
- showMessage(
-  "phoneMessage",
-  "تأكيد الرمز يحتاج ربط خدمة التحقق الفعلية أولاً."
- );
+ showMessage("phoneMessage","تأكيد الرمز يحتاج ربط خدمة التحقق الفعلية أولاً.");
 }
 
 function resetPassword(){
@@ -1258,10 +738,7 @@ function resetPassword(){
   return;
  }
 
- showMessage(
-  "forgotMessage",
-  "واجهة استعادة كلمة المرور جاهزة. إرسال رابط الاستعادة فعلياً يحتاج ربط خدمة المصادقة."
- );
+ showMessage("forgotMessage","واجهة استعادة كلمة المرور جاهزة. إرسال رابط الاستعادة فعلياً يحتاج ربط خدمة المصادقة.");
 }
 
 function signOutDemo(){
@@ -1273,17 +750,12 @@ function signOutDemo(){
 
 function setTheme(theme){
  document.body.classList.toggle("dark",theme==="dark");
-
  $("lightTheme").classList.toggle("active",theme==="light");
  $("darkTheme").classList.toggle("active",theme==="dark");
-
- document.querySelector('meta[name="theme-color"]').content=
-  theme==="dark"?"#0c1727":"#08172d";
+ document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#0c1727":"#08172d";
 }
 
-/* تشغيل الموقع */
 fillCountryList();
-loadBurjKhalifaImage();
 </script>
 
 </body>
