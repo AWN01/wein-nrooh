@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08172d">
 <title>WEIN NROOH | وين نروح؟</title>
-
 <style>
 :root{
  --navy:#08172d;--navy2:#102746;--blue:#244c79;
@@ -35,46 +34,36 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .nav-cta{background:#dce4ee;color:#08172d}
 .account-btn{background:#203b5c;color:white;border:1px solid #ffffff30}
 
+/* الواجهة الرئيسية */
 .hero{
- min-height:540px;
+ min-height:620px;
  position:relative;
  overflow:hidden;
  color:white;
  background:
- linear-gradient(90deg,#07172df2 0%,#07172dcc 48%,#07172d65 100%),
- url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85")
- center/cover;
+ linear-gradient(90deg,#07172df0 0%,#07172db8 48%,#07172d55 100%),
+ url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=90")
+ center 42%/cover;
  display:flex;
  align-items:center;
- transition:background-image .4s ease;
 }
-.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%)}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%);
+}
 .hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 28px;position:relative;z-index:1}
 .eyebrow{color:#d1dce8;font-size:12px;letter-spacing:4px}
-.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.3;margin:22px 0 15px;max-width:850px}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.3;margin:22px 0 15px;max-width:760px}
 .hero h1 span{color:#c7d3e0}
-.hero p{color:#d6dfeb;line-height:2;font-size:16px;max-width:650px}
+.hero p{color:#e0e7ef;line-height:2;font-size:18px;max-width:650px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{border:0;border-radius:30px;padding:15px 25px;font-weight:bold}
 .btn-light{background:#e2e8f0;color:#0a1b32}
 .btn-outline{background:transparent;border:1px solid #ffffff80;color:white}
 .hero-note{margin-top:38px;color:#d4deea;font-size:12px;letter-spacing:1px}
-.country-badge{
- display:inline-flex;align-items:center;gap:9px;
- padding:13px 22px;border:1px solid #ffffff65;
- border-radius:40px;background:#08172dcc;color:white;
- font-weight:bold;margin-bottom:18px;font-size:15px
-}
-.landmark-caption{
- display:inline-block;margin-top:25px;padding:10px 17px;
- border-radius:30px;background:#08172dbb;color:#fff;
- font-size:13px;border:1px solid #ffffff35
-}
-.location-tools{margin-top:15px}
-.location-tools button{
- border:1px solid #ffffff65;background:#08172d99;
- color:white;border-radius:25px;padding:9px 15px;font-size:12px
-}
 
 .container{max-width:1200px;margin:auto;padding:0 22px}
 .planner-wrap{margin-top:-55px;position:relative;z-index:2}
@@ -102,7 +91,7 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .interest input{accent-color:#102746}
 .interest:has(input:checked){background:var(--soft);border-color:#7189a5}
 .planner-submit{width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);color:white;border-radius:13px;padding:18px;font-weight:bold;margin-top:24px;box-shadow:0 8px 20px #08172d20}
-.result{display:none;margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2;overflow-wrap:anywhere}
+.result{display:none;margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2}
 .section{padding:85px 0}
 .section-head{text-align:center;margin-bottom:35px}
 .section-head .eyebrow{color:#6b7f97}
@@ -169,8 +158,11 @@ footer small{color:#8190a3}
  .nav{padding:9px 15px}.brand img{width:49px;height:49px}.brand strong{font-size:15px}
  nav{gap:12px}nav a{font-size:11px}.nav-cta{display:none}
  .account-btn{padding:10px 12px;font-size:12px}
- .hero{min-height:490px;background-position:58% center}.hero-inner{padding:65px 22px}
- .hero h1{font-size:43px}.planner{padding:20px 16px}.planner-top h2{font-size:21px}
+ .hero{min-height:600px;background-position:55% center}
+ .hero-inner{padding:65px 22px}
+ .hero h1{font-size:43px}
+ .hero p{font-size:16px}
+ .planner{padding:20px 16px}.planner-top h2{font-size:21px}
  .route-line{grid-template-columns:1fr 35px 1fr;gap:6px}
  .field select,.field input{padding:12px 9px;font-size:13px}
  .interests{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}
@@ -184,7 +176,6 @@ footer small{color:#8190a3}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -194,47 +185,27 @@ footer small{color:#8190a3}
    <div><strong>WEIN NROOH</strong><small>PLAN • EXPLORE • DISCOVER</small></div>
   </div>
   <nav>
-   <a href="#planner">خطط طلعتك</a>
+   <a href="#planner">خطط رحلتك</a>
    <a href="#discover">اكتشف التجارب</a>
    <a href="#about">عن المنصة</a>
   </nav>
   <div class="nav-actions">
    <button class="account-btn" onclick="openAccount()">👤 حسابي</button>
-   <a class="nav-cta" href="#planner">يلا نخطط ←</a>
+   <a class="nav-cta" href="#planner">ابدأ التخطيط ←</a>
   </div>
  </div>
 </header>
 
-<section class="hero" id="hero">
+<section class="hero">
  <div class="hero-inner">
-
-  <div class="country-badge" id="countryBadge">🇦🇪 الإمارات العربية المتحدة</div>
-
   <div class="eyebrow">YOUR WORLD. YOUR NEXT EXPERIENCE.</div>
-
-  <h1 id="heroTitle">مرحبا الساع،<br><span>وين حاب تسير اليوم؟</span></h1>
-
-  <p id="heroDescription">
-   حياك الله! من طلعة قريبة لين سفرة حول العالم،
-   خلنا نرتب لك طلعتك. اختار وين حاب تسير،
-   والباقي خلّه علينا.
-  </p>
-
+  <h1>مرحبا الساع،<br><span>وين حاب تسير اليوم؟</span></h1>
+  <p>حياك الله! من طلعة قريبة لين سفرة حول العالم، خلنا نرتب لك طلعتك. اختار وين حاب تسير وميزانيتك، والباقي خلّه علينا.</p>
   <div class="hero-actions">
-   <a href="#planner"><button class="btn btn-light">يلا نخطط لطلعتنا ↙</button></a>
-   <button class="btn btn-outline" onclick="surpriseMe()">✨ فاجئني!</button>
+   <a href="#planner"><button class="btn btn-light">↙ يلا نخطط لطلعتنا</button></a>
    <a href="#discover"><button class="btn btn-outline">خلنا نكتشف</button></a>
   </div>
-
-  <div class="landmark-caption" id="landmarkCaption">
-   🇦🇪 من أشهر معالم الإمارات: برج خليفة
-  </div>
-
-  <div class="location-tools">
-   <button onclick="detectVisitorCountry()">📍 حدّد موقعي</button>
-  </div>
-
-  <div class="hero-note">LOCAL GETAWAYS · WORLDWIDE TRAVEL · UNIQUE EXPERIENCES</div>
+  <div class="hero-note">من دبي للعالم — وين ما تبا، نرتب لك المشوار.</div>
  </div>
 </section>
 
@@ -242,18 +213,14 @@ footer small{color:#8190a3}
 <div class="container planner-wrap" id="planner">
  <div class="planner">
   <div class="planner-top">
-   <div><h2>يلا نرتب طلعتنا</h2><p>خبرنا وين حاب تسير، وخلنا نساعدك ترتب مشوارك.</p></div>
+   <div><h2>يلا نخطط لطلعتنا</h2><p>حدد وين حاب تسير واهتماماتك، وخلنا نرتب لك التفاصيل.</p></div>
    <div style="font-size:27px">✦</div>
   </div>
 
-  <div class="step"><b>1</b> اختار نوع طلعتك</div>
+  <div class="step"><b>1</b> اختر نوع طلعتك</div>
   <div class="trip-tabs">
-   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')">
-    <strong>📍 داخل الدولة</strong><small>خلنا نكتشف أماكن حلوة في ديرتنا</small>
-   </button>
-   <button class="trip-tab" id="international" onclick="setMode('international')">
-    <strong>✈️ برع الدولة</strong><small>يلا نختار لنا وجهة ونسافر</small>
-   </button>
+   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')"><strong>📍 داخل الدولة</strong><small>من العين لدبي، أو أي مكان داخل الإمارات</small></button>
+   <button class="trip-tab" id="international" onclick="setMode('international')"><strong>✈️ برع الدولة</strong><small>من الإمارات لأي وجهة حول العالم</small></button>
   </div>
 
   <div class="step"><b>2</b> من وين وإلى وين؟</div>
@@ -273,8 +240,8 @@ footer small{color:#8190a3}
   <div class="grid">
    <div class="field"><label>تاريخ الذهاب</label><input type="date" id="startDate"></div>
    <div class="field"><label>تاريخ العودة</label><input type="date" id="endDate"></div>
-   <div class="field"><label>عدد الكبار</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-   <div class="field"><label>عدد اليهال</label><select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+   <div class="field"><label>عدد البالغين</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+   <div class="field"><label>عدد الأطفال</label><select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
   </div>
 
   <div class="step"><b>4</b> حدد ميزانيتك</div>
@@ -287,15 +254,14 @@ footer small{color:#8190a3}
       <option value="QAR">ريال QAR</option><option value="KWD">دينار KWD</option>
       <option value="BHD">دينار BHD</option><option value="OMR">ريال OMR</option>
       <option value="USD">دولار USD</option><option value="EUR">يورو EUR</option>
-      <option value="GBP">جنيه GBP</option><option value="JPY">ين JPY</option>
-      <option value="EGP">جنيه مصري EGP</option>
+      <option value="GBP">جنيه GBP</option>
      </select>
     </div>
    </div>
    <div class="field"><label>طبيعة التجربة</label><select id="level"><option>هادية ومريحة</option><option selected>متوازنة ومتنوعة</option><option>فخمة</option><option>مليانة مغامرات</option></select></div>
   </div>
 
-  <div class="step"><b>5</b> شو تحب تسوي؟</div>
+  <div class="step"><b>5</b> شو تحب تكتشف؟</div>
   <div class="interests" id="activities">
    <label class="interest"><input type="checkbox" value="مطاعم"> 🍽️ مطاعم</label>
    <label class="interest"><input type="checkbox" value="كافيهات"> ☕ كافيهات</label>
@@ -303,15 +269,15 @@ footer small{color:#8190a3}
    <label class="interest"><input type="checkbox" value="فعاليات"> 🎭 فعاليات</label>
    <label class="interest"><input type="checkbox" value="طبيعة"> 🌿 طبيعة</label>
    <label class="interest"><input type="checkbox" value="مغامرات"> 🏔️ مغامرات</label>
-   <label class="interest"><input type="checkbox" value="أطفال وعائلة"> 👨‍👩‍👧‍👦 عائلة</label>
+   <label class="interest"><input type="checkbox" value="أطفال وعائلة"> 👨‍👩‍👧‍👦 أطفال وعائلة</label>
    <label class="interest"><input type="checkbox" value="متاحف ومعالم"> 🏛️ معالم</label>
    <label class="interest"><input type="checkbox" value="شواطئ"> 🏖️ شواطئ</label>
    <label class="interest"><input type="checkbox" value="استرخاء"> 🧖 استرخاء</label>
    <label class="interest"><input type="checkbox" value="رياضة"> ⚽ رياضة</label>
-   <label class="interest"><input type="checkbox" value="تجارب جديدة"> ✨ تجارب يديدة</label>
+   <label class="interest"><input type="checkbox" value="تجارب جديدة"> ✨ تجارب جديدة</label>
   </div>
 
-  <div class="step"><b>6</b> اختار الخدمات اللي تحتاجها</div>
+  <div class="step"><b>6</b> اختر الخدمات اللي تحتاجها</div>
   <div class="interests" id="services">
    <label class="interest"><input type="checkbox" value="تذاكر طيران"> ✈️ طيران</label>
    <label class="interest"><input type="checkbox" value="فنادق"> 🏨 فنادق</label>
@@ -319,41 +285,34 @@ footer small{color:#8190a3}
    <label class="interest"><input type="checkbox" value="جولات سياحية"> 🗺️ جولات</label>
   </div>
 
-  <div class="step"><b>7</b> كيف تحب نرتب لك الطلعة؟</div>
+  <div class="step"><b>7</b> كيف تبا نخطط لك؟</div>
   <div class="field"><select id="planning">
-   <option value="automatic">🤖 اقترح لي برنامج متكامل</option>
+   <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
    <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option>
-   <option value="mix">✨ ورّني اقتراحات وأنا أختار</option>
+   <option value="mix">✨ اعرض اقتراحات وأنا أختار</option>
   </select></div>
 
-  <button class="planner-submit" onclick="createPlan()">✦ يلا جهّز لي خطتي</button>
+  <button class="planner-submit" onclick="createPlan()">✦ جهّز لي تفاصيل خطتي</button>
   <div class="result" id="result"></div>
  </div>
 </div>
 
 <section class="section" id="discover">
  <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">DISCOVER MORE</div>
-   <h2>وين ما تسير، التجارب بانتظارك</h2>
-   <p>من طلعة بسيطة لين سفرة بعيدة، خلنا نساعدك تكتشف أماكن يديدة.</p>
-  </div>
+  <div class="section-head"><div class="eyebrow">DISCOVER MORE</div><h2>عالم من التجارب بانتظارك</h2><p>مو بس سفر. كل طلعة وكل تجربة وكل مكان يديد يبدأ من هني.</p></div>
   <div class="features">
-   <div class="feature"><div class="feature-icon">🍽️</div><h3>مطاعم وكافيهات</h3><p>اكتشف المطاعم والكافيهات والأماكن الحلوة.</p></div>
-   <div class="feature"><div class="feature-icon">🎟️</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات تناسب اهتماماتك.</p></div>
-   <div class="feature"><div class="feature-icon">🌍</div><h3>وجهات حول العالم</h3><p>اختار وجهتك واكتشف مدن وثقافات يديدة.</p></div>
-   <div class="feature"><div class="feature-icon">🏕️</div><h3>طبيعة ومغامرات</h3><p>جبال وشواطئ ومخيمات ومغامرات.</p></div>
-   <div class="feature"><div class="feature-icon">🏨</div><h3>فنادق وسكن</h3><p>قارن خيارات السكن على حسب ميزانيتك.</p></div>
-   <div class="feature"><div class="feature-icon">👨‍👩‍👧</div><h3>طلعات عائلية</h3><p>اكتشف أماكن تناسبك إنت والعائلة.</p></div>
+   <div class="feature"><div class="feature-icon">🍽️</div><h3>مطاعم ومقاهي</h3><p>اكتشف المطاعم والمقاهي والتجارب المحلية حولك.</p></div>
+   <div class="feature"><div class="feature-icon">🎟️</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات وتجارب تناسب مختلف الاهتمامات.</p></div>
+   <div class="feature"><div class="feature-icon">🌍</div><h3>وجهات عالمية</h3><p>خطط رحلاتك الدولية واكتشف مدن وثقافات يديدة.</p></div>
+   <div class="feature"><div class="feature-icon">🏕️</div><h3>طبيعة ومغامرات</h3><p>جبال وشواطئ ومخيمات وأنشطة خارجية.</p></div>
+   <div class="feature"><div class="feature-icon">🏨</div><h3>فنادق وإقامة</h3><p>قارن خيارات الإقامة حسب ميزانيتك واحتياجاتك.</p></div>
+   <div class="feature"><div class="feature-icon">👨‍👩‍👧</div><h3>تجارب عائلية</h3><p>اكتشف أماكن تناسب الأطفال والعائلات.</p></div>
   </div>
  </div>
 </section>
 
 <section class="container" id="about" style="padding-bottom:75px">
- <div class="promo">
-  <div><h2>مشوارك الياي يبدأ من هني.</h2><p>WEIN NROOH يجمع لك أفكار الطلعات والتخطيط واكتشاف الأماكن في مكان واحد. وين ما حاب تسير، خلنا نساعدك.</p></div>
-  <div class="promo-mark">✈</div>
- </div>
+ <div class="promo"><div><h2>مشوارك الياي يبدأ بفكرة.</h2><p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p></div><div class="promo-mark">✈</div></div>
 </section>
 </main>
 
@@ -363,7 +322,6 @@ footer small{color:#8190a3}
  <small>© WEIN NROOH — جميع الحقوق محفوظة</small>
 </footer>
 
-<!-- نافذة حسابي -->
 <div class="modal-backdrop" id="accountModal" onclick="backdropClose(event)">
  <div class="auth-card">
   <div class="auth-top">
@@ -376,32 +334,25 @@ footer small{color:#8190a3}
     <button class="auth-tab active" id="loginTab" onclick="showAuthTab('login')">تسجيل الدخول</button>
     <button class="auth-tab" id="signupTab" onclick="showAuthTab('signup')">إنشاء حساب</button>
    </div>
-
    <div id="nameWrap" class="hidden">
     <label class="auth-label">الاسم الكامل</label>
     <input class="auth-input" id="authName" placeholder="اكتب اسمك">
    </div>
-
    <label class="auth-label">البريد الإلكتروني</label>
    <input class="auth-input" id="authEmail" type="email" placeholder="name@example.com" autocomplete="email">
-
    <div id="passwordWrap">
     <label class="auth-label">كلمة المرور</label>
     <input class="auth-input" id="authPassword" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
    </div>
-
    <div id="confirmWrap" class="hidden">
     <label class="auth-label">تأكيد كلمة المرور</label>
     <input class="auth-input" id="authConfirm" type="password" placeholder="أعد كتابة كلمة المرور">
    </div>
-
    <div class="auth-links" id="loginLinks">
     <button class="auth-link" onclick="showForgot()">نسيت كلمة المرور؟</button>
     <button class="auth-link" onclick="showPhone()">الدخول برقم الهاتف</button>
    </div>
-
    <button class="auth-primary" id="authSubmit" onclick="submitEmailAuth()">متابعة</button>
-
    <div class="auth-divider">أو الدخول عبر</div>
    <div class="social-grid">
     <button class="social-btn google" onclick="providerLogin('Google')"><span class="social-icon">🌐</span> Google</button>
@@ -428,7 +379,7 @@ footer small{color:#8190a3}
    </div>
    <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="phoneMessage"></div>
-   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعداداته. لن يتم إرسال رمز حقيقي قبل الربط.</div>
+   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل. لن يتم إرسال رمز حقيقي قبل الربط.</div>
   </div>
 
   <div id="forgotView" class="hidden">
@@ -442,11 +393,11 @@ footer small{color:#8190a3}
 
   <div id="accountView" class="account-panel">
    <div style="background:var(--soft);padding:17px;border-radius:15px;margin-bottom:15px">
-    <strong id="accountName">مرحبا الساع 👋</strong>
+    <strong id="accountName">أهلاً بك في وين نروح 👋</strong>
     <p id="accountEmail" style="color:var(--muted);font-size:12px;margin-bottom:0">حسابك وإعداداتك</p>
    </div>
    <div class="settings-row">
-    <div><strong>🎨 مظهر التطبيق</strong><small>اختار المظهر اللي يريحك</small></div>
+    <div><strong>🎨 مظهر التطبيق</strong><small>اختر المظهر اللي يريحك</small></div>
     <div class="theme-switch">
      <button class="theme-choice active" id="lightTheme" onclick="setTheme('light')">☀️ فاتح</button>
      <button class="theme-choice" id="darkTheme" onclick="setTheme('dark')">🌙 داكن</button>
@@ -457,11 +408,11 @@ footer small{color:#8190a3}
     <span style="font-size:12px;color:var(--muted)">العربية</span>
    </div>
    <div class="settings-row">
-    <div><strong>💱 العملة الافتراضية</strong><small>تقدر تغيرها وقت التخطيط</small></div>
+    <div><strong>💱 العملة الافتراضية</strong><small>تقدر تغيرها عند التخطيط</small></div>
     <span style="font-size:12px;color:var(--muted)">حسب اختيارك</span>
    </div>
    <button class="auth-primary" style="background:#8b3540" onclick="signOutDemo()">تسجيل الخروج</button>
-   <div class="auth-note">الحساب في هالنسخة تجريبي. حفظ الحسابات والرحلات بشكل آمن يحتاج ربط قاعدة بيانات وخدمة تسجيل دخول.</div>
+   <div class="auth-note">الحساب في هذه النسخة تجريبي. حفظ الحسابات والرحلات بشكل آمن يحتاج ربط قاعدة بيانات وخدمة تسجيل دخول.</div>
   </div>
  </div>
 </div>
@@ -489,135 +440,8 @@ const countries={
 "البرتغال":["لشبونة","بورتو"]
 };
 
-const landmarks={
- "الإمارات العربية المتحدة":{name:"برج خليفة",search:"Burj Khalifa Dubai"},
- "السعودية":{name:"مركز المملكة",search:"Kingdom Centre Riyadh"},
- "عُمان":{name:"جامع السلطان قابوس",search:"Sultan Qaboos Grand Mosque Muscat"},
- "قطر":{name:"متحف الفن الإسلامي",search:"Museum of Islamic Art Doha"},
- "البحرين":{name:"مركز البحرين التجاري العالمي",search:"Bahrain World Trade Center"},
- "الكويت":{name:"أبراج الكويت",search:"Kuwait Towers"},
- "روسيا":{name:"كاتدرائية القديس باسيل",search:"Saint Basil Cathedral Moscow"},
- "تركيا":{name:"آيا صوفيا",search:"Hagia Sophia Istanbul"},
- "المملكة المتحدة":{name:"ساعة بيغ بن",search:"Big Ben London"},
- "فرنسا":{name:"برج إيفل",search:"Eiffel Tower Paris"},
- "إيطاليا":{name:"الكولوسيوم",search:"Colosseum Rome"},
- "سويسرا":{name:"ماترهورن",search:"Matterhorn Switzerland"},
- "ألمانيا":{name:"بوابة براندنبورغ",search:"Brandenburg Gate Berlin"},
- "إسبانيا":{name:"ساغرادا فاميليا",search:"Sagrada Familia Barcelona"},
- "اليونان":{name:"الأكروبوليس",search:"Acropolis Athens"},
- "اليابان":{name:"برج طوكيو",search:"Tokyo Tower Japan"},
- "الصين":{name:"سور الصين العظيم",search:"Great Wall of China"},
- "تايلاند":{name:"معبد وات أرون",search:"Wat Arun Bangkok"},
- "ماليزيا":{name:"برجا بتروناس",search:"Petronas Towers Kuala Lumpur"},
- "سنغافورة":{name:"مارينا باي ساندز",search:"Marina Bay Sands Singapore"},
- "الولايات المتحدة":{name:"تمثال الحرية",search:"Statue of Liberty New York"},
- "كندا":{name:"برج سي إن",search:"CN Tower Toronto"},
- "مصر":{name:"أهرامات الجيزة",search:"Great Pyramid of Giza"},
- "المغرب":{name:"مسجد الحسن الثاني",search:"Hassan II Mosque Casablanca"},
- "جورجيا":{name:"قلعة ناريكالا",search:"Narikala Fortress Tbilisi"},
- "أذربيجان":{name:"أبراج اللهب",search:"Flame Towers Baku"},
- "أستراليا":{name:"دار أوبرا سيدني",search:"Sydney Opera House"},
- "الهند":{name:"تاج محل",search:"Taj Mahal India"},
- "إندونيسيا":{name:"معبد تاناه لوت",search:"Tanah Lot Bali"},
- "النمسا":{name:"قصر شونبرون",search:"Schonbrunn Palace Vienna"},
- "هولندا":{name:"طواحين كيندردايك",search:"Kinderdijk Windmills"},
- "البرتغال":{name:"برج بيليم",search:"Belem Tower Lisbon"}
-};
-
-const countryCodes={
- AE:"الإمارات العربية المتحدة",SA:"السعودية",OM:"عُمان",QA:"قطر",
- BH:"البحرين",KW:"الكويت",RU:"روسيا",TR:"تركيا",GB:"المملكة المتحدة",
- FR:"فرنسا",IT:"إيطاليا",CH:"سويسرا",DE:"ألمانيا",ES:"إسبانيا",
- GR:"اليونان",JP:"اليابان",CN:"الصين",TH:"تايلاند",MY:"ماليزيا",
- SG:"سنغافورة",US:"الولايات المتحدة",CA:"كندا",EG:"مصر",MA:"المغرب",
- GE:"جورجيا",AZ:"أذربيجان",AU:"أستراليا",IN:"الهند",ID:"إندونيسيا",
- AT:"النمسا",NL:"هولندا",PT:"البرتغال"
-};
-
-const currencyByCountry={
- "الإمارات العربية المتحدة":"AED","السعودية":"SAR","عُمان":"OMR",
- "قطر":"QAR","البحرين":"BHD","الكويت":"KWD",
- "الولايات المتحدة":"USD","المملكة المتحدة":"GBP",
- "فرنسا":"EUR","إيطاليا":"EUR","ألمانيا":"EUR",
- "إسبانيا":"EUR","اليونان":"EUR","البرتغال":"EUR",
- "النمسا":"EUR","هولندا":"EUR","اليابان":"JPY","مصر":"EGP"
-};
-
-const currencyLabels={
- AED:"درهم AED",SAR:"ريال SAR",QAR:"ريال QAR",KWD:"دينار KWD",
- BHD:"دينار BHD",OMR:"ريال OMR",USD:"دولار USD",EUR:"يورو EUR",
- GBP:"جنيه GBP",JPY:"ين JPY",EGP:"جنيه مصري EGP"
-};
-
 const $=id=>document.getElementById(id);
-const defaultHeroImage="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85";
-
 let mode="domestic",authMode="login";
-let lastHeroCountry="";
-let heroRequest=0;
-
-function setHeroBackground(url){
- $("hero").style.backgroundImage=
-  'linear-gradient(90deg,#07172df2 0%,#07172dcc 48%,#07172d65 100%),url("'+url+'")';
-}
-
-async function updateHeroForCountry(country){
- if(!$("hero"))return;
-
- const request=++heroRequest;
- const info=landmarks[country];
-
- $("countryBadge").textContent="🌍 "+country;
- $("heroTitle").innerHTML="مرحبا الساع،<br><span>وين حاب تسير اليوم؟</span>";
- $("heroDescription").textContent=
-  "حياك الله! من طلعة قريبة لين سفرة حول العالم، خلنا نرتب لك طلعتك. اختار وين حاب تسير، والباقي خلّه علينا.";
-
- if(!info){
-  $("landmarkCaption").textContent="🌍 خلنا نكتشف "+country;
-  setHeroBackground(defaultHeroImage);
-  lastHeroCountry=country;
-  return;
- }
-
- $("landmarkCaption").textContent="🌍 من أشهر معالم "+country+": "+info.name;
-
- if(lastHeroCountry===country)return;
- lastHeroCountry=country;
- setHeroBackground(defaultHeroImage);
-
- try{
-  const url="https://commons.wikimedia.org/w/api.php?action=query"+
-   "&generator=search&gsrsearch="+encodeURIComponent('filetype:bitmap "'+info.search+'"')+
-   "&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1600"+
-   "&format=json&origin=*";
-
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Image search failed");
-
-  const data=await response.json();
-  const pages=Object.values(data.query?.pages||{});
-
-  const match=pages.find(page=>
-   page.imageinfo?.[0]?.thumburl &&
-   /\.(jpg|jpeg|png|webp)(\?|$)/i.test(page.imageinfo[0].thumburl)
-  );
-
-  if(match){
-   const imageUrl=match.imageinfo[0].thumburl;
-   const testImage=new Image();
-
-   testImage.onload=()=>{
-    if(request===heroRequest)setHeroBackground(imageUrl);
-   };
-   testImage.onerror=()=>{
-    if(request===heroRequest)setHeroBackground(defaultHeroImage);
-   };
-   testImage.src=imageUrl;
-  }
- }catch(error){
-  console.log("تعذر تحميل صورة المعلم:",error);
- }
-}
 
 function fillCountryList(){
  Object.keys(countries).forEach(c=>{
@@ -629,39 +453,23 @@ function fillCountryList(){
  fillCities("originCity","originCountry");
  fillCities("destCity","destCountry");
 }
-
 function fillCities(cityId,countryId){
  const city=$(cityId);
  city.innerHTML="";
  (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
 }
-
 function originChanged(){
  fillCities("originCity","originCountry");
  if(mode==="domestic"){
   $("destCountry").value=$("originCountry").value;
   fillCities("destCity","destCountry");
  }
- updateHeroForCountry($("originCountry").value);
- updateCurrency($("originCountry").value);
 }
-
-function destChanged(){
- fillCities("destCity","destCountry");
-}
-
-function updateCurrency(country){
- const code=currencyByCountry[country];
- if(!code)return;
- const option=[...$("currency").options].find(o=>o.value===code);
- if(option)$("currency").value=code;
-}
-
+function destChanged(){fillCities("destCity","destCountry")}
 function setMode(m){
  mode=m;
  $("domestic").classList.toggle("active",m==="domestic");
  $("international").classList.toggle("active",m==="international");
-
  if(m==="domestic"){
   $("destCountry").value=$("originCountry").value;
  }else if($("destCountry").value===$("originCountry").value){
@@ -669,155 +477,46 @@ function setMode(m){
  }
  fillCities("destCity","destCountry");
 }
-
 function swapRoute(){
- let c=$("originCountry").value;
- let city=$("originCity").value;
-
+ let c=$("originCountry").value,city=$("originCity").value;
  $("originCountry").value=$("destCountry").value;
  $("destCountry").value=c;
-
  fillCities("originCity","originCountry");
  fillCities("destCity","destCountry");
-
  $("originCity").value=$("destCity").value;
  $("destCity").value=city;
-
  mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
  $("domestic").classList.toggle("active",mode==="domestic");
  $("international").classList.toggle("active",mode==="international");
-
- updateHeroForCountry($("originCountry").value);
- updateCurrency($("originCountry").value);
 }
-
 function createPlan(){
  const from=$("originCity").value+"، "+$("originCountry").value;
  const to=$("destCity").value+"، "+$("destCountry").value;
-
  if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
-  alert("للطلعة داخل الدولة، اختار نفس الدولة للانطلاق والوجهة.");
+  alert("للطلعة داخل الدولة اختَر نفس الدولة للانطلاق والوجهة.");
   return;
  }
-
- const start=$("startDate").value;
- const end=$("endDate").value;
-
+ const start=$("startDate").value,end=$("endDate").value;
  if(start&&end&&end<start){
   alert("تاريخ العودة لازم يكون عقب تاريخ الذهاب.");
   return;
  }
-
  const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
  const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
- const budget=$("budget").value?Number($("budget").value).toLocaleString()+" "+$("currency").value:"ما حددت ميزانية";
-
+ const budget=$("budget").value?Number($("budget").value).toLocaleString()+" "+$("currency").value:"ما حددت";
  const result=$("result");
  result.style.display="block";
-
- const lines=[
-  "<strong>يا سلام! هذي تفاصيل طلعتك ✦</strong>",
-  "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة"),
-  "الانطلاق: "+from,
-  "الوجهة: "+to,
-  "الذهاب: "+(start||"ما حددت"),
-  "العودة: "+(end||"ما حددت"),
-  "المسافرين: "+$("adults").value+" كبار، "+$("children").value+" يهال",
-  "الميزانية: "+budget,
-  "طبيعة التجربة: "+$("level").value,
-  "اهتماماتك: "+(activities.join("، ")||"كل التجارب"),
-  "الخدمات: "+(services.join("، ")||"ما حددت"),
-  "طريقة التخطيط: "+$("planning").selectedOptions[0].text
- ];
-
- result.replaceChildren();
- lines.forEach((line,index)=>{
-  const div=document.createElement("div");
-  if(index===0)div.innerHTML=line;
-  else div.textContent=line;
-  result.appendChild(div);
- });
- const note=document.createElement("small");
- note.textContent="هذي نسخة تجريبية تسجل اختياراتك. توليد برنامج فعلي وحجوزات وأسعار يحتاج ربط خدمات خارجية.";
- result.appendChild(document.createElement("hr"));
- result.appendChild(note);
+ result.innerHTML="<strong>تم تسجيل اختيارات طلعتك بنجاح ✦</strong><br>"+
+ "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة")+"<br>"+
+ "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
+ "الذهاب: "+(start||"ما حددت")+"<br>العودة: "+(end||"ما حددت")+"<br>"+
+ "المسافرين: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
+ "الميزانية: "+budget+"<br>طبيعة التجربة: "+$("level").value+"<br>"+
+ "الاهتمامات: "+(activities.join("، ")||"كل التجارب")+"<br>"+
+ "الخدمات: "+(services.join("، ")||"ما حددت")+"<br>"+
+ "طريقة التخطيط: "+$("planning").selectedOptions[0].text+
+ "<hr><small>هذي نسخة واجهة تجريبية. ربط الذكاء الاصطناعي والخرائط والأسعار والحجوزات مطلوب عشان يتولد برنامج رحلة فعلي.</small>";
  result.scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-function surpriseMe(){
- const countryNames=Object.keys(countries);
- const country=countryNames[Math.floor(Math.random()*countryNames.length)];
- const cities=countries[country];
- const city=cities[Math.floor(Math.random()*cities.length)];
-
- $("destCountry").value=country;
- fillCities("destCity","destCountry");
- $("destCity").value=city;
-
- if(country===$("originCountry").value){
-  mode="domestic";
- }else{
-  mode="international";
- }
- $("domestic").classList.toggle("active",mode==="domestic");
- $("international").classList.toggle("active",mode==="international");
-
- const checks=[...$("activities").querySelectorAll("input")];
- checks.forEach(c=>c.checked=false);
-
- const shuffled=checks.sort(()=>Math.random()-.5);
- shuffled.slice(0,2).forEach(c=>c.checked=true);
-
- alert("شو رايك في "+city+"، "+country+"؟ ✨\nهذي وجهة عشوائية نقترحها عليك!");
- $("planner").scrollIntoView({behavior:"smooth"});
-}
-
-async function detectVisitorCountry(){
- if(!navigator.geolocation){
-  alert("تحديد الموقع مب متوفر في هالمتصفح. تقدر تختار الدولة يدوياً.");
-  return;
- }
-
- navigator.geolocation.getCurrentPosition(async position=>{
-  try{
-   const lat=position.coords.latitude;
-   const lng=position.coords.longitude;
-
-   const response=await fetch(
-    "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+
-    lat+"&longitude="+lng+"&localityLanguage=ar"
-   );
-
-   if(!response.ok)throw new Error("Location unavailable");
-
-   const data=await response.json();
-   const country=countryCodes[data.countryCode]||data.countryName;
-   const city=data.city||data.locality||"";
-
-   if(countries[country]){
-    $("originCountry").value=country;
-    fillCities("originCity","originCountry");
-
-    const cityOption=[...$("originCity").options].find(o=>
-     o.value===city || (city&&city.includes(o.value))
-    );
-    if(cityOption)$("originCity").value=cityOption.value;
-
-    if(mode==="domestic"){
-     $("destCountry").value=country;
-     fillCities("destCity","destCountry");
-    }
-    updateCurrency(country);
-   }
-
-   updateHeroForCountry(country);
-
-  }catch(error){
-   alert("ما قدرنا نحدد الدولة الحين. تقدر تختارها من القائمة.");
-  }
- },()=>{
-  alert("ما حصلنا إذن الموقع. تقدر تختار الدولة من القائمة أو تضغط تحديد موقعي مرة ثانية.");
- },{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
 }
 
 /* الحساب وتبديل الصفحات */
@@ -827,51 +526,42 @@ function openAccount(){
 }
 function closeAccount(){$("accountModal").classList.remove("show")}
 function backdropClose(e){if(e.target===$("accountModal"))closeAccount()}
-
 function hideAuthViews(){
  ["loginView","phoneView","forgotView","accountView"].forEach(id=>$(id).classList.add("hidden"));
 }
-
-function showAuthTab(modeName){
- authMode=modeName;
+function showAuthTab(mode){
+ authMode=mode;
  hideAuthViews();
  $("loginView").classList.remove("hidden");
- $("loginTab").classList.toggle("active",modeName==="login");
- $("signupTab").classList.toggle("active",modeName==="signup");
- $("authTitle").textContent=modeName==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
- $("nameWrap").classList.toggle("hidden",modeName!=="signup");
- $("confirmWrap").classList.toggle("hidden",modeName!=="signup");
- $("loginLinks").classList.toggle("hidden",modeName!=="login");
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("authTitle").textContent=mode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
+ $("nameWrap").classList.toggle("hidden",mode!=="signup");
+ $("confirmWrap").classList.toggle("hidden",mode!=="signup");
+ $("loginLinks").classList.toggle("hidden",mode!=="login");
  $("passwordWrap").classList.remove("hidden");
- $("authSubmit").textContent=modeName==="login"?"متابعة":"إنشاء حساب";
+ $("authSubmit").textContent=mode==="login"?"متابعة":"إنشاء حساب";
  showMessage("authMessage","");
 }
-
 function showPhone(){
  hideAuthViews();
  $("phoneView").classList.remove("hidden");
  $("authTitle").textContent="📱 الدخول برقم الهاتف";
 }
-
 function showForgot(){
  hideAuthViews();
  $("forgotView").classList.remove("hidden");
  $("authTitle").textContent="استعادة كلمة المرور";
  $("forgotEmail").value=$("authEmail").value;
 }
-
 function backToLogin(){showAuthTab("login")}
-
 function showMessage(id,msg){
  const el=$(id);
  el.textContent=msg;
  el.classList.toggle("show",!!msg);
 }
-
 function submitEmailAuth(){
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
-
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!email.includes("@")){
   showMessage("authMessage","اكتب بريد إلكتروني صحيح.");
   return;
@@ -890,59 +580,44 @@ function submitEmailAuth(){
    return;
   }
  }
- showMessage("authMessage","واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل الحساب فعلياً.");
+ showMessage("authMessage","واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل إنشاء الحساب أو تسجيل الدخول فعلياً.");
 }
-
 function providerLogin(provider){
- showMessage("authMessage","تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بالموقع.");
+ showMessage("authMessage","تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بإعدادات الموقع أولاً.");
 }
-
 function requestPhoneCode(){
  const number=$("phoneNumber").value.trim();
  if(number.length<7){
   showMessage("phoneMessage","تأكد من كتابة رقم هاتف صحيح.");
   return;
  }
- showMessage("phoneMessage","إرسال رمز SMS يحتاج ربط خدمة التحقق الفعلية. ما تم إرسال رسالة حالياً.");
+ showMessage("phoneMessage","لإرسال رمز SMS حقيقي، لازم نربط Firebase Phone Authentication ونفعّل إعداداته. ما تم إرسال رسالة حالياً.");
 }
-
 function verifyPhoneCode(){
  showMessage("phoneMessage","تأكيد الرمز يحتاج ربط خدمة التحقق الفعلية أولاً.");
 }
-
 function resetPassword(){
  const email=$("forgotEmail").value.trim();
  if(!email||!email.includes("@")){
   showMessage("forgotMessage","اكتب بريد إلكتروني صحيح.");
   return;
  }
- showMessage("forgotMessage","إرسال رابط الاستعادة يحتاج ربط خدمة المصادقة.");
+ showMessage("forgotMessage","واجهة استعادة كلمة المرور جاهزة. إرسال رابط الاستعادة فعلياً يحتاج ربط خدمة المصادقة.");
 }
-
 function signOutDemo(){
  showAuthTab("login");
  $("authEmail").value="";
  $("authPassword").value="";
- showMessage("authMessage","رجعناك لشاشة تسجيل الدخول.");
+ showMessage("authMessage","تم الرجوع إلى شاشة تسجيل الدخول التجريبية.");
 }
-
 function setTheme(theme){
  document.body.classList.toggle("dark",theme==="dark");
  $("lightTheme").classList.toggle("active",theme==="light");
  $("darkTheme").classList.toggle("active",theme==="dark");
- document.querySelector('meta[name="theme-color"]').content=
-  theme==="dark"?"#0c1727":"#08172d";
+ document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#0c1727":"#08172d";
 }
 
-/* تشغيل الموقع */
 fillCountryList();
-updateHeroForCountry("الإمارات العربية المتحدة");
-updateCurrency("الإمارات العربية المتحدة");
-
-window.addEventListener("load",()=>{
- setTimeout(detectVisitorCountry,900);
-});
 </script>
-
 </body>
 </html>
