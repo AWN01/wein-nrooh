@@ -6,21 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08172d">
 <title>WEIN NROOH | وين نروح؟</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
  --navy:#08172d;--navy2:#102746;--blue:#244c79;
  --silver:#c6d0dc;--light:#f4f6f9;--white:#fff;
- --muted:#8995a5;--line:#e4e9ef;--gold:#b9c6d5;
- --page:#f4f6f9;--card:#fff;--ink:#14243a;--field:#fbfcfd;
-}
-[data-theme="dark"]{
- --light:#101a29;--page:#101a29;--card:#19283b;
- --white:#19283b;--ink:#edf3fa;--muted:#aab7c7;
- --line:#34445a;--field:#142236;
+ --muted:#8995a5;--line:#e4e9ef;
+ --page:#f4f6f9;--card:#fff;--ink:#14243a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font-family:Arial,"Tahoma",sans-serif;transition:background .2s,color .2s}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{position:sticky;top:0;z-index:10;background:#08172df2;backdrop-filter:blur(16px);color:white;border-bottom:1px solid #ffffff18}
@@ -32,9 +28,9 @@ header{position:sticky;top:0;z-index:10;background:#08172df2;backdrop-filter:blu
 nav{display:flex;gap:25px;align-items:center}
 nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 nav a:hover{color:white}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.nav-cta{background:#dce4ee;color:#08172d;padding:12px 19px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold}
-.account-btn{background:transparent;border:1px solid #ffffff70;color:white;padding:11px 15px;border-radius:30px;font-size:13px}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.nav-cta,.account-open{background:#dce4ee;color:#08172d;padding:12px 17px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold;border:0}
+.account-open{background:#244c79;color:white}
 .hero{min-height:540px;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,#07172df2 0%,#07172dcc 48%,#07172d65 100%),url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85") center/cover;display:flex;align-items:center}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%)}
 .hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 28px;position:relative;z-index:1}
@@ -61,29 +57,29 @@ nav a:hover{color:white}
 .trip-tab strong{display:block;font-size:15px;margin-bottom:6px}
 .trip-tab small{opacity:.75;font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:var(--muted)}
-.field select,.field input,.modal-field input,.modal-field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--field);color:var(--ink);outline:none}
-.field select:focus,.field input:focus,.modal-field input:focus,.modal-field select:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:#526176}
+.field select,.field input{width:100%;border:1px solid #dce3eb;border-radius:11px;padding:14px;background:#fbfcfd;color:#172b43;outline:none}
+.field select:focus,.field input:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
 .field{min-width:0}
 .route-line{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;align-items:end}
 .swap{height:47px;border:1px solid #dce3eb;background:#f4f6f9;border-radius:12px;color:#17385d;font-size:20px}
 .interests{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.interest{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--field);display:flex;gap:9px;align-items:center;font-size:12px}
+.interest{border:1px solid #e1e7ee;border-radius:12px;padding:13px;background:#fafbfd;display:flex;gap:9px;align-items:center;font-size:12px}
 .interest input{accent-color:#102746}
 .interest:has(input:checked){background:#eaf0f6;border-color:#7189a5}
 .planner-submit{width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);color:white;border-radius:13px;padding:18px;font-weight:bold;margin-top:24px;box-shadow:0 8px 20px #08172d20}
-.result{display:none;margin-top:18px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:2}
+.result{display:none;margin-top:18px;background:#eef3f8;border:1px solid #dce5ef;border-radius:14px;padding:20px;line-height:2}
 .section{padding:85px 0}
 .section-head{text-align:center;margin-bottom:35px}
 .section-head .eyebrow{color:#6b7f97}
-.section-head h2{font-size:32px;color:var(--ink);margin:12px 0}
-.section-head p{color:var(--muted);line-height:1.9;font-size:14px}
+.section-head h2{font-size:32px;color:#10243d;margin:12px 0}
+.section-head p{color:#778497;line-height:1.9;font-size:14px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:25px;transition:.2s}
 .feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #10274612}
 .feature-icon{width:53px;height:53px;background:#edf2f7;border-radius:15px;display:grid;place-items:center;font-size:25px}
 .feature h3{font-size:17px;margin:18px 0 9px}
-.feature p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.feature p{font-size:13px;color:#7b8797;line-height:1.9;margin:0}
 .promo{background:linear-gradient(120deg,#08172d,#17395f);border-radius:22px;padding:45px;color:white;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .promo h2{font-size:27px;margin:0 0 12px}
 .promo p{color:#d1dbe6;font-size:13px;line-height:1.9;max-width:560px}
@@ -94,47 +90,66 @@ footer p{font-size:11px;color:#9eacbd;letter-spacing:2px}
 footer small{color:#8190a3}
 
 /* الحساب والإعدادات */
-.modal-backdrop{display:none;position:fixed;inset:0;background:#061326b8;z-index:50;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.modal-backdrop.open{display:flex}
-.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:25px;box-shadow:0 25px 80px #0005;position:relative}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-head h2{margin:0;font-size:22px}
-.close-btn{border:0;background:var(--field);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:20px}
-.modal-tabs{display:flex;gap:8px;margin-bottom:18px}
-.modal-tabs button,.subtab{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
-.modal-tabs button.active,.subtab.active{background:var(--navy);color:white}
-.modal-field{margin:13px 0}
-.modal-field label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px;color:var(--muted)}
-.primary-action{width:100%;padding:14px;border:0;border-radius:11px;background:var(--navy);color:white;font-weight:bold;margin-top:12px}
-.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-.social-btn{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
-.text-action{border:0;background:transparent;color:#47719c;text-decoration:underline;padding:10px 0;font-size:13px}
-.note{font-size:12px;line-height:1.8;color:var(--muted);background:var(--field);padding:12px;border-radius:10px;margin-top:14px}
-.status-msg{font-size:13px;line-height:1.8;margin-top:12px;color:#47719c}
-.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.settings-row:last-child{border-bottom:0}
-.settings-row select{max-width:170px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink)}
-.settings-row strong{font-size:14px}
-.settings-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.saved-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--field);font-size:13px;line-height:1.8}
-.saved-item button{margin-top:7px;border:0;border-radius:8px;padding:7px 11px;background:#8b3440;color:white}
+.modal-overlay{position:fixed;inset:0;z-index:9999;background:#06152bdc;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal-card{position:relative;background:#f8faff;color:#102746;width:100%;max-width:510px;max-height:94vh;overflow:auto;border-radius:25px;padding:27px 22px;box-shadow:0 25px 80px #0005}
+.modal-close{position:absolute;left:16px;top:14px;border:0;background:#e8eef8;color:#102746;width:40px;height:40px;border-radius:50%;font-size:25px}
+.modal-card h2{margin:5px 0 24px;font-size:27px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.auth-tabs button,.social-btn{padding:14px 8px;border:1px solid #d8e0eb;border-radius:14px;background:#fff;color:#102746;font-weight:bold}
+.auth-tabs button.active{background:#08172d;color:white}
+.auth-label{display:block;font-size:14px;font-weight:bold;margin:17px 0 8px}
+.auth-input{width:100%;padding:15px;border:1px solid #d4deeb;border-radius:13px;background:#fff;color:#102746;font-size:16px}
+.auth-main{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(110deg,#08172d,#244c79);color:white;font-size:17px;font-weight:bold;margin-top:18px}
+.forgot-link{display:block;margin:16px 0;text-align:left;color:#244c79;background:none;border:0;text-decoration:underline}
+.auth-divider{text-align:center;color:#8995a5;margin:22px 0}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.social-btn{min-height:58px;transition:.2s}
+.social-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px #10274620}
+.social-btn.google{background:white;color:#202b3b}
+.social-btn.apple{background:#171a20;color:white;border-color:#171a20}
+.social-btn.microsoft{background:#0876d9;color:white;border-color:#0876d9}
+.social-btn.facebook{background:#2878e8;color:white;border-color:#2878e8}
+.social-btn.email{background:#e9eef6;color:#102746}
+.social-btn.phone{background:linear-gradient(120deg,#244c79,#08172d);color:white}
+.phone-line{display:grid;grid-template-columns:112px 1fr;gap:9px}
+.phone-line select{border:1px solid #d4deeb;border-radius:12px;padding:12px;background:white}
+.auth-message{font-size:13px;line-height:1.8;color:#244c79;min-height:20px}
+.settings-area{border-top:1px solid #e1e7ef;margin-top:24px;padding-top:18px}
+.settings-area h3{margin:5px 0 15px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e5eaf1}
+.settings-row button{border:1px solid #d4deeb;border-radius:10px;background:#fff;color:#102746;padding:10px 14px}
+.theme-choices{display:flex;gap:8px}
+.theme-choices button.active{background:#102746;color:white}
+.account-status{font-size:13px;color:#68788c;line-height:1.8}
+#recaptcha-container{margin-top:12px}
+body.dark-mode{--page:#101827;--card:#19263a;--ink:#edf3fa;--line:#2d3d54}
+body.dark-mode .planner-top p,body.dark-mode .feature p{color:#b5c1d0}
+body.dark-mode .section-head h2{color:#edf3fa}
+body.dark-mode .section-head p{color:#b5c1d0}
+body.dark-mode .feature-icon{background:#263851}
+body.dark-mode .planner{box-shadow:0 15px 40px #0003}
+body.dark-mode .field label{color:#c5d0de}
+body.dark-mode .field input,body.dark-mode .field select{background:#24334a;color:white;border-color:#40516a}
+body.dark-mode .interest{background:#223149;color:white;border-color:#40516a}
+body.dark-mode .interest:has(input:checked){background:#304967}
+body.dark-mode .result{background:#223149;color:white;border-color:#40516a}
 @media(max-width:760px){
- .nav{padding:9px 15px}.brand img{width:49px;height:49px}.brand strong{font-size:15px}
- nav{gap:12px}nav a{font-size:11px}.nav-cta{display:none}
- .account-btn{padding:9px 11px;font-size:11px}
- .hero{min-height:490px;background-position:58% center}.hero-inner{padding:65px 22px}.hero h1{font-size:43px}
+ .nav{padding:9px 15px}.brand img{width:49px;height:49px}
+ .brand strong{font-size:15px}nav{gap:12px}nav a{font-size:11px}
+ .nav-cta{display:none}.hero{min-height:490px;background-position:58% center}
+ .hero-inner{padding:65px 22px}.hero h1{font-size:43px}
  .planner{padding:20px 16px}.planner-top h2{font-size:21px}
  .route-line{grid-template-columns:1fr 35px 1fr;gap:6px}
  .field select,.field input{padding:12px 9px;font-size:13px}
- .interests{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}
- .section{padding:60px 0}.section-head h2{font-size:26px}
- .promo{padding:28px 22px}.promo-mark{font-size:42px}
+ .interests{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr 1fr}.section{padding:60px 0}
+ .section-head h2{font-size:26px}.promo{padding:28px 22px}.promo-mark{font-size:42px}
 }
-@media(max-width:480px){
- nav a:nth-child(2),nav a:nth-child(3){display:none}
- .features{grid-template-columns:1fr}.route-line{grid-template-columns:1fr}
- .swap{width:100%;height:35px}
- .nav{gap:7px}.brand{gap:7px}.brand small{font-size:8px}
+@media(max-width:420px){
+ nav a:nth-child(2){display:none}.features{grid-template-columns:1fr}
+ .route-line{grid-template-columns:1fr}.swap{width:100%;height:35px}
+ .brand small{letter-spacing:1px}.nav{gap:8px}
+ .account-open{padding:10px 11px;font-size:12px}
 }
 </style>
 </head>
@@ -152,7 +167,7 @@ footer small{color:#8190a3}
    <a href="#about">عن المنصة</a>
   </nav>
   <div class="nav-actions">
-   <button class="account-btn" onclick="openAccount()">👤 حسابي</button>
+   <button class="account-open" onclick="openAccount()">👤 حسابي</button>
    <a class="nav-cta" href="#planner">ابدأ التخطيط ←</a>
   </div>
  </div>
@@ -174,17 +189,12 @@ footer small{color:#8190a3}
 <main>
 <div class="container planner-wrap" id="planner">
  <div class="planner">
-  <div class="planner-top">
-   <div><h2>ابدأ رحلتك من هنا</h2><p>حدد وجهتك واهتماماتك، وخلي التخطيط أسهل.</p></div>
-   <div style="font-size:27px">✦</div>
-  </div>
-
+  <div class="planner-top"><div><h2>ابدأ رحلتك من هنا</h2><p>حدد وجهتك واهتماماتك، وخلي التخطيط أسهل.</p></div><div style="font-size:27px">✦</div></div>
   <div class="step"><b>1</b> اختر نوع تجربتك</div>
   <div class="trip-tabs">
-   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')"><strong>📍 رحلة داخل الدولة</strong><small>من العين إلى دبي، أو أي مدينة قريبة</small></button>
-   <button class="trip-tab" id="international" onclick="setMode('international')"><strong>✈️ سفر دولي</strong><small>من دبي إلى موسكو أو أي وجهة عالمية</small></button>
+   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')"><strong>📍 رحلة داخل الدولة</strong><small>من مدينة إلى مدينة داخل الدولة</small></button>
+   <button class="trip-tab" id="international" onclick="setMode('international')"><strong>✈️ سفر دولي</strong><small>من دولتك إلى أي وجهة عالمية</small></button>
   </div>
-
   <div class="step"><b>2</b> من وين وإلى وين؟</div>
   <div class="route-line">
    <div class="field">
@@ -197,7 +207,6 @@ footer small{color:#8190a3}
     <div style="height:8px"></div><label>المدينة أو المنطقة</label><select id="destCity"></select>
    </div>
   </div>
-
   <div class="step"><b>3</b> تفاصيل الموعد والمسافرين</div>
   <div class="grid">
    <div class="field"><label>تاريخ الذهاب</label><input type="date" id="startDate"></div>
@@ -205,22 +214,20 @@ footer small{color:#8190a3}
    <div class="field"><label>عدد البالغين</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
    <div class="field"><label>عدد الأطفال</label><select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
   </div>
-
   <div class="step"><b>4</b> حدد ميزانيتك</div>
   <div class="grid">
-   <div class="field"><label>المبلغ المخصص للرحلة</label><input type="number" id="budget" min="0" step="any" placeholder="مثال: 5000"></div>
+   <div class="field"><label>الميزانية الإجمالية</label><input id="budget" type="number" min="0" placeholder="اكتب المبلغ"></div>
    <div class="field"><label>العملة</label>
-    <select id="budgetCurrency">
-     <option value="AED">درهم إماراتي (AED)</option><option value="SAR">ريال سعودي (SAR)</option>
-     <option value="QAR">ريال قطري (QAR)</option><option value="KWD">دينار كويتي (KWD)</option>
-     <option value="BHD">دينار بحريني (BHD)</option><option value="OMR">ريال عُماني (OMR)</option>
-     <option value="USD">دولار أمريكي (USD)</option><option value="EUR">يورو (EUR)</option>
-     <option value="GBP">جنيه إسترليني (GBP)</option><option value="RUB">روبل روسي (RUB)</option>
+    <select id="currency">
+     <option value="AED">درهم إماراتي AED</option><option value="SAR">ريال سعودي SAR</option>
+     <option value="QAR">ريال قطري QAR</option><option value="KWD">دينار كويتي KWD</option>
+     <option value="BHD">دينار بحريني BHD</option><option value="OMR">ريال عماني OMR</option>
+     <option value="USD">دولار أمريكي USD</option><option value="EUR">يورو EUR</option>
+     <option value="GBP">جنيه إسترليني GBP</option><option value="RUB">روبل RUB</option>
     </select>
    </div>
    <div class="field"><label>طبيعة التجربة</label><select id="level"><option>هادئة ومريحة</option><option selected>متوازنة ومتنوعة</option><option>فاخرة</option><option>مليئة بالمغامرات</option></select></div>
   </div>
-
   <div class="step"><b>5</b> وش تحب تكتشف؟</div>
   <div class="interests" id="activities">
    <label class="interest"><input type="checkbox" value="مطاعم"> 🍽️ مطاعم</label>
@@ -236,7 +243,6 @@ footer small{color:#8190a3}
    <label class="interest"><input type="checkbox" value="رياضة"> ⚽ رياضة</label>
    <label class="interest"><input type="checkbox" value="تجارب جديدة"> ✨ تجارب جديدة</label>
   </div>
-
   <div class="step"><b>6</b> اختر الخدمات اللي تحتاجها</div>
   <div class="interests" id="services">
    <label class="interest"><input type="checkbox" value="تذاكر طيران"> ✈️ طيران</label>
@@ -244,16 +250,9 @@ footer small{color:#8190a3}
    <label class="interest"><input type="checkbox" value="سيارة ومواصلات"> 🚘 مواصلات</label>
    <label class="interest"><input type="checkbox" value="جولات سياحية"> 🗺️ جولات</label>
   </div>
-
   <div class="step"><b>7</b> كيف تبي نخطط لك؟</div>
-  <div class="field"><select id="planning">
-   <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
-   <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option>
-   <option value="mix">✨ اعرض اقتراحات وأنا أختار</option>
-  </select></div>
-
+  <div class="field"><select id="planning"><option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option><option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option><option value="mix">✨ اعرض اقتراحات وأنا أختار</option></select></div>
   <button class="planner-submit" onclick="createPlan()">✦ جهّز لي تفاصيل خطتي</button>
-  <button class="primary-action" onclick="saveCurrentPlan()" style="background:#e8edf3;color:#102746">♡ احفظ الرحلة في رحلاتي</button>
   <div class="result" id="result"></div>
  </div>
 </div>
@@ -271,256 +270,343 @@ footer small{color:#8190a3}
   </div>
  </div>
 </section>
-
 <section class="container" id="about" style="padding-bottom:75px">
  <div class="promo"><div><h2>مشوارك القادم يبدأ بفكرة.</h2><p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p></div><div class="promo-mark">✈</div></div>
 </section>
 </main>
-
-<footer>
- <img src="logo.webp" alt="WEIN NROOH">
- <p>PLAN • EXPLORE • DISCOVER</p>
- <small>© WEIN NROOH — جميع الحقوق محفوظة</small>
-</footer>
+<footer><img src="logo.webp" alt="WEIN NROOH"><p>PLAN • EXPLORE • DISCOVER</p><small>© WEIN NROOH — جميع الحقوق محفوظة</small></footer>
 
 <!-- نافذة الحساب -->
-<div class="modal-backdrop" id="accountModal" onclick="backdropClose(event,'accountModal')">
- <div class="modal">
-  <div class="modal-head"><h2>👤 حسابي</h2><button class="close-btn" onclick="closeModal('accountModal')">×</button></div>
-  <div id="accountContent">
-   <div class="modal-tabs">
-    <button id="loginTab" class="active" onclick="showAuth('login')">تسجيل الدخول</button>
-    <button id="signupTab" onclick="showAuth('signup')">إنشاء حساب</button>
+<div class="modal-overlay" id="accountModal">
+ <div class="modal-card">
+  <button class="modal-close" onclick="closeAccount()">×</button>
+  <h2>👤 حسابي</h2>
+  <div id="authPanel">
+   <div class="auth-tabs">
+    <button id="loginTab" class="active" onclick="setAccountMode('login')">تسجيل الدخول</button>
+    <button id="signupTab" onclick="setAccountMode('signup')">إنشاء حساب</button>
    </div>
-   <div id="authForm">
-    <div class="modal-field"><label>البريد الإلكتروني أو رقم الهاتف</label><input id="authIdentity" placeholder="أدخل بريدك أو رقم هاتفك"></div>
-    <div class="modal-field"><label>كلمة المرور</label><input id="authPassword" type="password" placeholder="كلمة المرور"></div>
-    <button class="text-action" onclick="showForgot()">نسيت كلمة المرور؟</button>
-    <button class="primary-action" onclick="authNotice()">متابعة</button>
-    <div class="note">يمكنك اختيار طريقة الدخول المناسبة لك:</div>
-    <div class="social-grid">
-     <button class="social-btn" onclick="providerNotice('Google')">G&nbsp; Google</button>
-     <button class="social-btn" onclick="providerNotice('Apple')"> Apple</button>
-     <button class="social-btn" onclick="providerNotice('Facebook')">f&nbsp; Facebook</button>
-     <button class="social-btn" onclick="providerNotice('Microsoft')">▦ Microsoft</button>
-     <button class="social-btn" onclick="showPhone()">📱 رقم الهاتف</button>
-     <button class="social-btn" onclick="showEmail()">✉️ البريد الإلكتروني</button>
+   <div id="nameWrap" style="display:none">
+    <label class="auth-label">الاسم الكامل</label>
+    <input class="auth-input" id="authName" placeholder="اكتب اسمك">
+   </div>
+   <label class="auth-label">البريد الإلكتروني</label>
+   <input class="auth-input" id="authEmail" type="email" placeholder="name@example.com">
+   <label class="auth-label">كلمة المرور</label>
+   <input class="auth-input" id="authPassword" type="password" placeholder="كلمة المرور">
+   <button class="auth-main" onclick="emailAuth()">متابعة</button>
+   <button class="forgot-link" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+   <div class="auth-divider">أو الدخول عبر</div>
+   <div class="social-grid">
+    <button class="social-btn apple" onclick="socialLogin('apple')"> Apple</button>
+    <button class="social-btn google" onclick="socialLogin('google')">🌐 Google</button>
+    <button class="social-btn microsoft" onclick="socialLogin('microsoft')">▦ Microsoft</button>
+    <button class="social-btn facebook" onclick="socialLogin('facebook')">f Facebook</button>
+    <button class="social-btn email" onclick="document.getElementById('authEmail').focus()">✉ البريد الإلكتروني</button>
+    <button class="social-btn phone" onclick="document.getElementById('phoneNumber').focus()">▣ رقم الهاتف</button>
+   </div>
+   <div class="settings-area">
+    <h3>الدخول برقم الهاتف</h3>
+    <label class="auth-label">رقم الهاتف</label>
+    <div class="phone-line">
+     <select id="phoneCountry">
+      <option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option>
+      <option value="+974">🇶🇦 +974</option><option value="+968">🇴🇲 +968</option>
+      <option value="+973">🇧🇭 +973</option><option value="+965">🇰🇼 +965</option>
+      <option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option>
+     </select>
+     <input class="auth-input" id="phoneNumber" type="tel" placeholder="رقم الهاتف">
+    </div>
+    <div id="recaptcha-container"></div>
+    <button class="auth-main" onclick="sendPhoneCode()">إرسال رمز التحقق SMS</button>
+    <div id="otpArea" style="display:none">
+     <label class="auth-label">أدخل رمز التحقق المكوّن من 6 أرقام</label>
+     <input class="auth-input" id="otpCode" inputmode="numeric" maxlength="6" placeholder="000000">
+     <button class="auth-main" onclick="verifyPhoneCode()">تأكيد الرمز</button>
     </div>
    </div>
-   <div id="forgotForm" style="display:none">
-    <p style="color:var(--muted);font-size:13px;line-height:1.8">أدخل بريدك الإلكتروني أو رقم هاتفك لإرسال تعليمات استعادة الحساب بعد ربط خدمة المصادقة.</p>
-    <div class="modal-field"><label>البريد الإلكتروني أو رقم الهاتف</label><input id="forgotIdentity" placeholder="بيانات حسابك"></div>
-    <button class="primary-action" onclick="forgotNotice()">إرسال تعليمات الاستعادة</button>
-    <button class="text-action" onclick="showAuth('login')">العودة لتسجيل الدخول</button>
-   </div>
-   <div id="phoneForm" style="display:none">
-    <div class="modal-field"><label>رقم الهاتف مع مفتاح الدولة</label><input id="phoneNumber" type="tel" placeholder="+971 5X XXX XXXX"></div>
-    <button class="primary-action" onclick="providerNotice('رمز التحقق للهاتف')">إرسال رمز التحقق</button>
-    <button class="text-action" onclick="showAuth('login')">رجوع</button>
-   </div>
-   <div id="emailForm" style="display:none">
-    <div class="modal-field"><label>البريد الإلكتروني</label><input id="emailAddress" type="email" placeholder="name@example.com"></div>
-    <button class="primary-action" onclick="providerNotice('البريد الإلكتروني')">متابعة بالبريد الإلكتروني</button>
-    <button class="text-action" onclick="showAuth('login')">رجوع</button>
-   </div>
-   <div id="authMessage" class="status-msg" role="status"></div>
-   <div class="note">التسجيل الفعلي وتأكيد البريد والهاتف والدخول عبر Google وApple وFacebook وMicrosoft يتطلب ربط خدمة مصادقة آمنة. لا تدخل كلمة مرور حقيقية في هذه النسخة التجريبية.</div>
+   <p class="auth-message" id="authMessage" aria-live="polite"></p>
   </div>
-  <div id="settingsContent" style="display:none">
-   <div class="modal-tabs">
-    <button class="subtab active" onclick="showAccountSection('settings')">الإعدادات</button>
-    <button class="subtab" onclick="showAccountSection('saved')">رحلاتي المحفوظة</button>
+  <div id="signedPanel" style="display:none">
+   <h3 id="signedName">أهلاً بك</h3>
+   <p class="account-status" id="signedEmail"></p>
+   <div class="settings-area">
+    <h3>إعدادات التطبيق</h3>
+    <div class="settings-row"><span>لون التطبيق</span><div class="theme-choices">
+     <button id="lightTheme" onclick="setTheme('light')">☀️ أبيض</button>
+     <button id="darkTheme" onclick="setTheme('dark')">🌙 أسود</button>
+    </div></div>
+    <div class="settings-row"><span>حالة الحساب</span><span id="verifyStatus">الحساب</span></div>
+    <div class="settings-row"><span>تأكيد البريد</span><button onclick="resendVerification()">إعادة إرسال</button></div>
+    <button class="auth-main" onclick="logout()">تسجيل الخروج</button>
    </div>
-   <div id="settingsPanel">
-    <div class="settings-row"><div><strong>مظهر التطبيق</strong><small>اختر شكل التطبيق</small></div><select id="themeChoice" onchange="setTheme(this.value)"><option value="light">أبيض</option><option value="dark">أسود / داكن</option><option value="auto">تلقائي حسب الجهاز</option></select></div>
-    <div class="settings-row"><div><strong>لغة التطبيق</strong><small>لغة العرض</small></div><select id="languageChoice" onchange="setLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option></select></div>
-    <div class="settings-row"><div><strong>العملة الافتراضية</strong><small>عملة الميزانية المفضلة</small></div><select id="defaultCurrency" onchange="setDefaultCurrency(this.value)"><option>AED</option><option>SAR</option><option>QAR</option><option>KWD</option><option>BHD</option><option>OMR</option><option>USD</option><option>EUR</option><option>GBP</option><option>RUB</option></select></div>
-    <div class="settings-row"><div><strong>حساب المستخدم</strong><small>تعديل بيانات الحساب يتطلب تفعيل التسجيل</small></div><span>👤</span></div>
-    <button class="primary-action" style="background:#8b3440" onclick="logoutNotice()">تسجيل الخروج</button>
-    <div id="settingsMessage" class="status-msg"></div>
-   </div>
-   <div id="savedPanel" style="display:none">
-    <div id="savedTripsList"></div>
-   </div>
+   <p class="auth-message" id="accountMessage"></p>
   </div>
  </div>
 </div>
 
+<!-- Firebase Authentication -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
+/* ضع بيانات مشروع Firebase الحقيقي هنا */
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ appId: "YOUR_APP_ID"
+};
+let auth=null;
+let firebaseReady=false;
+try{
+ if(firebaseConfig.apiKey!=="YOUR_API_KEY"){
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  firebaseReady=true;
+ }
+}catch(e){console.error(e);}
+
 const countries={
 "الإمارات العربية المتحدة":["أبوظبي","العين","دبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين"],
 "السعودية":["الرياض","جدة","مكة","المدينة المنورة","الدمام","العلا","أبها","الخبر"],
-"عُمان":["مسقط","صلالة","نزوى","صحار","الجبل الأخضر"],"قطر":["الدوحة","لوسيل"],"البحرين":["المنامة"],"الكويت":["مدينة الكويت"],
-"روسيا":["موسكو","سانت بطرسبرغ","سوتشي","قازان"],"تركيا":["إسطنبول","أنطاليا","طرابزون","أنقرة","إزمير","بورصة","بودروم"],
-"المملكة المتحدة":["لندن","مانشستر","إدنبرة","ليفربول"],"فرنسا":["باريس","نيس","ليون","مرسيليا"],"إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
-"سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],"ألمانيا":["برلين","ميونخ","فرانكفورت"],"إسبانيا":["مدريد","برشلونة","إشبيلية"],
-"اليونان":["أثينا","سانتوريني","ميكونوس"],"اليابان":["طوكيو","أوساكا","كيوتو"],"الصين":["بكين","شنغهاي","قوانغتشو"],
-"تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],"ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],"سنغافورة":["سنغافورة"],
-"الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس","سان فرانسيسكو"],"كندا":["تورونتو","فانكوفر","مونتريال"],
-"مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],"المغرب":["مراكش","الدار البيضاء","طنجة","فاس"],"جورجيا":["تبليسي","باتومي"],
-"أذربيجان":["باكو"],"أستراليا":["سيدني","ملبورن","بيرث"],"الهند":["مومباي","نيودلهي","كيرلا","غوا"],
-"إندونيسيا":["بالي","جاكرتا","لومبوك"],"النمسا":["فيينا","سالزبورغ","إنسبروك"],"هولندا":["أمستردام","روتردام"],"البرتغال":["لشبونة","بورتو"]
+"عُمان":["مسقط","صلالة","نزوى","صحار","الجبل الأخضر"],
+"قطر":["الدوحة","لوسيل"],"البحرين":["المنامة"],"الكويت":["مدينة الكويت"],
+"روسيا":["موسكو","سانت بطرسبرغ","سوتشي","قازان"],
+"تركيا":["إسطنبول","أنطاليا","طرابزون","أنقرة","إزمير","بورصة","بودروم"],
+"المملكة المتحدة":["لندن","مانشستر","إدنبرة","ليفربول"],
+"فرنسا":["باريس","نيس","ليون","مرسيليا"],
+"إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
+"سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],
+"ألمانيا":["برلين","ميونخ","فرانكفورت"],
+"إسبانيا":["مدريد","برشلونة","إشبيلية"],
+"اليونان":["أثينا","سانتوريني","ميكونوس"],
+"اليابان":["طوكيو","أوساكا","كيوتو"],
+"الصين":["بكين","شنغهاي","قوانغتشو"],
+"تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],
+"ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],
+"سنغافورة":["سنغافورة"],
+"الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس","سان فرانسيسكو"],
+"كندا":["تورونتو","فانكوفر","مونتريال"],
+"مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],
+"المغرب":["مراكش","الدار البيضاء","طنجة","فاس"],
+"جورجيا":["تبليسي","باتومي"],"أذربيجان":["باكو"],
+"أستراليا":["سيدني","ملبورن","بيرث"],
+"الهند":["مومباي","نيودلهي","كيرلا","غوا"],
+"إندونيسيا":["بالي","جاكرتا","لومبوك"],
+"النمسا":["فيينا","سالزبورغ","إنسبروك"],
+"هولندا":["أمستردام","روتردام"],
+"البرتغال":["لشبونة","بورتو"]
 };
+
 const $=id=>document.getElementById(id);
-let mode="domestic";
-let lastPlan=null;
+let mode="domestic",accountMode="login",confirmationResult=null,recaptchaVerifier=null;
 
 function fillCountryList(){
- Object.keys(countries).forEach(c=>{$("originCountry").add(new Option(c,c));$("destCountry").add(new Option(c,c));});
- $("originCountry").value="الإمارات العربية المتحدة";$("destCountry").value="الإمارات العربية المتحدة";
- fillCities("originCity","originCountry");fillCities("destCity","destCountry");
+ Object.keys(countries).forEach(c=>{
+  $("originCountry").add(new Option(c,c));
+  $("destCountry").add(new Option(c,c));
+ });
+ $("originCountry").value="الإمارات العربية المتحدة";
+ $("destCountry").value="الإمارات العربية المتحدة";
+ fillCities("originCity","originCountry");
+ fillCities("destCity","destCountry");
 }
 function fillCities(cityId,countryId){
- const city=$(cityId),country=$(countryId).value;city.innerHTML="";
- (countries[country]||[]).forEach(c=>city.add(new Option(c,c)));
+ const city=$(cityId);city.innerHTML="";
+ (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
 }
 function originChanged(){
  fillCities("originCity","originCountry");
- if(mode==="domestic"){$("destCountry").value=$("originCountry").value;fillCities("destCity","destCountry");}
+ if(mode==="domestic"){
+  $("destCountry").value=$("originCountry").value;
+  fillCities("destCity","destCountry");
+ }
 }
 function destChanged(){fillCities("destCity","destCountry")}
 function setMode(m){
- mode=m;$("domestic").classList.toggle("active",m==="domestic");$("international").classList.toggle("active",m==="international");
+ mode=m;
+ $("domestic").classList.toggle("active",m==="domestic");
+ $("international").classList.toggle("active",m==="international");
  if(m==="domestic")$("destCountry").value=$("originCountry").value;
- else if($("destCountry").value===$("originCountry").value)$("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
+ else if($("destCountry").value===$("originCountry").value)
+  $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
  fillCities("destCity","destCountry");
 }
 function swapRoute(){
- let c=$("originCountry").value,city=$("originCity").value;
- $("originCountry").value=$("destCountry").value;$("destCountry").value=c;
+ const c=$("originCountry").value,city=$("originCity").value;
+ const dc=$("destCountry").value,dcity=$("destCity").value;
+ $("originCountry").value=dc;$("destCountry").value=c;
  fillCities("originCity","originCountry");fillCities("destCity","destCountry");
- $("originCity").value=$("destCity").value;$("destCity").value=city;
- mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
- $("domestic").classList.toggle("active",mode==="domestic");$("international").classList.toggle("active",mode==="international");
-}
-function getPlanData(){
- const amount=$("budget").value;
- return {
- mode,from:$("originCity").value+"، "+$("originCountry").value,
- to:$("destCity").value+"، "+$("destCountry").value,
- start:$("startDate").value,end:$("endDate").value,
- adults:$("adults").value,children:$("children").value,
- budget:amount?Number(amount):null,currency:$("budgetCurrency").value,
- level:$("level").value,
- activities:[...$("activities").querySelectorAll("input:checked")].map(x=>x.value),
- services:[...$("services").querySelectorAll("input:checked")].map(x=>x.value),
- planning:$("planning").selectedOptions[0].text
- };
+ $("originCity").value=dcity;$("destCity").value=city;
+ setMode($("originCountry").value===$("destCountry").value?"domestic":"international");
 }
 function createPlan(){
- const p=getPlanData();
- if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){alert("للرحلة الداخلية اختَر دولة واحدة للانطلاق والوجهة.");return}
- if(p.budget!==null&&p.budget<0){alert("أدخل ميزانية صحيحة.");return}
- if(p.start&&p.end&&p.end<p.start){alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب.");return}
- lastPlan=p;
- const result=$("result");result.style.display="block";
- result.innerHTML="<strong>تم تسجيل اختيارات رحلتك بنجاح ✦</strong><br>"+
+ const from=$("originCity").value+"، "+$("originCountry").value;
+ const to=$("destCity").value+"، "+$("destCountry").value;
+ if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
+  alert("للرحلة الداخلية اختَر دولة واحدة للانطلاق والوجهة.");return;
+ }
+ const start=$("startDate").value,end=$("endDate").value;
+ if(start&&end&&end<start){alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب.");return;}
+ const budget=$("budget").value;
+ if(budget!==""&&Number(budget)<0){alert("أدخل ميزانية صحيحة.");return;}
+ const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
+ const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
+ $("result").style.display="block";
+ $("result").innerHTML=
+ "<strong>تم تسجيل اختيارات رحلتك بنجاح ✦</strong><br>"+
  "نوع التجربة: "+(mode==="domestic"?"داخل الدولة":"سفر دولي")+"<br>"+
- "الانطلاق: "+p.from+"<br>الوجهة: "+p.to+"<br>"+
- "الذهاب: "+(p.start||"لم يحدد")+"<br>العودة: "+(p.end||"لم يحدد")+"<br>"+
- "المسافرون: "+p.adults+" بالغ، "+p.children+" طفل<br>"+
- "الميزانية: "+(p.budget===null?"لم تحدد":p.budget.toLocaleString()+" "+p.currency)+"<br>"+
- "طبيعة التجربة: "+p.level+"<br>"+
- "الاهتمامات: "+(p.activities.join("، ")||"كل التجارب")+"<br>"+
- "الخدمات: "+(p.services.join("، ")||"لم تحدد")+"<br>"+
- "طريقة التخطيط: "+p.planning+
- "<hr><small>هذه نسخة واجهة تجريبية. توليد برنامج الرحلة الحقيقي يحتاج ربط خدمات الذكاء الاصطناعي والخرائط والأسعار والحجوزات.</small>";
- result.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function saveCurrentPlan(){
- const p=lastPlan||getPlanData();
- if(!p.from||!p.to){alert("حدد نقطة الانطلاق والوجهة أولاً.");return}
- const trips=JSON.parse(localStorage.getItem("weinTrips")||"[]");
- trips.unshift({...p,savedAt:new Date().toLocaleDateString("ar-AE")});
- localStorage.setItem("weinTrips",JSON.stringify(trips.slice(0,30)));
- alert("تم حفظ الرحلة على هذا الجهاز. تقدر تشوفها من حسابي ← رحلاتي المحفوظة.");
+ "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
+ "الذهاب: "+(start||"لم يحدد")+"<br>العودة: "+(end||"لم يحدد")+"<br>"+
+ "المسافرون: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
+ "الميزانية: "+(budget?Number(budget).toLocaleString()+" "+$("currency").value:"لم تحدد")+
+ "<br>طبيعة التجربة: "+$("level").value+
+ "<br>الاهتمامات: "+(activities.join("، ")||"كل التجارب")+
+ "<br>الخدمات: "+(services.join("، ")||"لم تحدد")+
+ "<br>طريقة التخطيط: "+$("planning").selectedOptions[0].text+
+ "<hr><small>هذه نسخة أولية للواجهة. توليد برنامج السفر الفعلي يحتاج ربط خدمات الذكاء الاصطناعي والخرائط والأسعار والحجوزات.</small>";
+ $("result").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 /* الحساب */
 function openAccount(){
- $("accountModal").classList.add("open");
- const logged=localStorage.getItem("weinDemoLoggedIn")==="yes";
- $("accountContent").style.display=logged?"none":"block";
- $("settingsContent").style.display=logged?"block":"none";
- if(logged){showAccountSection("settings");}
+ $("accountModal").style.display="flex";
 }
-function closeModal(id){$(id).classList.remove("open")}
-function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-function showAuth(which){
- $("authForm").style.display="block";$("forgotForm").style.display="none";$("phoneForm").style.display="none";$("emailForm").style.display="none";
- $("loginTab").classList.toggle("active",which==="login");$("signupTab").classList.toggle("active",which==="signup");
- $("authPassword").placeholder=which==="signup"?"أنشئ كلمة مرور":"كلمة المرور";
- $("authMessage").textContent=which==="signup"?"إنشاء الحساب سيتاح بعد ربط خدمة المصادقة.":"";
-}
-function showForgot(){
- $("authForm").style.display="none";$("forgotForm").style.display="block";$("phoneForm").style.display="none";$("emailForm").style.display="none";$("authMessage").textContent="";
-}
-function showPhone(){
- $("authForm").style.display="none";$("phoneForm").style.display="block";$("forgotForm").style.display="none";$("emailForm").style.display="none";
-}
-function showEmail(){
- $("authForm").style.display="none";$("emailForm").style.display="block";$("forgotForm").style.display="none";$("phoneForm").style.display="none";
-}
-function authNotice(){
- $("authMessage").textContent="واجهة الدخول جاهزة، لكن لم يتم تفعيل إنشاء الحساب أو تسجيل الدخول بعد. يلزم ربط خدمة مصادقة آمنة.";
-}
-function providerNotice(provider){
- $("authMessage").textContent="تم تجهيز خيار "+provider+". لتفعيله فعلياً يجب ربط مزود الخدمة وإعداد مفاتيح الدخول الآمنة.";
-}
-function forgotNotice(){
- const v=$("forgotIdentity").value.trim();
- $("authMessage").textContent=v?"تم تجهيز طلب الاستعادة. إرسال رسالة أو رمز تحقق فعلي يحتاج ربط خدمة المصادقة.":"يرجى إدخال البريد الإلكتروني أو رقم الهاتف أولاً.";
-}
-function showAccountSection(section){
- $("settingsPanel").style.display=section==="settings"?"block":"none";
- $("savedPanel").style.display=section==="saved"?"block":"none";
- document.querySelectorAll(".subtab").forEach((b,i)=>b.classList.toggle("active",(section==="settings"&&i===0)||(section==="saved"&&i===1)));
- if(section==="saved")renderSavedTrips();
-}
-function renderSavedTrips(){
- const trips=JSON.parse(localStorage.getItem("weinTrips")||"[]");
- const box=$("savedTripsList");
- if(!trips.length){box.innerHTML="<p style='color:var(--muted);font-size:13px'>ما عندك رحلات محفوظة حالياً. احفظ أول رحلة من صفحة التخطيط.</p>";return}
- box.innerHTML=trips.map((p,i)=>`<div class="saved-item"><strong>${escapeHTML(p.from)} ← ${escapeHTML(p.to)}</strong><br>التاريخ: ${escapeHTML(p.start||"غير محدد")} · الميزانية: ${p.budget===null?"غير محددة":Number(p.budget).toLocaleString()+" "+escapeHTML(p.currency)}<br><small>تاريخ الحفظ: ${escapeHTML(p.savedAt||"")}</small><br><button onclick="deleteTrip(${i})">حذف الرحلة</button></div>`).join("");
-}
-function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function deleteTrip(index){
- const trips=JSON.parse(localStorage.getItem("weinTrips")||"[]");trips.splice(index,1);
- localStorage.setItem("weinTrips",JSON.stringify(trips));renderSavedTrips();
-}
-function logoutNotice(){
- localStorage.removeItem("weinDemoLoggedIn");
- $("settingsMessage").textContent="هذه نسخة تجريبية؛ لا توجد جلسة دخول حقيقية حالياً.";
-}
-function setTheme(value){
- localStorage.setItem("weinTheme",value);applyTheme(value);
-}
-function applyTheme(value){
- const dark=value==="dark"||(value==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
- document.documentElement.setAttribute("data-theme",dark?"dark":"light");
-}
-function setLanguage(value){
- localStorage.setItem("weinLanguage",value);
- $("settingsMessage").textContent=value==="en"?"Language preference saved. Full translation will be enabled in a later version.":"تم حفظ تفضيل اللغة. الترجمة الكاملة تحتاج إضافتها للصفحات.";
-}
-function setDefaultCurrency(value){
- localStorage.setItem("weinCurrency",value);
- $("budgetCurrency").value=value;
- $("settingsMessage").textContent="تم حفظ العملة الافتراضية: "+value;
-}
-function loadPreferences(){
- const theme=localStorage.getItem("weinTheme")||"light";
- $("themeChoice").value=theme;applyTheme(theme);
- const currency=localStorage.getItem("weinCurrency")||"AED";
- $("defaultCurrency").value=currency;$("budgetCurrency").value=currency;
- const language=localStorage.getItem("weinLanguage")||"ar";
- $("languageChoice").value=language;
-}
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{
- if(localStorage.getItem("weinTheme")==="auto")applyTheme("auto");
+function closeAccount(){$("accountModal").style.display="none"}
+$("accountModal").addEventListener("click",e=>{
+ if(e.target===$("accountModal"))closeAccount();
 });
+function setAccountMode(mode){
+ accountMode=mode;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("nameWrap").style.display=mode==="signup"?"block":"none";
+ $("authMessage").textContent="";
+}
+function authMsg(t){$("authMessage").textContent=t}
+function firebaseRequired(){
+ if(!firebaseReady){
+  authMsg("فعّل Firebase وضع بيانات مشروعك في إعدادات الكود أولاً.");
+  return false;
+ }
+ return true;
+}
+function readableError(e){
+ const map={
+ "auth/invalid-email":"البريد الإلكتروني غير صحيح.",
+ "auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+ "auth/email-already-in-use":"هذا البريد مسجل مسبقاً.",
+ "auth/user-not-found":"لم يتم العثور على الحساب.",
+ "auth/wrong-password":"كلمة المرور غير صحيحة.",
+ "auth/invalid-credential":"بيانات تسجيل الدخول غير صحيحة.",
+ "auth/invalid-verification-code":"رمز التحقق غير صحيح.",
+ "auth/code-expired":"انتهت صلاحية الرمز. اطلب رمزاً جديداً.",
+ "auth/popup-closed-by-user":"تم إغلاق نافذة تسجيل الدخول.",
+ "auth/operation-not-allowed":"طريقة الدخول غير مفعلة في Firebase.",
+ "auth/unauthorized-domain":"أضف نطاق موقعك إلى Authorized domains في Firebase.",
+ "auth/too-many-requests":"محاولات كثيرة. حاول لاحقاً.",
+ "auth/account-exists-with-different-credential":"هذا البريد مرتبط بطريقة دخول أخرى."
+ };
+ return map[e.code]||"تعذر إكمال العملية: "+e.message;
+}
+async function emailAuth(){
+ if(!firebaseRequired())return;
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ const name=$("authName").value.trim();
+ if(!email||!password){authMsg("أدخل البريد الإلكتروني وكلمة المرور.");return;}
+ try{
+  if(accountMode==="signup"){
+   if(!name){authMsg("اكتب اسمك أولاً.");return;}
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+   await result.user.updateProfile({displayName:name});
+   await result.user.sendEmailVerification();
+   authMsg("تم إنشاء الحساب. أرسلنا رسالة لتأكيد بريدك الإلكتروني.");
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+   authMsg("تم تسجيل الدخول بنجاح.");
+  }
+ }catch(e){authMsg(readableError(e));}
+}
+async function resetPassword(){
+ if(!firebaseRequired())return;
+ const email=$("authEmail").value.trim();
+ if(!email){authMsg("اكتب بريدك الإلكتروني أولاً.");return;}
+ try{
+  await auth.sendPasswordResetEmail(email);
+  authMsg("تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.");
+ }catch(e){authMsg(readableError(e));}
+}
+async function sendPhoneCode(){
+ if(!firebaseRequired())return;
+ const number=$("phoneNumber").value.trim();
+ if(!number){authMsg("أدخل رقم الهاتف.");return;}
+ try{
+  if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null;}
+  recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal"});
+  await recaptchaVerifier.render();
+  const fullNumber=$("phoneCountry").value+number.replace(/^0/,"");
+  confirmationResult=await auth.signInWithPhoneNumber(fullNumber,recaptchaVerifier);
+  $("otpArea").style.display="block";
+  authMsg("تم إرسال رمز التحقق برسالة SMS. أدخل الرمز الذي وصلك.");
+ }catch(e){
+  authMsg(readableError(e));
+  if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null;}
+ }
+}
+async function verifyPhoneCode(){
+ const code=$("otpCode").value.trim();
+ if(!confirmationResult){authMsg("اطلب رمز التحقق أولاً.");return;}
+ if(!/^\d{6}$/.test(code)){authMsg("أدخل رمزاً صحيحاً من 6 أرقام.");return;}
+ try{
+  await confirmationResult.confirm(code);
+  authMsg("تم التحقق من رقمك وتسجيل الدخول بنجاح.");
+ }catch(e){authMsg(readableError(e));}
+}
+async function socialLogin(type){
+ if(!firebaseRequired())return;
+ let provider;
+ if(type==="google")provider=new firebase.auth.GoogleAuthProvider();
+ if(type==="facebook")provider=new firebase.auth.FacebookAuthProvider();
+ if(type==="apple")provider=new firebase.auth.OAuthProvider("apple.com");
+ if(type==="microsoft")provider=new firebase.auth.OAuthProvider("microsoft.com");
+ if(!provider)return;
+ try{
+  await auth.signInWithPopup(provider);
+  authMsg("تم تسجيل الدخول بنجاح.");
+ }catch(e){authMsg(readableError(e));}
+}
+async function resendVerification(){
+ if(!firebaseReady||!auth.currentUser)return;
+ try{await auth.currentUser.sendEmailVerification();$("accountMessage").textContent="تم إرسال رسالة التأكيد مرة أخرى.";}
+ catch(e){$("accountMessage").textContent=readableError(e);}
+}
+async function logout(){
+ if(!firebaseReady)return;
+ try{await auth.signOut();$("accountMessage").textContent="تم تسجيل الخروج.";}
+ catch(e){$("accountMessage").textContent=readableError(e);}
+}
+function updateAccountUI(user){
+ $("authPanel").style.display=user?"none":"block";
+ $("signedPanel").style.display=user?"block":"none";
+ if(user){
+  $("signedName").textContent="أهلاً "+(user.displayName||"بك") ;
+  $("signedEmail").textContent=user.email||user.phoneNumber||"حسابك";
+  $("verifyStatus").textContent=user.email?(user.emailVerified?"البريد مؤكد":"بانتظار تأكيد البريد"):"رقم الهاتف مؤكد";
+ }
+}
+if(firebaseReady){
+ auth.onAuthStateChanged(updateAccountUI);
+}
+
+/* إعدادات المظهر */
+function setTheme(theme){
+ document.body.classList.toggle("dark-mode",theme==="dark");
+ localStorage.setItem("weinTheme",theme);
+ $("lightTheme").classList.toggle("active",theme==="light");
+ $("darkTheme").classList.toggle("active",theme==="dark");
+}
+setTheme(localStorage.getItem("weinTheme")||"light");
 fillCountryList();
-loadPreferences();
 </script>
 </body>
 </html>
