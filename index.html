@@ -3,321 +3,416 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07172e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08172d">
 <title>WEIN NROOH | وين نروح؟</title>
 <style>
-:root{--navy:#07172e;--blue:#173d69;--silver:#cbd4df;--bg:#f3f6fa;--muted:#738096}
+:root{
+ --navy:#08172d;--navy2:#102746;--blue:#244c79;
+ --silver:#c6d0dc;--light:#f4f6f9;--white:#fff;
+ --muted:#8995a5;--line:#e4e9ef;--gold:#b9c6d5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#10233d;font-family:Arial,sans-serif}
-header{background:#07172e;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px}
-.logo span{color:#cbd4df}
-nav{display:flex;gap:18px}
-nav a{color:#e1e8f1;text-decoration:none;font-size:13px}
-.hero{background:linear-gradient(135deg,#061329,#194675);color:white;padding:55px 7% 100px}
-.tag{letter-spacing:3px;color:#cbd4df;font-size:11px}
-.hero h1{font-size:clamp(32px,6vw,52px);margin:15px 0}
-.hero p{line-height:1.9;color:#dce5ef;max-width:650px}
-.wrap{max-width:1050px;margin:-65px auto 0;padding:0 16px}
-.panel{background:white;border-radius:23px;padding:26px;box-shadow:0 15px 45px #07172e20}
-h2{margin-top:0}
-.muted{color:var(--muted);line-height:1.8;font-size:14px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
-.tab{background:#f0f3f7;color:#203650;border:1px solid #dce3ec}
-.tab.active{background:#102d50;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:14px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
-select,input{width:100%;padding:14px;border:1px solid #dce3ec;border-radius:11px;background:#fafbfd;color:#10233d;font-size:15px}
-select:focus,input:focus{outline:2px solid #9aacc4}
-.section-title{font-size:17px;margin:24px 0 14px;padding-bottom:10px;border-bottom:1px solid #e7ebf0}
-.primary{background:var(--navy);color:white;width:100%;padding:16px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:15px}
-.secondary{background:#e9eef5;color:#102d50}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
-.card{background:white;border:1px solid #e4e9f0;border-radius:17px;padding:20px}
-.card .emoji{font-size:29px}
-.card p{font-size:13px;color:var(--muted);line-height:1.7}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{display:flex;align-items:center;gap:9px;background:#f5f7fa;border-radius:10px;padding:12px;font-size:13px}
-.check input{width:auto}
-.result{display:none;background:#edf3fa;border-radius:13px;padding:18px;margin-top:18px;line-height:2}
-footer{background:var(--navy);color:#cbd4df;text-align:center;padding:30px;margin-top:30px}
-@media(max-width:650px){
- header{padding:16px 5%}.logo{font-size:17px}nav{gap:9px}nav a{font-size:11px}
- .hero{padding:45px 7% 90px}.panel{padding:19px}
- .grid,.cards{grid-template-columns:1fr}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--light);color:#14243a;font-family:Arial,"Tahoma",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;background:#08172df2;
+ backdrop-filter:blur(16px);color:white;
+ border-bottom:1px solid #ffffff18;
+}
+.nav{
+ max-width:1200px;margin:auto;padding:10px 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:65px;height:65px;object-fit:contain;border-radius:12px;background:white}
+.brand strong{font-size:19px;letter-spacing:2px}
+.brand small{display:block;color:#b8c5d4;font-size:10px;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:#dce5ef;text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+.nav-cta{background:#dce4ee;color:#08172d;padding:12px 19px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{
+ min-height:540px;position:relative;overflow:hidden;color:white;
+ background:
+ linear-gradient(90deg,#07172df2 0%,#07172dcc 48%,#07172d65 100%),
+ url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85") center/cover;
+ display:flex;align-items:center;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 75% 40%,#7c9bb526,transparent 38%);
+}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 28px;position:relative;z-index:1}
+.eyebrow{color:#d1dce8;font-size:12px;letter-spacing:4px}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.18;margin:22px 0 15px;max-width:760px}
+.hero h1 span{color:#c7d3e0}
+.hero p{color:#d6dfeb;line-height:2;font-size:16px;max-width:590px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:30px;padding:15px 25px;font-weight:bold}
+.btn-light{background:#e2e8f0;color:#0a1b32}
+.btn-outline{background:transparent;border:1px solid #ffffff80;color:white}
+.hero-note{margin-top:38px;color:#d4deea;font-size:12px;letter-spacing:1px}
+.container{max-width:1200px;margin:auto;padding:0 22px}
+.planner-wrap{margin-top:-55px;position:relative;z-index:2}
+.planner{
+ background:white;border-radius:23px;padding:30px;
+ box-shadow:0 20px 65px #07172d1c;border:1px solid #e8edf3;
+}
+.planner-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.planner-top h2{margin:0;font-size:25px}
+.planner-top p{color:var(--muted);font-size:13px;line-height:1.8}
+.step{display:flex;align-items:center;gap:10px;margin:28px 0 15px;font-weight:bold;font-size:15px}
+.step b{background:var(--navy);color:white;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.trip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trip-tab{padding:17px;border:1px solid #dce3eb;border-radius:14px;background:#f7f9fb;color:#233951;text-align:right}
+.trip-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.trip-tab strong{display:block;font-size:15px;margin-bottom:6px}
+.trip-tab small{opacity:.75;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:#526176}
+.field select,.field input{
+ width:100%;border:1px solid #dce3eb;border-radius:11px;
+ padding:14px;background:#fbfcfd;color:#172b43;outline:none;
+}
+.field select:focus,.field input:focus{border-color:#59799c;box-shadow:0 0 0 3px #59799c18}
+.field{min-width:0}
+.route-line{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;align-items:end}
+.swap{height:47px;border:1px solid #dce3eb;background:#f4f6f9;border-radius:12px;color:#17385d;font-size:20px}
+.interests{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.interest{border:1px solid #e1e7ee;border-radius:12px;padding:13px;background:#fafbfd;display:flex;gap:9px;align-items:center;font-size:12px}
+.interest input{accent-color:#102746}
+.interest:has(input:checked){background:#eaf0f6;border-color:#7189a5}
+.planner-submit{width:100%;border:0;background:linear-gradient(110deg,#08172d,#254c76);color:white;border-radius:13px;padding:18px;font-weight:bold;margin-top:24px;box-shadow:0 8px 20px #08172d20}
+.result{display:none;margin-top:18px;background:#eef3f8;border:1px solid #dce5ef;border-radius:14px;padding:20px;line-height:2}
+.section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head .eyebrow{color:#6b7f97}
+.section-head h2{font-size:32px;color:#10243d;margin:12px 0}
+.section-head p{color:#778497;line-height:1.9;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{
+ background:white;border:1px solid #e8edf2;border-radius:18px;
+ padding:25px;transition:.2s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #10274612}
+.feature-icon{width:53px;height:53px;background:#edf2f7;border-radius:15px;display:grid;place-items:center;font-size:25px}
+.feature h3{font-size:17px;margin:18px 0 9px}
+.feature p{font-size:13px;color:#7b8797;line-height:1.9;margin:0}
+.promo{
+ background:linear-gradient(120deg,#08172d,#17395f);
+ border-radius:22px;padding:45px;color:white;
+ display:flex;align-items:center;justify-content:space-between;gap:25px;
+}
+.promo h2{font-size:27px;margin:0 0 12px}
+.promo p{color:#d1dbe6;font-size:13px;line-height:1.9;max-width:560px}
+.promo-mark{font-size:65px;color:#cbd5e1}
+footer{background:#071529;color:#dce4ee;padding:45px 20px;text-align:center}
+footer img{width:85px;height:85px;object-fit:contain;background:white;border-radius:14px}
+footer p{font-size:11px;color:#9eacbd;letter-spacing:2px}
+footer small{color:#8190a3}
+@media(max-width:760px){
+ .nav{padding:9px 15px}.brand img{width:49px;height:49px}
+ .brand strong{font-size:15px}nav{gap:12px}nav a{font-size:11px}
+ .nav-cta{display:none}
+ .hero{min-height:490px;background-position:58% center}
+ .hero-inner{padding:65px 22px}
+ .hero h1{font-size:43px}
+ .planner{padding:20px 16px}
+ .planner-top h2{font-size:21px}
+ .route-line{grid-template-columns:1fr 35px 1fr;gap:6px}
+ .field select,.field input{padding:12px 9px;font-size:13px}
+ .interests{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr 1fr}
+ .section{padding:60px 0}
+ .section-head h2{font-size:26px}
+ .promo{padding:28px 22px}.promo-mark{font-size:42px}
+}
+@media(max-width:420px){
+ nav a:nth-child(2){display:none}
+ .features{grid-template-columns:1fr}
+ .route-line{grid-template-columns:1fr}
+ .swap{width:100%;height:35px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">✦ WEIN <span>NROOH</span></div>
- <nav>
-  <a href="#planner">خطط رحلتك</a>
-  <a href="#discover">اكتشف</a>
-  <a href="#about">عن التطبيق</a>
- </nav>
+ <div class="nav">
+  <div class="brand">
+   <img src="logo.webp" alt="WEIN NROOH Logo">
+   <div><strong>WEIN NROOH</strong><small>PLAN • EXPLORE • DISCOVER</small></div>
+  </div>
+  <nav>
+   <a href="#planner">خطط رحلتك</a>
+   <a href="#discover">اكتشف التجارب</a>
+   <a href="#about">عن المنصة</a>
+  </nav>
+  <a class="nav-cta" href="#planner">ابدأ التخطيط ←</a>
+ </div>
 </header>
 
-<div class="hero">
- <div class="tag">PLAN • EXPLORE • DISCOVER</div>
- <h1>وين نروح؟</h1>
- <p>طلعتك اليوم؟ إجازتك القادمة؟ أو رحلة حول العالم؟ اختر وين تبي تروح، وخلك علينا في ترتيب التجربة.</p>
-</div>
-
-<div class="wrap" id="planner">
-<div class="panel">
- <h2>خلنا نخطط لك ✨</h2>
- <p class="muted">ابدأ باختيار نوع رحلتك، وبعدها حدد نقطة الانطلاق والوجهة.</p>
-
- <div class="section-title">1. نوع الرحلة</div>
- <div class="tabs">
-  <button class="tab active" id="domestic" onclick="setMode('domestic')">📍 داخل الدولة</button>
-  <button class="tab" id="international" onclick="setMode('international')">✈️ سفر دولي</button>
- </div>
-
- <div class="section-title">2. نقطة الانطلاق</div>
- <div class="grid">
-  <div class="field">
-   <label>دولة الانطلاق</label>
-   <select id="originCountry" onchange="updateOriginCities()"></select>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">YOUR WORLD. YOUR NEXT EXPERIENCE.</div>
+  <h1>كل مكان له حكاية،<br><span>وين نروح اليوم؟</span></h1>
+  <p>من طلعة قريبة إلى رحلة حول العالم. اكتشف أماكن جديدة، قارن تجارب مختلفة، وخطط وقتك بالطريقة اللي تناسبك.</p>
+  <div class="hero-actions">
+   <a href="#planner"><button class="btn btn-light">خطط تجربتك الآن ↙</button></a>
+   <a href="#discover"><button class="btn btn-outline">اكتشف المنصة</button></a>
   </div>
-  <div class="field">
-   <label>مدينة الانطلاق</label>
-   <select id="originCity"></select>
-  </div>
- </div>
-
- <div class="section-title">3. الوجهة</div>
- <div class="grid">
-  <div class="field">
-   <label>الدولة اللي تبي تزورها</label>
-   <select id="destCountry" onchange="updateDestCities()"></select>
-  </div>
-  <div class="field">
-   <label>المدينة أو المنطقة</label>
-   <select id="destCity"></select>
-  </div>
- </div>
-
- <div class="section-title">4. تفاصيل الرحلة</div>
- <div class="grid">
-  <div class="field">
-   <label>تاريخ الذهاب</label>
-   <input type="date" id="startDate">
-  </div>
-  <div class="field">
-   <label>تاريخ العودة</label>
-   <input type="date" id="endDate">
-  </div>
-  <div class="field">
-   <label>عدد البالغين</label>
-   <select id="adults">
-    <option>1</option><option selected>2</option><option>3</option>
-    <option>4</option><option>5</option><option>6</option>
-    <option>7</option><option>8</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>عدد الأطفال</label>
-   <select id="children">
-    <option selected>0</option><option>1</option><option>2</option>
-    <option>3</option><option>4</option><option>5</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>الميزانية للشخص</label>
-   <select id="budget">
-    <option>اقتصادية</option><option selected>متوسطة</option>
-    <option>فخمة</option><option>مختلطة</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>مستوى الرحلة</label>
-   <select id="level">
-    <option>بسيطة ومريحة</option><option selected>متوازنة</option>
-    <option>فاخرة</option><option>مليئة بالأنشطة</option>
-   </select>
-  </div>
- </div>
-
- <div class="section-title">5. شو تحب تسوي؟</div>
- <div class="options" id="activities">
-  <label class="check"><input type="checkbox" value="مطاعم"> 🍽️ مطاعم</label>
-  <label class="check"><input type="checkbox" value="كافيهات"> ☕ كافيهات</label>
-  <label class="check"><input type="checkbox" value="تسوق"> 🛍️ تسوق</label>
-  <label class="check"><input type="checkbox" value="فعاليات"> 🎭 فعاليات</label>
-  <label class="check"><input type="checkbox" value="طبيعة"> 🌿 طبيعة</label>
-  <label class="check"><input type="checkbox" value="مغامرات"> 🏕️ مغامرات</label>
-  <label class="check"><input type="checkbox" value="أماكن أطفال"> 🧸 أماكن أطفال</label>
-  <label class="check"><input type="checkbox" value="متاحف ومعالم"> 🏛️ متاحف ومعالم</label>
-  <label class="check"><input type="checkbox" value="شواطئ"> 🏖️ شواطئ</label>
-  <label class="check"><input type="checkbox" value="حياة ليلية"> 🌃 حياة ليلية</label>
- </div>
-
- <div class="section-title">6. كيف تبي نرتب لك؟</div>
- <div class="field">
-  <select id="planning">
-   <option value="automatic">🤖 خل الذكاء الاصطناعي يختار ويرتب لي</option>
-   <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها لي</option>
-   <option value="mix">✨ اقترح عليّ وأنا أختار من اقتراحاتك</option>
-  </select>
- </div>
-
- <div class="section-title">7. الخدمات اللي تحتاجها</div>
- <div class="options">
-  <label class="check"><input type="checkbox" value="طيران"> ✈️ تذاكر طيران</label>
-  <label class="check"><input type="checkbox" value="فنادق"> 🏨 فنادق</label>
-  <label class="check"><input type="checkbox" value="سيارة"> 🚗 سيارة ومواصلات</label>
-  <label class="check"><input type="checkbox" value="مرشد"> 🗺️ جولات سياحية</label>
- </div>
-
- <button class="primary" onclick="createPlan()">✨ جهّز لي خطتي</button>
- <div class="result" id="result"></div>
-</div>
-</div>
-
-<section id="discover">
- <h2>كل التجارب في مكان واحد</h2>
- <p class="muted">اكتشف أفكاراً جديدة لوقتك وطلعاتك ورحلاتك.</p>
- <div class="cards">
-  <div class="card"><div class="emoji">🍽️</div><h3>المطاعم والكافيهات</h3><p>اكتشف أماكن الأكل والقهوة والتجارب الجديدة.</p></div>
-  <div class="card"><div class="emoji">🎡</div><h3>الفعاليات والترفيه</h3><p>حفلات وأنشطة وتجارب تناسب جميع الأعمار.</p></div>
-  <div class="card"><div class="emoji">🌄</div><h3>الطبيعة والمغامرات</h3><p>جبال وشواطئ ومخيمات وتجارب خارجية.</p></div>
-  <div class="card"><div class="emoji">✈️</div><h3>السفر والسياحة</h3><p>وجهات جديدة وبرامج رحلات متعددة الأيام.</p></div>
-  <div class="card"><div class="emoji">🏨</div><h3>الفنادق والإقامة</h3><p>خيارات إقامة ومقارنة تناسب ميزانيتك.</p></div>
-  <div class="card"><div class="emoji">👨‍👩‍👧‍👦</div><h3>العائلة والأطفال</h3><p>أماكن وتجارب ممتعة لجميع أفراد العائلة.</p></div>
+  <div class="hero-note">LOCAL GETAWAYS · WORLDWIDE TRAVEL · UNIQUE EXPERIENCES</div>
  </div>
 </section>
 
-<section id="about">
- <h2>تجربتك تبدأ من هنا</h2>
- <p class="muted">WEIN NROOH — منصة لاكتشاف الأماكن والتخطيط للطلعات والرحلات المحلية والعالمية.</p>
+<main>
+<div class="container planner-wrap" id="planner">
+ <div class="planner">
+  <div class="planner-top">
+   <div>
+    <h2>ابدأ رحلتك من هنا</h2>
+    <p>حدد وجهتك واهتماماتك، وخلي التخطيط أسهل.</p>
+   </div>
+   <div style="font-size:27px">✦</div>
+  </div>
+
+  <div class="step"><b>1</b> اختر نوع تجربتك</div>
+  <div class="trip-tabs">
+   <button class="trip-tab active" id="domestic" onclick="setMode('domestic')">
+    <strong>📍 رحلة داخل الدولة</strong><small>من العين إلى دبي، أو أي مدينة قريبة</small>
+   </button>
+   <button class="trip-tab" id="international" onclick="setMode('international')">
+    <strong>✈️ سفر دولي</strong><small>من دبي إلى موسكو أو أي وجهة عالمية</small>
+   </button>
+  </div>
+
+  <div class="step"><b>2</b> من وين وإلى وين؟</div>
+  <div class="route-line">
+   <div class="field">
+    <label>دولة الانطلاق</label>
+    <select id="originCountry" onchange="originChanged()"></select>
+    <div style="height:8px"></div>
+    <label>مدينة الانطلاق</label>
+    <select id="originCity"></select>
+   </div>
+   <button class="swap" onclick="swapRoute()" title="تبديل الاتجاه">⇄</button>
+   <div class="field">
+    <label>دولة الوجهة</label>
+    <select id="destCountry" onchange="destChanged()"></select>
+    <div style="height:8px"></div>
+    <label>المدينة أو المنطقة</label>
+    <select id="destCity"></select>
+   </div>
+  </div>
+
+  <div class="step"><b>3</b> تفاصيل الموعد والمسافرين</div>
+  <div class="grid">
+   <div class="field"><label>تاريخ الذهاب</label><input type="date" id="startDate"></div>
+   <div class="field"><label>تاريخ العودة</label><input type="date" id="endDate"></div>
+   <div class="field"><label>عدد البالغين</label>
+    <select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+   </div>
+   <div class="field"><label>عدد الأطفال</label>
+    <select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+   </div>
+  </div>
+
+  <div class="step"><b>4</b> حدد أسلوب ميزانيتك</div>
+  <div class="grid">
+   <div class="field"><label>الميزانية</label>
+    <select id="budget"><option>اقتصادية</option><option selected>متوسطة</option><option>فخمة</option><option>مختلطة</option></select>
+   </div>
+   <div class="field"><label>طبيعة التجربة</label>
+    <select id="level"><option>هادئة ومريحة</option><option selected>متوازنة ومتنوعة</option><option>فاخرة</option><option>مليئة بالمغامرات</option></select>
+   </div>
+  </div>
+
+  <div class="step"><b>5</b> وش تحب تكتشف؟</div>
+  <div class="interests" id="activities">
+   <label class="interest"><input type="checkbox" value="مطاعم"> 🍽️ مطاعم</label>
+   <label class="interest"><input type="checkbox" value="كافيهات"> ☕ كافيهات</label>
+   <label class="interest"><input type="checkbox" value="تسوق"> 🛍️ تسوق</label>
+   <label class="interest"><input type="checkbox" value="فعاليات"> 🎭 فعاليات</label>
+   <label class="interest"><input type="checkbox" value="طبيعة"> 🌿 طبيعة</label>
+   <label class="interest"><input type="checkbox" value="مغامرات"> 🏔️ مغامرات</label>
+   <label class="interest"><input type="checkbox" value="أطفال وعائلة"> 👨‍👩‍👧‍👦 أطفال وعائلة</label>
+   <label class="interest"><input type="checkbox" value="متاحف ومعالم"> 🏛️ معالم</label>
+   <label class="interest"><input type="checkbox" value="شواطئ"> 🏖️ شواطئ</label>
+   <label class="interest"><input type="checkbox" value="استرخاء"> 🧖 استرخاء</label>
+   <label class="interest"><input type="checkbox" value="رياضة"> ⚽ رياضة</label>
+   <label class="interest"><input type="checkbox" value="تجارب جديدة"> ✨ تجارب جديدة</label>
+  </div>
+
+  <div class="step"><b>6</b> اختر الخدمات اللي تحتاجها</div>
+  <div class="interests" id="services">
+   <label class="interest"><input type="checkbox" value="تذاكر طيران"> ✈️ طيران</label>
+   <label class="interest"><input type="checkbox" value="فنادق"> 🏨 فنادق</label>
+   <label class="interest"><input type="checkbox" value="سيارة ومواصلات"> 🚘 مواصلات</label>
+   <label class="interest"><input type="checkbox" value="جولات سياحية"> 🗺️ جولات</label>
+  </div>
+
+  <div class="step"><b>7</b> كيف تبي نخطط لك؟</div>
+  <div class="field">
+   <select id="planning">
+    <option value="automatic">🤖 اقترح لي برنامجاً متكاملاً</option>
+    <option value="manual">🧭 أنا أختار الأماكن وأنت رتّبها</option>
+    <option value="mix">✨ اعرض اقتراحات وأنا أختار</option>
+   </select>
+  </div>
+
+  <button class="planner-submit" onclick="createPlan()">✦ جهّز لي تفاصيل خطتي</button>
+  <div class="result" id="result"></div>
+ </div>
+</div>
+
+<section class="section" id="discover">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">DISCOVER MORE</div>
+   <h2>عالم من التجارب بانتظارك</h2>
+   <p>مو بس سفر. كل طلعة وكل تجربة وكل مكان جديد يبدأ من هنا.</p>
+  </div>
+  <div class="features">
+   <div class="feature"><div class="feature-icon">🍽️</div><h3>مطاعم ومقاهي</h3><p>اكتشف المطاعم والمقاهي والتجارب المحلية حولك.</p></div>
+   <div class="feature"><div class="feature-icon">🎟️</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات وتجارب تناسب مختلف الاهتمامات.</p></div>
+   <div class="feature"><div class="feature-icon">🌍</div><h3>وجهات عالمية</h3><p>خطط رحلاتك الدولية واكتشف مدناً وثقافات جديدة.</p></div>
+   <div class="feature"><div class="feature-icon">🏕️</div><h3>طبيعة ومغامرات</h3><p>جبال وشواطئ ومخيمات وأنشطة خارجية.</p></div>
+   <div class="feature"><div class="feature-icon">🏨</div><h3>فنادق وإقامة</h3><p>قارن خيارات الإقامة حسب ميزانيتك واحتياجاتك.</p></div>
+   <div class="feature"><div class="feature-icon">👨‍👩‍👧</div><h3>تجارب عائلية</h3><p>اكتشف أماكن مناسبة للأطفال والعائلات.</p></div>
+  </div>
+ </div>
 </section>
+
+<section class="container" id="about" style="padding-bottom:75px">
+ <div class="promo">
+  <div><h2>مشوارك القادم يبدأ بفكرة.</h2>
+   <p>WEIN NROOH يجمع لك الإلهام والتخطيط واكتشاف التجارب في مكان واحد. من طلعة بسيطة إلى مغامرة حول العالم.</p>
+  </div>
+  <div class="promo-mark">✈</div>
+ </div>
+</section>
+</main>
 
 <footer>
- <strong>WEIN NROOH</strong><br>
- PLAN • EXPLORE • DISCOVER<br>
- © 2026
+ <img src="logo.webp" alt="WEIN NROOH">
+ <p>PLAN • EXPLORE • DISCOVER</p>
+ <small>© WEIN NROOH — جميع الحقوق محفوظة</small>
 </footer>
 
 <script>
 const countries={
- "الإمارات العربية المتحدة":["العين","أبوظبي","دبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين"],
- "السعودية":["الرياض","جدة","مكة","المدينة","الدمام","العلا","أبها"],
- "عُمان":["مسقط","صلالة","نزوى","صحار"],
- "قطر":["الدوحة","لوسيل"],
- "البحرين":["المنامة"],
- "الكويت":["مدينة الكويت"],
- "روسيا":["موسكو","سانت بطرسبرغ","سوتشي","قازان"],
- "تركيا":["إسطنبول","أنطاليا","طرابزون","أنقرة","إزمير","بورصة"],
- "المملكة المتحدة":["لندن","مانشستر","إدنبرة","ليفربول"],
- "فرنسا":["باريس","نيس","ليون","مرسيليا"],
- "إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
- "سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],
- "ألمانيا":["برلين","ميونخ","فرانكفورت"],
- "إسبانيا":["مدريد","برشلونة","إشبيلية"],
- "اليونان":["أثينا","سانتوريني","ميكونوس"],
- "اليابان":["طوكيو","أوساكا","كيوتو"],
- "الصين":["بكين","شنغهاي","قوانغتشو"],
- "تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],
- "ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],
- "سنغافورة":["سنغافورة"],
- "الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس"],
- "كندا":["تورونتو","فانكوفر","مونتريال"],
- "مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],
- "المغرب":["مراكش","الدار البيضاء","طنجة"],
- "جورجيا":["تبليسي","باتومي"],
- "أذربيجان":["باكو"],
- "أستراليا":["سيدني","ملبورن","بيرث"]
+"الإمارات العربية المتحدة":["أبوظبي","العين","دبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين"],
+"السعودية":["الرياض","جدة","مكة","المدينة المنورة","الدمام","العلا","أبها","الخبر"],
+"عُمان":["مسقط","صلالة","نزوى","صحار","الجبل الأخضر"],
+"قطر":["الدوحة","لوسيل"],
+"البحرين":["المنامة"],
+"الكويت":["مدينة الكويت"],
+"روسيا":["موسكو","سانت بطرسبرغ","سوتشي","قازان"],
+"تركيا":["إسطنبول","أنطاليا","طرابزون","أنقرة","إزمير","بورصة","بودروم"],
+"المملكة المتحدة":["لندن","مانشستر","إدنبرة","ليفربول"],
+"فرنسا":["باريس","نيس","ليون","مرسيليا"],
+"إيطاليا":["روما","ميلانو","البندقية","فلورنسا"],
+"سويسرا":["زيورخ","جنيف","إنترلاكن","لوسيرن"],
+"ألمانيا":["برلين","ميونخ","فرانكفورت"],
+"إسبانيا":["مدريد","برشلونة","إشبيلية"],
+"اليونان":["أثينا","سانتوريني","ميكونوس"],
+"اليابان":["طوكيو","أوساكا","كيوتو"],
+"الصين":["بكين","شنغهاي","قوانغتشو"],
+"تايلاند":["بانكوك","بوكيت","كرابي","شيانغ ماي"],
+"ماليزيا":["كوالالمبور","لنكاوي","بينانغ"],
+"سنغافورة":["سنغافورة"],
+"الولايات المتحدة":["نيويورك","لوس أنجلوس","ميامي","لاس فيغاس","سان فرانسيسكو"],
+"كندا":["تورونتو","فانكوفر","مونتريال"],
+"مصر":["القاهرة","الإسكندرية","شرم الشيخ","الغردقة"],
+"المغرب":["مراكش","الدار البيضاء","طنجة","فاس"],
+"جورجيا":["تبليسي","باتومي"],
+"أذربيجان":["باكو"],
+"أستراليا":["سيدني","ملبورن","بيرث"],
+"الهند":["مومباي","نيودلهي","كيرلا","غوا"],
+"إندونيسيا":["بالي","جاكرتا","لومبوك"],
+"النمسا":["فيينا","سالزبورغ","إنسبروك"],
+"هولندا":["أمستردام","روتردام"],
+"البرتغال":["لشبونة","بورتو"]
 };
 
-const originCountry=document.getElementById('originCountry');
-const originCity=document.getElementById('originCity');
-const destCountry=document.getElementById('destCountry');
-const destCity=document.getElementById('destCity');
-let mode='domestic';
-
-function fillCountries(){
+const $=id=>document.getElementById(id);
+let mode="domestic";
+function fillCountryList(){
  Object.keys(countries).forEach(c=>{
-  originCountry.add(new Option(c,c));
-  destCountry.add(new Option(c,c));
+  $("originCountry").add(new Option(c,c));
+  $("destCountry").add(new Option(c,c));
  });
- originCountry.value="الإمارات العربية المتحدة";
- destCountry.value="الإمارات العربية المتحدة";
- updateOriginCities();
- updateDestCities();
+ $("originCountry").value="الإمارات العربية المتحدة";
+ $("destCountry").value="الإمارات العربية المتحدة";
+ fillCities("originCity","originCountry");
+ fillCities("destCity","destCountry");
 }
-function fillCities(select,country){
- select.innerHTML='';
- (countries[country]||[]).forEach(city=>select.add(new Option(city,city)));
+function fillCities(cityId,countryId){
+ const city=$(cityId), country=$(countryId).value;
+ city.innerHTML="";
+ (countries[country]||[]).forEach(c=>city.add(new Option(c,c)));
 }
-function updateOriginCities(){fillCities(originCity,originCountry.value)}
-function updateDestCities(){fillCities(destCity,destCountry.value)}
+function originChanged(){
+ fillCities("originCity","originCountry");
+ if(mode==="domestic"){
+  $("destCountry").value=$("originCountry").value;
+  fillCities("destCity","destCountry");
+ }
+}
+function destChanged(){fillCities("destCity","destCountry")}
 function setMode(m){
  mode=m;
- document.getElementById('domestic').classList.toggle('active',m==='domestic');
- document.getElementById('international').classList.toggle('active',m==='international');
- if(m==='domestic'){
-  destCountry.value=originCountry.value;
-  updateDestCities();
- }else{
-  const first=Object.keys(countries).find(c=>c!==originCountry.value);
-  destCountry.value=first;
-  updateDestCities();
+ $("domestic").classList.toggle("active",m==="domestic");
+ $("international").classList.toggle("active",m==="international");
+ if(m==="domestic"){
+  $("destCountry").value=$("originCountry").value;
+ }else if($("destCountry").value===$("originCountry").value){
+  $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
  }
+ fillCities("destCity","destCountry");
 }
-originCountry.addEventListener('change',()=>{
- updateOriginCities();
- if(mode==='domestic'){
-  destCountry.value=originCountry.value;
-  updateDestCities();
- }
-});
-fillCountries();
-
+function swapRoute(){
+ let c=$("originCountry").value,city=$("originCity").value;
+ $("originCountry").value=$("destCountry").value;
+ $("destCountry").value=c;
+ fillCities("originCity","originCountry");
+ fillCities("destCity","destCountry");
+ $("originCity").value=$("destCity").value;
+ $("destCity").value=city;
+ mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
+ $("domestic").classList.toggle("active",mode==="domestic");
+ $("international").classList.toggle("active",mode==="international");
+}
 function createPlan(){
- const fromCountry=originCountry.value;
- const fromCity=originCity.value;
- const toCountry=destCountry.value;
- const toCity=destCity.value;
- const start=document.getElementById('startDate').value;
- const end=document.getElementById('endDate').value;
- if(!fromCity||!toCity){alert('اختَر مدينة الانطلاق والوجهة.');return}
- if(mode==='domestic'&&fromCountry!==toCountry){
-  alert('للرحلة الداخلية اختَر الوجهة من نفس دولة الانطلاق.');
-  return;
+ const from=$("originCity").value+"، "+$("originCountry").value;
+ const to=$("destCity").value+"، "+$("destCountry").value;
+ if(mode==="domestic" && $("originCountry").value!==$("destCountry").value){
+  alert("للرحلة الداخلية اختَر دولة واحدة للانطلاق والوجهة.");return;
  }
- const activities=[...document.querySelectorAll('#activities input:checked')].map(x=>x.value);
- const services=[...document.querySelectorAll('.panel input[type=checkbox]:checked')].filter(x=>!x.closest('#activities')).map(x=>x.value);
- const data={
-  from:fromCity+'، '+fromCountry,
-  to:toCity+'، '+toCountry,
-  type:mode==='domestic'?'داخل الدولة':'سفر دولي',
-  dates:(start||'غير محدد')+' إلى '+(end||'غير محدد'),
-  adults:document.getElementById('adults').value,
-  children:document.getElementById('children').value,
-  budget:document.getElementById('budget').value,
-  level:document.getElementById('level').value,
-  activities:activities.join('، ')||'كل التجارب',
-  planning:document.getElementById('planning').value,
-  services:services.join('، ')||'لا توجد خدمات محددة'
- };
- const result=document.getElementById('result');
- result.style.display='block';
- result.innerHTML='<strong>تم تجهيز تفاصيل طلبك! ✨</strong><br>'+
- 'نوع الرحلة: '+data.type+'<br>'+
- 'من: '+data.from+'<br>إلى: '+data.to+'<br>'+
- 'التواريخ: '+data.dates+'<br>'+
- 'البالغون: '+data.adults+' | الأطفال: '+data.children+'<br>'+
- 'الميزانية: '+data.budget+' | المستوى: '+data.level+'<br>'+
- 'الاهتمامات: '+data.activities+'<br>'+
- 'الخدمات: '+data.services+
- '<br><br><small>هذه حالياً واجهة لجمع اختيارات الرحلة. إنشاء البرنامج الذكي والخرائط والأسعار والحجوزات يحتاج ربط خدمات خارجية في المرحلة التالية.</small>';
- result.scrollIntoView({behavior:'smooth',block:'center'});
+ const start=$("startDate").value,end=$("endDate").value;
+ if(start&&end&&end<start){alert("تاريخ العودة لازم يكون بعد تاريخ الذهاب.");return}
+ const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
+ const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
+ const plan=$("planning").selectedOptions[0].text;
+ const result=$("result");
+ result.style.display="block";
+ result.innerHTML=
+ "<strong>تم تسجيل اختيارات رحلتك بنجاح ✦</strong><br>"+
+ "نوع التجربة: "+(mode==="domestic"?"داخل الدولة":"سفر دولي")+"<br>"+
+ "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
+ "الذهاب: "+(start||"لم يحدد")+"<br>العودة: "+(end||"لم يحدد")+"<br>"+
+ "المسافرون: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
+ "الميزانية: "+$("budget").value+"<br>"+
+ "الاهتمامات: "+(activities.join("، ")||"كل التجارب")+"<br>"+
+ "الخدمات: "+(services.join("، ")||"لم تحدد")+
+ "<br>طريقة التخطيط: "+plan+
+ "<hr><small>هذه نسخة واجهة تجريبية تحفظ اختياراتك على الشاشة فقط. سنربط لاحقاً خدمات الذكاء الاصطناعي والخرائط والأسعار والحجوزات لتوليد برنامج حقيقي.</small>";
+ result.scrollIntoView({behavior:"smooth",block:"center"});
 }
+fillCountryList();
 </script>
 </body>
 </html>
