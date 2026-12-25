@@ -1,1 +1,167 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07172e">
+<title>WEIN NROOH | وين نروح؟</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#07172e;--blue:#142e50;--silver:#c6d0df;--bg:#f3f5f8}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#10233d}
+header{background:var(--navy);color:white;padding:20px 6%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--silver)}
+nav{display:flex;gap:20px}
+nav a{color:#dce4ee;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#07172e,#183b65);color:white;padding:65px 7% 100px}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:0 0 14px}
+.hero p{color:#d3deeb;line-height:1.9;max-width:650px}
+.tag{color:#c6d0df;letter-spacing:4px;font-size:12px}
+.wrap{max-width:1050px;margin:-65px auto 0;padding:0 18px}
+.panel{background:white;border-radius:22px;padding:27px;box-shadow:0 15px 45px #07172e20}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+input,select{width:100%;padding:15px;border:1px solid #dce2ea;border-radius:11px;background:#fafbfd;font-size:15px;color:#142e50}
+button{border:0;border-radius:12px;padding:15px 22px;cursor:pointer;font-weight:bold;font-size:15px}
+.mainbtn{background:var(--navy);color:white;width:100%;margin-top:20px}
+.mainbtn:hover{background:#193c67}
+section{padding:48px 7%}
+.subtitle{color:#718096;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}
+.card{background:white;border:1px solid #e5e9ef;border-radius:17px;padding:23px;min-height:155px}
+.card .emoji{font-size:30px}
+.card h3{margin-bottom:8px}
+.card p{font-size:14px;color:#738096;line-height:1.7}
+.result{display:none;background:#eef3f9;border-radius:12px;padding:18px;margin-top:18px;line-height:2}
+footer{background:var(--navy);color:#c6d0df;text-align:center;padding:35px 15px;line-height:2}
+@media(max-width:650px){
+nav{gap:10px}nav a{font-size:11px}
+header{padding:18px 5%}
+.brand{font-size:17px}
+.grid,.cards{grid-template-columns:1fr}
+.hero{padding:50px 7% 90px}
+.panel{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">✦ WEIN <span>NROOH</span></div>
+ <nav>
+  <a href="#planner">خطط</a>
+  <a href="#discover">اكتشف</a>
+  <a href="#about">عنّا</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <div class="tag">PLAN • EXPLORE • DISCOVER</div>
+ <h1>وين نروح؟</h1>
+ <p>كل تجربة حلوة تبدأ بسؤال. اكتشف أماكن جديدة، خطط طلعتك، أو جهّز رحلتك القادمة من مكان واحد.</p>
+</div>
+
+<div class="wrap" id="planner">
+ <div class="panel">
+  <h2>خطط وين بتروح؟</h2>
+  <p class="subtitle">حدد نقطة البداية والوجهة، وخلك جاهز لتجربتك القادمة.</p>
+  <div class="grid">
+   <div>
+    <label>من وين؟</label>
+    <input id="from" placeholder="اكتب نقطة الانطلاق">
+   </div>
+   <div>
+    <label>إلى وين؟</label>
+    <input id="to" placeholder="اكتب وجهتك">
+   </div>
+   <div>
+    <label>تاريخ التجربة</label>
+    <input id="date" type="date">
+   </div>
+   <div>
+    <label>عدد الأشخاص</label>
+    <select id="people">
+     <option>شخص واحد</option><option selected>شخصان</option>
+     <option>3 أشخاص</option><option>4 أشخاص</option>
+     <option>5 أشخاص</option><option>6 أشخاص أو أكثر</option>
+    </select>
+   </div>
+   <div>
+    <label>مستوى الميزانية</label>
+    <select id="budget">
+     <option>اقتصادية</option><option selected>متوسطة</option>
+     <option>فخمة</option><option>مختلطة</option>
+    </select>
+   </div>
+   <div>
+    <label>نوع التجربة</label>
+    <select id="category">
+     <option>كل التجارب</option>
+     <option>مطاعم وكافيهات</option>
+     <option>فعاليات وترفيه</option>
+     <option>طبيعة ومغامرات</option>
+     <option>أماكن عائلية</option>
+     <option>سفر وسياحة</option>
+     <option>فنادق وإقامة</option>
+    </select>
+   </div>
+  </div>
+  <button class="mainbtn" onclick="plan()">✦ ابدأ التخطيط</button>
+  <div class="result" id="result"></div>
+ </div>
+</div>
+
+<section id="discover">
+ <h2>اكتشف عالمك</h2>
+ <p class="subtitle">من طلعة بسيطة إلى مغامرة ما تنساها.</p>
+ <div class="cards">
+  <div class="card"><div class="emoji">🍽️</div><h3>مطاعم وكافيهات</h3><p>اكتشف نكهات وأماكن تستحق التجربة.</p></div>
+  <div class="card"><div class="emoji">🎭</div><h3>فعاليات وترفيه</h3><p>أنشطة وفعاليات وتجارب مميزة.</p></div>
+  <div class="card"><div class="emoji">🌿</div><h3>طبيعة ومغامرات</h3><p>أماكن خارج المألوف وتجارب جديدة.</p></div>
+  <div class="card"><div class="emoji">✈️</div><h3>رحلات وسياحة</h3><p>خطط رحلاتك داخل بلدك وخارجها.</p></div>
+  <div class="card"><div class="emoji">🏨</div><h3>فنادق وإقامة</h3><p>قارن خيارات الإقامة المناسبة.</p></div>
+  <div class="card"><div class="emoji">👨‍👩‍👧‍👦</div><h3>تجارب عائلية</h3><p>أماكن وأنشطة تناسب كل أفراد العائلة.</p></div>
+ </div>
+</section>
+
+<section id="about">
+ <h2>كل شيء يبدأ من سؤال</h2>
+ <p class="subtitle">وين نروح؟ منصة لاكتشاف الأماكن والتجارب والتخطيط للطلعات والرحلات، في مكان واحد.</p>
+</section>
+
+<footer>
+ <strong>WEIN NROOH</strong><br>
+ PLAN • EXPLORE • DISCOVER<br>
+ © 2026 WEIN NROOH
+</footer>
+
+<script>
+function plan(){
+ const from=document.getElementById('from').value.trim();
+ const to=document.getElementById('to').value.trim();
+ if(!from||!to){
+  alert('اكتب من وين وإلى وين أولاً');
+  return;
+ }
+ const date=document.getElementById('date').value||'غير محدد';
+ const people=document.getElementById('people').value;
+ const budget=document.getElementById('budget').value;
+ const category=document.getElementById('category').value;
+ const box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<strong>تم تسجيل تفاصيل خطتك ✨</strong><br>'+
+ 'من: '+escapeText(from)+'<br>إلى: '+escapeText(to)+
+ '<br>التاريخ: '+date+'<br>الأشخاص: '+people+
+ '<br>الميزانية: '+budget+'<br>التجربة: '+category+
+ '<br><br><small>هذه نسخة الواجهة الأولية. سيتم ربط التخطيط الذكي والخرائط والحجوزات والخدمات الفعلية في مراحل التطوير القادمة.</small>';
+}
+function escapeText(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
+
