@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08172d">
- <link rel="icon" type="image/webp" href="logo.webp">
+<link rel="icon" type="image/webp" href="logo.webp">
 <link rel="apple-touch-icon" href="logo.webp">
 <title>WEIN NROOH | وين نروح؟</title>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
@@ -77,7 +80,6 @@ nav a{color:#dce5ef;text-decoration:none;font-size:13px}
 .route-line{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:10px;align-items:end}
 .swap{height:47px;border:1px solid var(--line);background:var(--soft);border-radius:12px;color:#17385d;font-size:20px}
 
-/* تكبير خانة إدخال الميزانية فقط */
 .budget-line{
  display:grid;
  grid-template-columns:minmax(0,1fr) 100px;
@@ -142,12 +144,12 @@ footer small{color:#8190a3}
 .auth-input{width:100%;height:51px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--text);padding:0 15px;outline:none}
 .auth-input:focus{border-color:#54789f;box-shadow:0 0 0 3px #54789f18}
 .auth-primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(110deg,#08172d,#254c76);color:white;font-weight:bold;font-size:16px;margin-top:19px}
+.auth-primary:disabled{opacity:.65;cursor:wait}
 .auth-link{border:0;background:none;color:#42678d;text-decoration:underline;padding:0;font-size:13px}
 .auth-links{display:flex;justify-content:space-between;margin-top:15px}
 .auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:23px 0}
 .auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
 
-/* شعارات دخول أصلية مستقلة */
 .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .social-btn{
  height:58px;border-radius:13px;border:1px solid var(--line);
@@ -398,8 +400,6 @@ footer small{color:#8190a3}
    <div class="auth-divider">أو الدخول عبر</div>
 
    <div class="social-grid">
-
-    <!-- Google -->
     <button class="social-btn google" onclick="providerLogin('Google')">
      <svg class="social-logo" viewBox="0 0 48 48" aria-label="Google">
       <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/>
@@ -410,7 +410,6 @@ footer small{color:#8190a3}
      Google
     </button>
 
-    <!-- Apple -->
     <button class="social-btn apple" onclick="providerLogin('Apple')">
      <svg class="social-logo" viewBox="0 0 24 28" aria-label="Apple">
       <path fill="currentColor" d="M19.7 14.8c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.3-1.1c-2.2 0-4.2 1.3-5.3 3.3-2.3 4-.6 9.8 1.6 13 .9 1.6 2 3.3 3.6 3.2 1.5-.1 2.1-1 4-1s2.4 1 4 1 2.6-1.6 3.5-3.1c1.1-1.8 1.6-3.5 1.6-3.6-.1 0-3-1.2-3-5.4zM16.5 5.3c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.3-1.3 3.7 1.4.1 2.8-.7 3.7-1.7z"/>
@@ -418,25 +417,20 @@ footer small{color:#8190a3}
      Apple
     </button>
 
-    <!-- Microsoft -->
     <button class="social-btn microsoft" onclick="providerLogin('Microsoft')">
-     <span class="microsoft-logo" aria-label="Microsoft">
-      <i></i><i></i><i></i><i></i>
-     </span>
+     <span class="microsoft-logo" aria-label="Microsoft"><i></i><i></i><i></i><i></i></span>
      Microsoft
     </button>
 
-    <!-- Facebook -->
     <button class="social-btn facebook" onclick="providerLogin('Facebook')">
      <svg class="social-logo" viewBox="0 0 24 24" aria-label="Facebook">
       <path fill="white" d="M13.7 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.4v2.2H7.5v3.2h2.8V21z"/>
      </svg>
      Facebook
     </button>
-
    </div>
 
-   <div class="auth-note">🔒 تسجيل الدخول الفعلي يحتاج ربط خدمة مصادقة آمنة وتفعيل مزودي الدخول.</div>
+   <div class="auth-note">🔒 تسجيل الحسابات والبريد الإلكتروني يتم عبر Supabase. مزودات الدخول الأخرى غير مفعّلة حالياً.</div>
    <div class="auth-message" id="authMessage"></div>
   </div>
 
@@ -461,7 +455,7 @@ footer small{color:#8190a3}
    </div>
    <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="phoneMessage"></div>
-   <div class="auth-note">إرسال الرسائل النصية يحتاج ربط Firebase Phone Authentication وتفعيل إعدادات الرسائل.</div>
+   <div class="auth-note">خدمة الرسائل النصية تحتاج تفعيل Phone Provider ومزوّد SMS في Supabase.</div>
   </div>
 
   <div id="forgotView" class="hidden">
@@ -471,6 +465,16 @@ footer small{color:#8190a3}
    <button class="auth-primary" onclick="resetPassword()">إرسال رابط الاستعادة</button>
    <button class="auth-link" style="margin-top:18px" onclick="backToLogin()">العودة لتسجيل الدخول</button>
    <div class="auth-message" id="forgotMessage"></div>
+  </div>
+
+  <div id="recoveryView" class="hidden">
+   <p style="color:var(--muted);font-size:13px;line-height:1.8">أدخل كلمة المرور الجديدة لحسابك.</p>
+   <label class="auth-label">كلمة المرور الجديدة</label>
+   <input class="auth-input" id="newPassword" type="password" placeholder="6 أحرف على الأقل">
+   <label class="auth-label">تأكيد كلمة المرور</label>
+   <input class="auth-input" id="newPasswordConfirm" type="password" placeholder="أعد كتابة كلمة المرور">
+   <button class="auth-primary" onclick="updatePassword()">حفظ كلمة المرور</button>
+   <div class="auth-message" id="recoveryMessage"></div>
   </div>
 
   <div id="accountView" class="account-panel">
@@ -494,13 +498,22 @@ footer small{color:#8190a3}
     <span style="font-size:12px;color:var(--muted)">حسب اختيارك</span>
    </div>
    <button class="auth-primary" style="background:#8b3540" onclick="signOutDemo()">تسجيل الخروج</button>
-   <div class="auth-note">الحساب في هذه النسخة تجريبي. حفظ الحسابات والرحلات بشكل آمن يحتاج ربط قاعدة بيانات وخدمة تسجيل دخول.</div>
+   <div class="auth-note">تم ربط تسجيل الدخول والحساب عبر Supabase.</div>
   </div>
  </div>
 </div>
 
 <script>
-const countries={
+/* إعداد Supabase */
+const SUPABASE_URL = "https://jcpgrnejkdrtrqbkjkdp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6AGetJAxeAZh8J1tXoiK6A_f3k-QuEq";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const countries = {
 "الإمارات العربية المتحدة":["أبوظبي","العين","دبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين"],
 "السعودية":["الرياض","جدة","مكة","المدينة المنورة","الدمام","العلا","أبها","الخبر"],
 "عُمان":["مسقط","صلالة","نزوى","صحار","الجبل الأخضر"],
@@ -522,199 +535,442 @@ const countries={
 "البرتغال":["لشبونة","بورتو"]
 };
 
-const $=id=>document.getElementById(id);
-let mode="domestic",authMode="login";
+const $ = id => document.getElementById(id);
+let mode = "domestic";
+let authMode = "login";
+let currentUser = null;
 
+/* قوائم الدول والمدن */
 function fillCountryList(){
- Object.keys(countries).forEach(c=>{
-  $("originCountry").add(new Option(c,c));
-  $("destCountry").add(new Option(c,c));
- });
- $("originCountry").value="الإمارات العربية المتحدة";
- $("destCountry").value="الإمارات العربية المتحدة";
- fillCities("originCity","originCountry");
- fillCities("destCity","destCountry");
-}
-function fillCities(cityId,countryId){
- const city=$(cityId);
- city.innerHTML="";
- (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
-}
-function originChanged(){
- fillCities("originCity","originCountry");
- if(mode==="domestic"){
-  $("destCountry").value=$("originCountry").value;
+  Object.keys(countries).forEach(c=>{
+    $("originCountry").add(new Option(c,c));
+    $("destCountry").add(new Option(c,c));
+  });
+  $("originCountry").value="الإمارات العربية المتحدة";
+  $("destCountry").value="الإمارات العربية المتحدة";
+  fillCities("originCity","originCountry");
   fillCities("destCity","destCountry");
- }
 }
-function destChanged(){fillCities("destCity","destCountry")}
+
+function fillCities(cityId,countryId){
+  const city=$(cityId);
+  city.innerHTML="";
+  (countries[$(countryId).value]||[]).forEach(c=>city.add(new Option(c,c)));
+}
+
+function originChanged(){
+  fillCities("originCity","originCountry");
+  if(mode==="domestic"){
+    $("destCountry").value=$("originCountry").value;
+    fillCities("destCity","destCountry");
+  }
+}
+
+function destChanged(){
+  fillCities("destCity","destCountry");
+}
+
 function setMode(m){
- mode=m;
- $("domestic").classList.toggle("active",m==="domestic");
- $("international").classList.toggle("active",m==="international");
- if(m==="domestic"){
-  $("destCountry").value=$("originCountry").value;
- }else if($("destCountry").value===$("originCountry").value){
-  $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
- }
- fillCities("destCity","destCountry");
+  mode=m;
+  $("domestic").classList.toggle("active",m==="domestic");
+  $("international").classList.toggle("active",m==="international");
+
+  if(m==="domestic"){
+    $("destCountry").value=$("originCountry").value;
+  }else if($("destCountry").value===$("originCountry").value){
+    $("destCountry").value=Object.keys(countries).find(c=>c!==$("originCountry").value);
+  }
+
+  fillCities("destCity","destCountry");
 }
+
 function swapRoute(){
- let c=$("originCountry").value,city=$("originCity").value;
- $("originCountry").value=$("destCountry").value;
- $("destCountry").value=c;
- fillCities("originCity","originCountry");
- fillCities("destCity","destCountry");
- $("originCity").value=$("destCity").value;
- $("destCity").value=city;
- mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
- $("domestic").classList.toggle("active",mode==="domestic");
- $("international").classList.toggle("active",mode==="international");
+  let c=$("originCountry").value;
+  let city=$("originCity").value;
+
+  $("originCountry").value=$("destCountry").value;
+  $("destCountry").value=c;
+
+  fillCities("originCity","originCountry");
+  fillCities("destCity","destCountry");
+
+  $("originCity").value=$("destCity").value;
+  $("destCity").value=city;
+
+  mode=$("originCountry").value===$("destCountry").value?"domestic":"international";
+  $("domestic").classList.toggle("active",mode==="domestic");
+  $("international").classList.toggle("active",mode==="international");
 }
 
+/* تخطيط الرحلة */
 function createPlan(){
- const budgetInput=$("budget");
- const budgetValue=Number(budgetInput.value);
+  const budgetInput=$("budget");
+  const budgetValue=Number(budgetInput.value);
 
- if(!budgetInput.value.trim()||!Number.isFinite(budgetValue)||budgetValue<=0){
-  alert("لازم تدخل ميزانيتك الإجمالية أولاً.");
-  budgetInput.focus();
-  return;
- }
+  if(!budgetInput.value.trim()||!Number.isFinite(budgetValue)||budgetValue<=0){
+    alert("لازم تدخل ميزانيتك الإجمالية أولاً.");
+    budgetInput.focus();
+    return;
+  }
 
- const from=$("originCity").value+"، "+$("originCountry").value;
- const to=$("destCity").value+"، "+$("destCountry").value;
+  const from=$("originCity").value+"، "+$("originCountry").value;
+  const to=$("destCity").value+"، "+$("destCountry").value;
 
- if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
-  alert("للطلعة داخل الدولة اختَر نفس الدولة للانطلاق والوجهة.");
-  return;
- }
+  if(mode==="domestic"&&$("originCountry").value!==$("destCountry").value){
+    alert("للطلعة داخل الدولة اختَر نفس الدولة للانطلاق والوجهة.");
+    return;
+  }
 
- const start=$("startDate").value,end=$("endDate").value;
- if(start&&end&&end<start){
-  alert("تاريخ العودة لازم يكون عقب تاريخ الذهاب.");
-  return;
- }
+  const start=$("startDate").value;
+  const end=$("endDate").value;
 
- const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
- const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
- const budget=budgetValue.toLocaleString()+" "+$("currency").value;
- const result=$("result");
+  if(start&&end&&end<start){
+    alert("تاريخ العودة لازم يكون عقب تاريخ الذهاب.");
+    return;
+  }
 
- result.style.display="block";
- result.innerHTML="<strong>تم تسجيل اختيارات طلعتك بنجاح ✦</strong><br>"+
- "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة")+"<br>"+
- "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
- "الذهاب: "+(start||"ما حددت")+"<br>العودة: "+(end||"ما حددت")+"<br>"+
- "المسافرين: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
- "الميزانية: "+budget+"<br>طبيعة التجربة: "+$("level").value+"<br>"+
- "الاهتمامات: "+(activities.join("، ")||"كل التجارب")+"<br>"+
- "الخدمات: "+(services.join("، ")||"ما حددت")+"<br>"+
- "طريقة التخطيط: "+$("planning").selectedOptions[0].text+
- "<hr><small>هذي نسخة واجهة تجريبية. ربط الذكاء الاصطناعي والخرائط والأسعار والحجوزات مطلوب عشان يتولد برنامج رحلة فعلي.</small>";
+  const activities=[...$("activities").querySelectorAll("input:checked")].map(x=>x.value);
+  const services=[...$("services").querySelectorAll("input:checked")].map(x=>x.value);
+  const budget=budgetValue.toLocaleString()+" "+$("currency").value;
+  const result=$("result");
 
- result.scrollIntoView({behavior:"smooth",block:"center"});
+  result.style.display="block";
+  result.innerHTML="<strong>تم تسجيل اختيارات طلعتك بنجاح ✦</strong><br>"+
+  "نوع الطلعة: "+(mode==="domestic"?"داخل الدولة":"برع الدولة")+"<br>"+
+  "الانطلاق: "+from+"<br>الوجهة: "+to+"<br>"+
+  "الذهاب: "+(start||"ما حددت")+"<br>العودة: "+(end||"ما حددت")+"<br>"+
+  "المسافرين: "+$("adults").value+" بالغ، "+$("children").value+" طفل<br>"+
+  "الميزانية: "+budget+"<br>طبيعة التجربة: "+$("level").value+"<br>"+
+  "الاهتمامات: "+(activities.join("، ")||"كل التجارب")+"<br>"+
+  "الخدمات: "+(services.join("، ")||"ما حددت")+"<br>"+
+  "طريقة التخطيط: "+$("planning").selectedOptions[0].text+
+  "<hr><small>هذي نسخة واجهة تجريبية. ربط الذكاء الاصطناعي والخرائط والأسعار والحجوزات مطلوب عشان يتولد برنامج رحلة فعلي.</small>";
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-/* الحساب وتبديل الصفحات */
+/* إدارة نافذة الحساب */
 function openAccount(){
- $("accountModal").classList.add("show");
- showAuthTab("login");
-}
-function closeAccount(){$("accountModal").classList.remove("show")}
-function backdropClose(e){if(e.target===$("accountModal"))closeAccount()}
-function hideAuthViews(){
- ["loginView","phoneView","forgotView","accountView"].forEach(id=>$(id).classList.add("hidden"));
-}
-function showAuthTab(mode){
- authMode=mode;
- hideAuthViews();
- $("loginView").classList.remove("hidden");
- $("loginTab").classList.toggle("active",mode==="login");
- $("signupTab").classList.toggle("active",mode==="signup");
- $("authTitle").textContent=mode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
- $("nameWrap").classList.toggle("hidden",mode!=="signup");
- $("confirmWrap").classList.toggle("hidden",mode!=="signup");
- $("loginLinks").classList.toggle("hidden",mode!=="login");
- $("passwordWrap").classList.remove("hidden");
- $("authSubmit").textContent=mode==="login"?"متابعة":"إنشاء حساب";
- showMessage("authMessage","");
-}
-function showPhone(){
- hideAuthViews();
- $("phoneView").classList.remove("hidden");
- $("authTitle").textContent="📱 الدخول برقم الهاتف";
-}
-function showForgot(){
- hideAuthViews();
- $("forgotView").classList.remove("hidden");
- $("authTitle").textContent="استعادة كلمة المرور";
- $("forgotEmail").value=$("authEmail").value;
-}
-function backToLogin(){showAuthTab("login")}
-function showMessage(id,msg){
- const el=$(id);
- el.textContent=msg;
- el.classList.toggle("show",!!msg);
-}
-function submitEmailAuth(){
- const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||!email.includes("@")){
-  showMessage("authMessage","اكتب بريد إلكتروني صحيح.");
-  return;
- }
- if(password.length<6){
-  showMessage("authMessage","كلمة المرور لازم تكون 6 أحرف على الأقل.");
-  return;
- }
- if(authMode==="signup"){
-  if(!$("authName").value.trim()){
-   showMessage("authMessage","اكتب اسمك الكامل.");
-   return;
+  $("accountModal").classList.add("show");
+
+  if(currentUser){
+    showAccount(currentUser);
+  }else{
+    showAuthTab("login");
   }
-  if(password!==$("authConfirm").value){
-   showMessage("authMessage","كلمتا المرور مب متطابقتين.");
-   return;
-  }
- }
- showMessage("authMessage","واجهة التسجيل جاهزة، لكن يلزم ربط خدمة مصادقة آمنة لتفعيل إنشاء الحساب أو تسجيل الدخول فعلياً.");
-}
-function providerLogin(provider){
- showMessage("authMessage","تسجيل الدخول عبر "+provider+" يحتاج تفعيل مزود الخدمة وربطه بإعدادات الموقع أولاً.");
-}
-function requestPhoneCode(){
- const number=$("phoneNumber").value.trim();
- if(number.length<7){
-  showMessage("phoneMessage","تأكد من كتابة رقم هاتف صحيح.");
-  return;
- }
- showMessage("phoneMessage","لإرسال رمز SMS حقيقي، لازم نربط Firebase Phone Authentication ونفعّل إعداداته. ما تم إرسال رسالة حالياً.");
-}
-function verifyPhoneCode(){
- showMessage("phoneMessage","تأكيد الرمز يحتاج ربط خدمة التحقق الفعلية أولاً.");
-}
-function resetPassword(){
- const email=$("forgotEmail").value.trim();
- if(!email||!email.includes("@")){
-  showMessage("forgotMessage","اكتب بريد إلكتروني صحيح.");
-  return;
- }
- showMessage("forgotMessage","واجهة استعادة كلمة المرور جاهزة. إرسال رابط الاستعادة فعلياً يحتاج ربط خدمة المصادقة.");
-}
-function signOutDemo(){
- showAuthTab("login");
- $("authEmail").value="";
- $("authPassword").value="";
- showMessage("authMessage","تم الرجوع إلى شاشة تسجيل الدخول التجريبية.");
-}
-function setTheme(theme){
- document.body.classList.toggle("dark",theme==="dark");
- $("lightTheme").classList.toggle("active",theme==="light");
- $("darkTheme").classList.toggle("active",theme==="dark");
- document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#0c1727":"#08172d";
 }
 
+function closeAccount(){
+  $("accountModal").classList.remove("show");
+}
+
+function backdropClose(e){
+  if(e.target===$("accountModal"))closeAccount();
+}
+
+function hideAuthViews(){
+  ["loginView","phoneView","forgotView","recoveryView","accountView"]
+    .forEach(id=>$(id).classList.add("hidden"));
+}
+
+function showAuthTab(mode){
+  authMode=mode;
+  hideAuthViews();
+
+  $("loginView").classList.remove("hidden");
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("signupTab").classList.toggle("active",mode==="signup");
+  $("authTitle").textContent=mode==="login"?"👤 تسجيل الدخول":"✨ إنشاء حساب";
+  $("nameWrap").classList.toggle("hidden",mode!=="signup");
+  $("confirmWrap").classList.toggle("hidden",mode!=="signup");
+  $("loginLinks").classList.toggle("hidden",mode!=="login");
+  $("passwordWrap").classList.remove("hidden");
+  $("authSubmit").textContent=mode==="login"?"متابعة":"إنشاء حساب";
+
+  showMessage("authMessage","");
+}
+
+function showMessage(id,msg){
+  const el=$(id);
+  el.textContent=msg;
+  el.classList.toggle("show",!!msg);
+}
+
+function showPhone(){
+  hideAuthViews();
+  $("phoneView").classList.remove("hidden");
+  $("authTitle").textContent="📱 الدخول برقم الهاتف";
+  showMessage("phoneMessage","تسجيل الدخول بالهاتف غير مفعّل حالياً. يحتاج إعداد مزوّد SMS في Supabase.");
+}
+
+function showForgot(){
+  hideAuthViews();
+  $("forgotView").classList.remove("hidden");
+  $("authTitle").textContent="استعادة كلمة المرور";
+  $("forgotEmail").value=$("authEmail").value;
+  showMessage("forgotMessage","");
+}
+
+function backToLogin(){
+  showAuthTab("login");
+}
+
+/* رسائل أخطاء تسجيل الدخول */
+function authErrorMessage(error){
+  const message=(error?.message||"").toLowerCase();
+
+  if(message.includes("invalid login credentials"))
+    return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+
+  if(message.includes("email not confirmed"))
+    return "أكد بريدك الإلكتروني من الرسالة اللي وصلتك أولاً.";
+
+  if(message.includes("already registered")||message.includes("already been registered"))
+    return "هذا البريد مسجل من قبل. جرّب تسجيل الدخول.";
+
+  if(message.includes("password"))
+    return "كلمة المرور غير مقبولة. تأكد أنها 6 أحرف على الأقل.";
+
+  if(message.includes("rate limit"))
+    return "وصلت للحد المؤقت للمحاولات. حاول مرة ثانية بعد قليل.";
+
+  return error?.message||"صار خطأ غير متوقع. حاول مرة ثانية.";
+}
+
+/* إنشاء حساب أو تسجيل دخول */
+async function submitEmailAuth(){
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+
+  if(!email||!email.includes("@")){
+    showMessage("authMessage","اكتب بريد إلكتروني صحيح.");
+    return;
+  }
+
+  if(password.length<6){
+    showMessage("authMessage","كلمة المرور لازم تكون 6 أحرف على الأقل.");
+    return;
+  }
+
+  if(authMode==="signup"){
+    if(!$("authName").value.trim()){
+      showMessage("authMessage","اكتب اسمك الكامل.");
+      return;
+    }
+
+    if(password!==$("authConfirm").value){
+      showMessage("authMessage","كلمتا المرور مب متطابقتين.");
+      return;
+    }
+  }
+
+  const button=$("authSubmit");
+  button.disabled=true;
+  button.textContent="لحظة، جاري التنفيذ...";
+
+  try{
+    if(authMode==="signup"){
+      const name=$("authName").value.trim();
+
+      const {data,error}=await supabaseClient.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{full_name:name},
+          emailRedirectTo:location.origin+location.pathname
+        }
+      });
+
+      if(error)throw error;
+
+      if(data.session&&data.user){
+        showAccount(data.user);
+        showMessage("authMessage","تم إنشاء حسابك وتسجيل دخولك بنجاح.");
+      }else{
+        showMessage("authMessage","تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، وبعدها ارجع وسجّل الدخول.");
+      }
+
+    }else{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if(error)throw error;
+
+      showAccount(data.user);
+    }
+
+  }catch(error){
+    showMessage("authMessage",authErrorMessage(error));
+  }finally{
+    button.disabled=false;
+    button.textContent=authMode==="login"?"متابعة":"إنشاء حساب";
+  }
+}
+
+/* عرض الحساب */
+function showAccount(user){
+  if(!user)return;
+
+  currentUser=user;
+  hideAuthViews();
+
+  $("accountView").classList.add("show");
+  $("accountView").classList.remove("hidden");
+  $("authTitle").textContent="👤 حسابي";
+
+  const name=user.user_metadata?.full_name||"أهلاً بك في وين نروح 👋";
+  $("accountName").textContent=name;
+  $("accountEmail").textContent=user.email||"حسابك وإعداداتك";
+}
+
+/* إرسال رابط استعادة كلمة المرور */
+async function resetPassword(){
+  const email=$("forgotEmail").value.trim();
+
+  if(!email||!email.includes("@")){
+    showMessage("forgotMessage","اكتب بريد إلكتروني صحيح.");
+    return;
+  }
+
+  try{
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+      redirectTo:location.origin+location.pathname
+    });
+
+    if(error)throw error;
+
+    showMessage("forgotMessage","إذا كان البريد مسجلاً، بنرسل له رابط استعادة كلمة المرور. افحص بريدك الوارد والرسائل غير المرغوبة.");
+
+  }catch(error){
+    showMessage("forgotMessage",authErrorMessage(error));
+  }
+}
+
+/* تحديث كلمة المرور */
+async function updatePassword(){
+  const password=$("newPassword").value;
+  const confirm=$("newPasswordConfirm").value;
+
+  if(password.length<6){
+    showMessage("recoveryMessage","كلمة المرور لازم تكون 6 أحرف على الأقل.");
+    return;
+  }
+
+  if(password!==confirm){
+    showMessage("recoveryMessage","كلمتا المرور مب متطابقتين.");
+    return;
+  }
+
+  try{
+    const {error}=await supabaseClient.auth.updateUser({password});
+
+    if(error)throw error;
+
+    showMessage("recoveryMessage","تم تحديث كلمة المرور بنجاح. تقدر تستخدمها لتسجيل الدخول.");
+    $("newPassword").value="";
+    $("newPasswordConfirm").value="";
+
+  }catch(error){
+    showMessage("recoveryMessage",authErrorMessage(error));
+  }
+}
+
+/* تسجيل الخروج */
+async function signOutDemo(){
+  try{
+    const {error}=await supabaseClient.auth.signOut();
+
+    if(error)throw error;
+
+    currentUser=null;
+    $("accountView").classList.remove("show");
+    $("authEmail").value="";
+    $("authPassword").value="";
+
+    showAuthTab("login");
+    showMessage("authMessage","تم تسجيل الخروج بنجاح.");
+
+  }catch(error){
+    showMessage("authMessage",authErrorMessage(error));
+  }
+}
+
+/* مزودات الدخول الأخرى غير مفعّلة */
+function providerLogin(provider){
+  showMessage("authMessage","تسجيل الدخول عبر "+provider+" غير مفعّل حالياً. نحتاج تفعيل مزوّد "+provider+" في Supabase أولاً.");
+}
+
+/* الهاتف غير مفعّل حالياً */
+function requestPhoneCode(){
+  showMessage("phoneMessage","خدمة SMS غير مفعّلة حالياً. تحتاج تفعيل Phone Provider وإعداد مزوّد الرسائل في Supabase.");
+}
+
+function verifyPhoneCode(){
+  showMessage("phoneMessage","خدمة التحقق بالهاتف غير مفعّلة حالياً.");
+}
+
+/* المظهر */
+function setTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+
+  $("lightTheme").classList.toggle("active",theme==="light");
+  $("darkTheme").classList.toggle("active",theme==="dark");
+
+  document.querySelector('meta[name="theme-color"]').content=
+    theme==="dark"?"#0c1727":"#08172d";
+}
+
+/* متابعة حالة تسجيل الدخول */
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+    $("accountModal").classList.add("show");
+    hideAuthViews();
+    $("recoveryView").classList.remove("hidden");
+    $("authTitle").textContent="تعيين كلمة مرور جديدة";
+    return;
+  }
+
+  if(session?.user){
+    currentUser=session.user;
+
+    if($("accountModal").classList.contains("show")){
+      showAccount(session.user);
+    }
+
+  }else if(event==="SIGNED_OUT"){
+    currentUser=null;
+  }
+});
+
+/* التحقق من الجلسة عند فتح الموقع */
+async function checkSession(){
+  try{
+    const {data,error}=await supabaseClient.auth.getSession();
+
+    if(error)throw error;
+
+    if(data.session?.user){
+      currentUser=data.session.user;
+    }
+
+  }catch(error){
+    console.error("Session check failed:",error.message);
+  }
+
+  if(location.hash.includes("type=recovery")){
+    $("accountModal").classList.add("show");
+    hideAuthViews();
+    $("recoveryView").classList.remove("hidden");
+    $("authTitle").textContent="تعيين كلمة مرور جديدة";
+  }
+}
+
+/* تشغيل الموقع */
 fillCountryList();
+checkSession();
 </script>
+
 </body>
 </html>
